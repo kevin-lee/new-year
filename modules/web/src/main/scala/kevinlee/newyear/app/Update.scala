@@ -1,0 +1,252 @@
+package kevinlee.newyear.app
+
+import cats.syntax.all.*
+import kevinlee.newyear.i18n.{Language, SiteLanguage}
+import kevinlee.newyear.model.{NewYearCard, Route}
+import kevinlee.newyear.site.TrackedPage
+import kevinlee.newyear.util.LanguageNames
+import kevinlee.newyear.view.{Ids, Texts}
+
+/** The decisions of the application, as pure functions. */
+object Update {
+
+  type Result = (Model, List[Effect])
+
+  private def only(model: Model): Result = (model, Nil)
+
+  /** The title of the browser tab. The Google tag sends it by itself when it starts, before it reads any command of the
+    * page. So the title has no name until [[Msg.PageViewSent]]. After that, the tag sends the title of [[TrackedPage]].
+    */
+  def titleOf(model: Model): String = model.page match {
+    case Page.Card(card, _) =>
+      val texts = model.siteOf(card).texts
+      if (model.titleHasName) Texts.tabTitleFor(texts, card) else texts.card.tabTitleForAnyone
+    case Page.Ask(_) | Page.Share(_) => model.site.texts.form.title
+  }
+
+  /** The page for Google Analytics, with no names. */
+  def trackedPageOf(page: Page): TrackedPage = page match {
+    case Page.Ask(false) => TrackedPage.Form
+    case Page.Ask(true) => TrackedPage.BrokenLink
+    case Page.Share(_) => TrackedPage.Link
+    case Page.Card(_, _) => TrackedPage.Card
+  }
+
+  private def pageView(model: Model): Effect = Effect.TrackPageView(model.base, trackedPageOf(model.page))
+
+  /** Whether both are the same page for the visitor. The QR code of a link or a new moment of the card does not make a new page. */
+  private def samePage(before: Page, now: Page): Boolean = (before, now) match {
+    case (Page.Card(old, _), Page.Card(card, _)) => old === card
+    case _ => trackedPageOf(before) === trackedPageOf(now)
+  }
+
+  /** What the application does once, when it starts. */
+  def start(model: Model): List[Effect] = List(Effect.ShowSiteLanguage(model.site), pageView(model))
+
+  private def linkOf(model: Model, card: NewYearCard): SharedLink =
+    SharedLink(card, model.base + Route.render(Route.Card(card)), none[String], LinkCopy.Ready)
+
+  /** What the picture needs for the page of now. */
+  private def pageEffects(model: Model): List[Effect] = List(
+    Effect.SetTitle(titleOf(model)),
+    Effect.ResetCard,
+    Effect.ShowCard(model.messageLanguage, model.card),
+  )
+
+  private def linkOn(page: Page): Option[SharedLink] = page match {
+    case Page.Share(link) => link.some
+    case Page.Ask(_) | Page.Card(_, _) => none[SharedLink]
+  }
+
+  private def openRoute(model: Model, route: Route): Result = {
+    // The form and the link have the same address. The sender who comes back from the card gets the link.
+    val link    = route match {
+      case Route.Home => model.preview.map(_.withNoCopy).orElse(linkOn(model.page))
+      case Route.Card(_) | Route.BrokenCard => none[SharedLink]
+    }
+    // The Back button of the browser can change the page while the pop-up is open.
+    val updated = model.copy(
+      page = link.fold(Model.pageOf(route))(Page.Share.apply),
+      builtWithOpen = false,
+      languagePicker = none[LanguagePicker],
+    )
+    val back    = link.toList.flatMap { shared =>
+      Effect.Focus(Ids.ShareTitle) :: Option.when(shared.qr.isEmpty)(Effect.DrawQr(shared.url)).toList
+    }
+    (updated, pageEffects(updated) ++ back)
+  }
+
+  private def withForm(model: Model, form: CardForm): Result = {
+    val updated = model.copy(form = form)
+    val same    = updated.messageLanguage === model.messageLanguage
+    val effects = if (same) Nil else List(Effect.ShowCard(updated.messageLanguage, none[NewYearCard]))
+    (updated, effects)
+  }
+
+  /** The message in the form follows the language of the site, until the sender chooses a language for it. A card and a
+    * link do not change, because their language is in the link, and the form of a link keeps the language too.
+    */
+  private def withSite(model: Model, site: SiteLanguage): Result = {
+    val (next, effects) = withForm(model.copy(site = site), model.form.withSite(site.language))
+    (
+      next,
+      List(Effect.ShowSiteLanguage(site), Effect.StoreSiteLanguage(site), Effect.SetTitle(titleOf(next))) ++ effects,
+    )
+  }
+
+  /** The languages in the pop-up, with a new search or a new mark. */
+  private def withPicker(model: Model)(change: LanguagePicker => LanguagePicker): Result =
+    model.languagePicker.fold(only(model)) { picker =>
+      val next = change(picker)
+      (
+        model.copy(languagePicker = next.some),
+        next.marked.map(language => Effect.ScrollTo(Ids.messageLanguage(language))).toList,
+      )
+    }
+
+  /** The browser closes the pop-up and then sends [[Msg.LanguagesClosed]]. */
+  private def chooseLanguage(model: Model, language: Language): Result = {
+    val (next, effects) = withForm(model, model.form.withChosen(language))
+    (
+      next.copy(languagePicker = next.languagePicker.map(_.copy(chosen = true))),
+      effects ++ model.languagePicker.as(Effect.HideDialog(Ids.LanguagesDialog)).toList,
+    )
+  }
+
+  /** The focus after the pop-up with the languages closed. After a choice it goes to the next input of the form, because
+    * Enter on the button would only open the pop-up again. With no choice it goes back to the button.
+    */
+  private def focusAfter(picker: LanguagePicker, form: CardForm): Effect =
+    if (picker.chosen) Effect.FocusWhenDrawn(form.receiver.fold(Ids.MakeCard)(_ => Ids.greeting(form.greeting)))
+    else Effect.Focus(Ids.MessageLanguage)
+
+  private def withLink(model: Model)(change: SharedLink => (SharedLink, List[Effect])): Result = model.page match {
+    case Page.Share(link) =>
+      val (next, effects) = change(link)
+      (model.copy(page = Page.Share(next)), effects)
+    case Page.Ask(_) | Page.Card(_, _) => only(model)
+  }
+
+  private def makeCard(model: Model): Result = model.form.card match {
+    case Some(card) =>
+      val link = linkOf(model, card)
+      // The form keeps the names as the receiver will see them.
+      (
+        model.copy(page = Page.Share(link), form = CardForm.of(card)),
+        List(
+          Effect.DrawQr(link.url),
+          Effect.Focus(Ids.ShareTitle)
+        ),
+      )
+    case None =>
+      val missing = if (model.form.sender.isEmpty) Ids.From else Ids.To
+      (model.copy(form = model.form.copy(checked = true)), List(Effect.Focus(missing)))
+  }
+
+  /** The next model and the effects. A move to another page also sends a page view. The first address comes through
+    * the router too, but it is the page of the first model, so only [[start]] sends its page view.
+    */
+  def apply(model: Model, msg: Msg): Result = {
+    val (next, effects) = decide(model, msg)
+    (next, if (samePage(model.page, next.page)) effects else effects :+ pageView(next))
+  }
+
+  private def decide(model: Model, msg: Msg): Result = msg match {
+    case Msg.NoOp => only(model)
+
+    case Msg.CapabilitiesDetected(capabilities) =>
+      val updated = model.copy(capabilities = capabilities.some)
+      if (capabilities.webgl) (updated, List(Effect.MountPicture))
+      else (updated.copy(picture = PictureState.Missing), List(Effect.EndLoading, Effect.SetTitle(titleOf(updated))))
+
+    case Msg.PictureMounted =>
+      val updated = model.copy(picture = PictureState.Ready)
+      (updated, pageEffects(updated) :+ Effect.EndLoading)
+
+    case Msg.PictureFailed =>
+      val updated = model.copy(picture = PictureState.Missing)
+      (updated, List(Effect.EndLoading, Effect.SetTitle(titleOf(updated))))
+
+    case Msg.RouteChanged(route) =>
+      openRoute(model, route)
+
+    case Msg.PageViewSent =>
+      val updated = model.copy(titleHasName = true)
+      if (model.titleHasName) only(model) else (updated, List(Effect.SetTitle(titleOf(updated))))
+
+    case Msg.SiteLanguageChosen(site) => withSite(model, site)
+
+    case Msg.FromTyped(text) => withForm(model, model.form.copy(from = text))
+    case Msg.ToTyped(text) => withForm(model, model.form.copy(to = text))
+    case Msg.WithoutNameSet(selected) => withForm(model, model.form.copy(withoutName = selected))
+    case Msg.MessageLanguageChosen(language) => chooseLanguage(model, language)
+
+    case Msg.OpenLanguages =>
+      val current = model.form.language
+      (
+        model.copy(languagePicker = LanguagePicker.start(current).some),
+        List(Effect.ShowDialogAt(Ids.LanguagesDialog, Ids.messageLanguage(current))),
+      )
+    case Msg.LanguageSearched(query) =>
+      withPicker(model)(_.searched(query, LanguageNames.in(model.site), model.form.language))
+    case Msg.LanguageMarkMoved(steps) => withPicker(model)(_.moved(steps, LanguageNames.in(model.site)))
+    case Msg.MarkedLanguageChosen =>
+      model.languagePicker.flatMap(_.marked).fold(only(model))(chooseLanguage(model, _))
+    case Msg.CloseLanguages => (model, List(Effect.HideDialog(Ids.LanguagesDialog)))
+    case Msg.LanguagesClosed =>
+      model.languagePicker.fold(only(model)) { picker =>
+        (model.copy(languagePicker = none[LanguagePicker]), List(focusAfter(picker, model.form)))
+      }
+
+    case Msg.GreetingChosen(greeting) => withForm(model, model.form.copy(greeting = greeting))
+    case Msg.MakeCard => makeCard(model)
+
+    case Msg.QrDrawn(url, picture) =>
+      // The picture of an older link can arrive late.
+      withLink(model)(link => (if (link.url === url) link.copy(qr = picture.some) else link, Nil))
+
+    case Msg.LinkCopied(result) =>
+      withLink(model) { link =>
+        (link.copy(copy = result), if (result === LinkCopy.Ready) Nil else List(Effect.ResetCopy))
+      }
+
+    case Msg.SaveQr => withLink(model)(link => (link, List(Effect.SaveQr(link.url))))
+    case Msg.ShareLink =>
+      withLink(model)(link =>
+        (link, List(Effect.ShareLink(Texts.shareTitleFor(model.siteOf(link.card).texts, link.card), link.url)))
+      )
+    case Msg.VisitCard =>
+      withLink(model.copy(sent = linkOn(model.page)))(link => (link, List(Effect.Go(Route.Card(link.card)))))
+
+    case Msg.ChangeNames =>
+      (model.copy(page = Page.Ask(broken = false)), List(Effect.Focus(Ids.From)))
+
+    // The page changes with the first [[Msg.CardMoved]]. The focus goes from the rocket, which is no longer there, to Skip.
+    case Msg.RocketTapped => (model, List(Effect.StartCard, Effect.FocusWhenDrawn(Ids.Skip)))
+    case Msg.SkipCard => (model, List(Effect.SkipToSunrise))
+    case Msg.WatchAgain => (model, List(Effect.ResetCard, Effect.FocusWhenDrawn(Ids.Rocket)))
+
+    case Msg.CardMoved(moment) =>
+      model.page match {
+        case Page.Card(card, _) => only(model.copy(page = Page.Card(card, moment)))
+        case Page.Ask(_) | Page.Share(_) => only(model)
+      }
+
+    case Msg.SendYourOwn => (model.copy(form = CardForm.empty(model.site.language)), List(Effect.Go(Route.Home)))
+    case Msg.BackToLink => (model, List(Effect.Go(Route.Home)))
+
+    case Msg.OpenBuiltWith => (model.copy(builtWithOpen = true), List(Effect.ShowDialog(Ids.BuiltWithDialog)))
+    case Msg.CloseBuiltWith => (model, List(Effect.HideDialog(Ids.BuiltWithDialog)))
+    // Only now the page can get the focus: while the dialog shows, the browser refuses it.
+    case Msg.BuiltWithClosed =>
+      if (model.builtWithOpen) (model.copy(builtWithOpen = false), List(Effect.Focus(Ids.BuiltWithButton)))
+      else only(model)
+  }
+
+  /** Runs `msgs` one after the other. */
+  def all(model: Model, msgs: List[Msg]): Result = msgs.foldLeft(only(model)) {
+    case ((current, effects), msg) =>
+      val (next, more) = apply(current, msg)
+      (next, effects ++ more)
+  }
+}

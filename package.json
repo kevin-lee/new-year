@@ -1,0 +1,48 @@
+{
+  "name": "new-year",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "predev": "sbt gen/run",
+    "dev": "vite",
+    "predev:phone": "sbt gen/run",
+    "dev:phone": "vite --host --port 5443 --strictPort --bypass-lock",
+    "prebuild": "sbt gen/run",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/bodoni-moda": "^6.0.0",
+    "@fontsource/chilanka": "^6.0.0",
+    "@fontsource/gaegu": "^6.0.0",
+    "@fontsource/gochi-hand": "^6.0.0",
+    "@fontsource/kavivanar": "^6.0.0",
+    "@fontsource/klee-one": "^6.0.0",
+    "@fontsource/lakki-reddy": "^6.0.0",
+    "@fontsource/lxgw-wenkai-tc": "^6.0.0",
+    "@fontsource/noto-serif-armenian": "^6.0.0",
+    "@fontsource/noto-serif-bengali": "^6.0.0",
+    "@fontsource/noto-serif-georgian": "^6.0.0",
+    "@fontsource/noto-serif-gujarati": "^6.0.0",
+    "@fontsource/noto-serif-gurmukhi": "^6.0.0",
+    "@fontsource/noto-serif-kannada": "^6.0.0",
+    "@fontsource/noto-serif-khmer": "^6.0.0",
+    "@fontsource/noto-serif-kr": "^6.0.0",
+    "@fontsource/noto-serif-lao": "^6.0.0",
+    "@fontsource/noto-serif-sinhala": "^6.0.0",
+    "@fontsource/padauk": "^6.0.0",
+    "@fontsource/playpen-sans": "^6.0.0",
+    "@fontsource/playpen-sans-arabic": "^6.0.0",
+    "@fontsource/playpen-sans-deva": "^6.0.0",
+    "@fontsource/playpen-sans-hebrew": "^6.0.0",
+    "@fontsource/playpen-sans-thai": "^6.0.0",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "@scala-js/vite-plugin-scalajs": "1.1.0",
+    "@vitejs/plugin-basic-ssl": "2.3.0",
+    "terser": "5.51.4",
+    "vite": "8.4.6"
+  }
+}

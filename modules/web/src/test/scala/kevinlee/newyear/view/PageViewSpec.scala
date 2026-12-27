@@ -1,0 +1,181 @@
+package kevinlee.newyear.view
+
+import cats.syntax.all.*
+import hedgehog.*
+import hedgehog.runner.*
+import kevinlee.newyear.app.*
+import kevinlee.newyear.card.{CardTime, CardYear}
+import kevinlee.newyear.i18n.{Language, Languages, SiteLanguage}
+import kevinlee.newyear.model.{NewYearCard, PersonName, Receiver, Route}
+import kevinlee.newyear.util.{CardPlayer, EnterKey}
+
+/** Tests of the HTML of the pages. */
+object PageViewSpec extends Properties {
+
+  override def tests: List[Test] = List(
+    example("the form has the inputs From and To, and the greetings only with a name in To", inputs),
+    example("the form has its own address with no names, also after a link that nobody can read", formAddress),
+    example("Enter goes from From to To and then to the language", enterOrder),
+    example("To is off while the checkbox for a card with no name is selected", withoutName),
+    example("the form shows what is missing", missing),
+    example("a broken link shows a notice", notice),
+    example("the page with the link has the link, the QR code and the way to the card", share),
+    example("the rocket has the button that starts the sound", rocket),
+    example("the buttons follow the stages of the card", stages),
+    example("the place name stays in the language of the card", placeLanguage),
+    example("a screen reader gets the message at the end, and not before", message),
+    example("a browser that cannot draw shows the message as a text", letter),
+    example("nobody sees the marks for the lines", noMarks),
+    example("the page has only one canvas, and it has a description", picture),
+  )
+
+  private def ready(route: Route): Model =
+    Model.initial("https://new-year.kevinly.dev/", Languages.English, route).copy(picture = PictureState.Ready)
+
+  private val card: NewYearCard = NewYearCard(
+    PersonName.unsafeFrom("Noah"),
+    Receiver(PersonName.unsafeFrom("Emma"), Languages.English.language.defaultGreeting).some,
+    Languages.English.language,
+    CardYear.Year2027,
+  )
+
+  private val home: Model   = ready(Route.Home)
+  private val opened: Model = ready(Route.Card(card))
+
+  private def html(model: Model, msgs: Msg*): String = {
+    val (last, _) = Update.all(model, msgs.toList)
+    PageView.view(last).toString
+  }
+
+  private def attributes(name: String, msgs: Msg*): List[Option[String]] =
+    "<input[^>]*>".r.findAllIn(html(home, msgs*)).toList.map(attributeOf(name))
+
+  private def attributeOf(name: String)(element: String): Option[String] =
+    (" " + name + "=\"([^\"]*)\"").r.findFirstMatchIn(element).map(_.group(1))
+
+  private def has(page: String, part: String): Result = Result.assert(page.contains(part)).log(page + " has no " + part)
+  private def hasNot(page: String, part: String): Result =
+    Result.assert(!page.contains(part)).log(page + " has " + part)
+
+  def inputs: Result = Result.all(
+    List(
+      attributes("id") ==== List(Ids.From.some, Ids.To.some, Ids.WithoutName.some),
+      attributes("type", Msg.ToTyped("Emma")) ====
+        List("text".some, "text".some, "checkbox".some, "radio".some, "radio".some),
+    )
+  )
+
+  /** With no `action`, the address of the form is the address of the page, and the Google tag can send it. */
+  def formAddress: Result = Result.all(
+    List(html(home), html(ready(Route.BrokenCard))).map(page =>
+      "<form[^>]*>".r.findAllIn(page).toList.map(attributeOf("action")) ==== List("./".some)
+    )
+  )
+
+  def enterOrder: Result =
+    attributes(EnterKey.NextId, Msg.FromTyped("Noah"), Msg.ToTyped("Emma")).take(2) ====
+      List(Ids.To.some, Ids.MessageLanguage.some)
+
+  def withoutName: Result = {
+    val disabled =
+      "<input[^>]*>".r.findAllIn(html(home, Msg.WithoutNameSet(true))).toList.filter(_.contains(" disabled"))
+    disabled.flatMap(attributeOf("id")) ==== List(Ids.To)
+  }
+
+  def missing: Result = {
+    val texts = Languages.English.texts.form
+    val page  = html(home, Msg.MakeCard)
+    Result.all(List(has(page, texts.fromMissing), has(page, texts.toMissing), hasNot(html(home), texts.fromMissing)))
+  }
+
+  def notice: Result = {
+    val text = Languages.English.texts.form.brokenLink
+    Result.all(List(has(html(ready(Route.BrokenCard)), text), hasNot(html(home), text)))
+  }
+
+  def share: Result = {
+    val texts = Languages.English.texts.link
+    val msgs  = List(Msg.FromTyped("Noah"), Msg.ToTyped("Emma"), Msg.MakeCard)
+    val url   = "https://new-year.kevinly.dev/" + Route.render(Route.Card(card))
+    val page  = html(home, (msgs :+ Msg.QrDrawn(url, "data:picture"))*)
+    Result.all(
+      List(url, "data:picture", texts.visit, texts.copy, texts.changeNames, "The card for Emma").map(has(page, _))
+    )
+  }
+
+  def rocket: Result = {
+    val page = html(opened)
+    Result.all(
+      List(has(page, s"id=\"${Ids.Rocket}\""), has(page, CardPlayer.StartAttribute), has(page, "Tap the rocket"))
+    )
+  }
+
+  private def at(t: Double): String = html(opened, Msg.CardMoved(CardMoment.at(t)))
+
+  def stages: Result = {
+    val texts                                               = Languages.English.texts.card
+    def shows(page: String, expected: List[String]): Result =
+      List(texts.tap, texts.skip, texts.again, texts.sendYourOwn).filter(text => page.contains(">" + text + "<")) ====
+        expected
+    Result.all(
+      List(
+        shows(html(opened), List(texts.tap)),
+        shows(at(1.0), List(texts.skip)),
+        shows(at(CardTime.Dawn), Nil),
+        shows(at(CardTime.End), List(texts.again, texts.sendYourOwn)),
+      )
+    )
+  }
+
+  /** The words of the card and its buttons are in the language of the card, not in the one of the site. */
+  def placeLanguage: Result = SiteLanguage.parse("ko").fold(Result.failure) { korean =>
+    val greeting                = korean.language.defaultGreeting
+    val koreanCard              = card.copy(language = korean.language, to = card.to.map(_.copy(greeting = greeting)))
+    def page(t: Double): String = html(ready(Route.Card(koreanCard)), Msg.CardMoved(CardMoment.at(t)))
+    val seoul = html(opened, Msg.SiteLanguageChosen(korean), Msg.CardMoved(CardMoment.at(CardTime.Strike)))
+    Result.all(
+      List(
+        has(seoul, "Seoul, South Korea"),
+        has(seoul, "00:00"),
+        has(seoul, Languages.English.texts.card.skip),
+        has(html(ready(Route.Card(koreanCard))), korean.texts.card.tap),
+        has(page(1.0), korean.texts.card.skip),
+        has(page(CardTime.End), korean.texts.card.again),
+        has(page(CardTime.End), korean.texts.card.sendYourOwn),
+      )
+    )
+  }
+
+  def message: Result = Result.all(
+    List(
+      hasNot(at(20.0), "Dear Emma,"),
+      has(at(CardTime.End), "Dear Emma,"),
+      has(at(CardTime.End), "Happy New Year!"),
+    )
+  )
+
+  def letter: Result = {
+    val page = html(opened.copy(picture = PictureState.Missing))
+    Result.all(
+      List(has(page, "Dear Emma,"), has(page, "From Noah"), has(page, "Send your own"), hasNot(page, "<canvas"))
+    )
+  }
+
+  def noMarks: Result = Result.all(
+    Languages.all.map { language =>
+      val other: NewYearCard = card.copy(language = language, to = none)
+      hasNot(html(ready(Route.Card(other)).copy(picture = PictureState.Missing)), "|")
+    } :+ Result.assert(Language.parse("ko").isDefined)
+  )
+
+  def picture: Result = {
+    val canvases = "<canvas[^>]*>".r.findAllIn(html(home)).toList
+    Result.all(
+      List(
+        canvases.flatMap(attributeOf("role")) ==== List("img"),
+        canvases.flatMap(attributeOf("aria-label")) ==== List(Languages.English.texts.card.picture),
+        canvases.length ==== 1,
+      )
+    )
+  }
+}

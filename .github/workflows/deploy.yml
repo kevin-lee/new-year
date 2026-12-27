@@ -1,0 +1,56 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  # A manual start can deploy any branch, for example to check a pull request before the merge.
+  # It publishes to the public site, so it replaces what is there until the next deploy.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Without this, the token of the job stays on disk for each later step, also for the scripts of npm packages.
+          # The publish step needs only GITHUB_TOKEN.
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895 # v1.6.1
+
+      - uses: coursier/cache-action@ee0650f98295f27a505e4bfd284c9bfaa913a465 # v9.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      # Installs exactly the versions in package-lock.json.
+      - name: Install npm dependencies
+        run: npm ci
+
+      # With the secret GA_TRACKING_ID (GA4 Measurement IDs, separated by commas), sbt gen/run adds the Google tag to
+      # index.html. With no secret, the site has no analytics. An ID that is not valid stops the deploy.
+      - name: Build site (sbt gen/run, Scala.js fullLinkJS + Vite)
+        run: npm run build
+        env:
+          GA_TRACKING_ID: ${{ secrets.GA_TRACKING_ID }}
+
+      # GitHub sometimes fails one of the many API requests of the publish (502, or 422 "request timed out"),
+      # and the plugin does not retry. A failed attempt does not change the gh-pages branch, so run it again.
+      - name: Publish to GitHub Pages (sbt-github-pages, up to 3 attempts)
+        run: |
+          bash scripts/retry.sh 3 60 -- \
+            sbt \
+              gitHubPagesCreateGitHubPagesBranchIfNotExist \
+              publishToGitHubPages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
