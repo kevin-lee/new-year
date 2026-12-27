@@ -1,0 +1,316 @@
+package kevinlee.newyear.app
+
+import cats.syntax.all.*
+import hedgehog.*
+import hedgehog.runner.*
+import kevinlee.newyear.card.{CardStage, CardTime, CardYear}
+import kevinlee.newyear.i18n.{Language, Languages, SiteLanguage}
+import kevinlee.newyear.model.{NewYearCard, PersonName, Receiver, Route}
+import kevinlee.newyear.site.TrackedPage
+import kevinlee.newyear.view.{Ids, Texts}
+
+object UpdateSpec extends Properties {
+
+  override def tests: List[Test] = List(
+    property("the names and the greeting of the form come back from the link", makesCard),
+    example("a name typed with separate accents or Korean letters gives the same link", composedNames),
+    example("a card with no receiver is for anyone", noReceiver),
+    example("an empty sender keeps the form, shows what is missing and moves the focus there", missingSender),
+    example("a sender with no name in To must choose a card with no name", missingReceiver),
+    example("a card with no name keeps the typed name for later", withoutName),
+    example(
+      "the picture changes with the language of the message, and not with each letter of a name",
+      pictureFollowsLanguage
+    ),
+    example("the picture of an older link does not replace the picture of the new link", lateQr),
+    example("a link opens the card, and the rocket waits", opensCard),
+    example("a broken link shows the form with a notice", brokenLink),
+    example("the tap starts the card, and Skip goes to the sunrise", playsCard),
+    example("the page follows the moments of the card", followsMoments),
+    example("Watch again goes back to the rocket", watchAgain),
+    example("another card starts with its own rocket", otherCard),
+    example("only the loading screen shows until the picture is there or failed", loadingScreen),
+    example("the sender comes back from the card to the same link", backToLink),
+    example("Send your own starts with an empty form", sendYourOwn),
+    example("the button of the link shows the result of the copy, and gets its text back", copyLink),
+    example("each move to another page sends 1 page view, and a new moment sends none", pageViews),
+    property("no page view has a name, and no title before the first one", privatePageViews),
+    example("the message follows the language of the site until the sender chooses another one", messageFollows),
+    example("the language of a card stays the one of its link", cardKeepsLanguage),
+    example("the title of the browser gets the name after the Google tag is ready", titleGetsName),
+    example("the pop-ups open as dialogs, and the focus goes back when they close", popUps),
+    example("a move to another page closes the pop-ups", popUpOnOtherPage),
+  )
+
+  private val base: String       = "https://new-year.kevinly.dev/"
+  private val site: SiteLanguage = Languages.English
+  private val english: Language  = site.language
+  private val home: Model        = Model.initial(base, site, Route.Home)
+  private val card: NewYearCard  = cardFor("Emma")
+  private val opened: Model      = Model.initial(base, site, Route.Card(card))
+
+  private def cardFor(to: String): NewYearCard = NewYearCard(
+    PersonName.unsafeFrom("Noah"),
+    Receiver(PersonName.unsafeFrom(to), english.defaultGreeting).some,
+    english,
+    CardYear.Year2027,
+  )
+
+  private def after(model: Model, msgs: Msg*): Model = {
+    val (last, _) = Update.all(model, msgs.toList)
+    last
+  }
+
+  private def effects(model: Model, msgs: Msg*): List[Effect] = {
+    val (_, found) = Update.all(model, msgs.toList)
+    found
+  }
+
+  private def linkOf(model: Model): Option[SharedLink] = model.page match {
+    case Page.Share(link) => link.some
+    case Page.Ask(_) | Page.Card(_, _) => none[SharedLink]
+  }
+
+  private def linkFor(from: String, to: String): Option[SharedLink] =
+    linkOf(after(home, Msg.FromTyped(from), Msg.ToTyped(to), Msg.MakeCard))
+
+  def makesCard: Property =
+    for {
+      from     <- Gen.string(Gen.alphaNum, Range.linear(1, 20)).forAll
+      to       <- Gen.string(Gen.alphaNum, Range.linear(1, 20)).forAll
+      greeting <- Gen.elementUnsafe(english.message.greetings.toList).forAll
+      link = linkOf(
+               after(home, Msg.FromTyped(from), Msg.ToTyped(to), Msg.GreetingChosen(greeting), Msg.MakeCard)
+             )
+    } yield link.map(found => Route.parse(found.url)) ==== Some(
+      Route.Card(
+        NewYearCard(
+          PersonName.unsafeFrom(from),
+          Receiver(PersonName.unsafeFrom(to), greeting).some,
+          english,
+          CardYear.Latest,
+        )
+      )
+    )
+
+  def composedNames: Result = Result.all(
+    List(
+      linkFor("Jose\u0301", "Emma").map(_.url) ==== linkFor("José", "Emma").map(_.url),
+      linkFor("\u1112\u1161\u11ab", "Emma").map(_.url) ==== linkFor("한", "Emma").map(_.url),
+      Result.assert(linkFor("José", "Emma").isDefined),
+    )
+  )
+
+  def noReceiver: Result =
+    linkOf(after(home, Msg.FromTyped("Noah"), Msg.WithoutNameSet(true), Msg.MakeCard)).map(_.card.to) ==== Some(None)
+
+  def missingSender: Result = {
+    val (model, found) = Update.all(home, List(Msg.ToTyped("Emma"), Msg.MakeCard))
+    Result.all(
+      List(
+        model.page ==== Page.Ask(false),
+        model.form.checked ==== true,
+        found.lastOption ==== Some(Effect.Focus(Ids.From))
+      )
+    )
+  }
+
+  def missingReceiver: Result = {
+    val (model, found) = Update.all(home, List(Msg.FromTyped("Noah"), Msg.MakeCard))
+    Result.all(
+      List(
+        model.form.receiverMissing ==== true,
+        found.lastOption ==== Some(Effect.Focus(Ids.To)),
+        after(model, Msg.WithoutNameSet(true)).form.receiverMissing ==== false,
+      )
+    )
+  }
+
+  def withoutName: Result = {
+    val (model, found) = Update.all(home, List(Msg.ToTyped("Emma"), Msg.WithoutNameSet(true)))
+    Result.all(
+      List(
+        model.form.to ==== "Emma",
+        model.form.receiver ==== None,
+        found ==== Nil,
+        after(model, Msg.WithoutNameSet(false)).form.receiver ==== Some(PersonName.unsafeFrom("Emma")),
+      )
+    )
+  }
+
+  def pictureFollowsLanguage: Result = inKorean { korean =>
+    Result.all(
+      List(
+        effects(home, Msg.ToTyped("Emma"), Msg.FromTyped("Noah")) ==== Nil,
+        effects(home, Msg.MessageLanguageChosen(korean.language)) ==== List(Effect.ShowCard(korean.language, None)),
+      )
+    )
+  }
+
+  def lateQr: Result = {
+    val model = after(home, Msg.FromTyped("Noah"), Msg.ToTyped("Emma"), Msg.MakeCard, Msg.QrDrawn("old", "old picture"))
+    val url   = linkOf(model).fold("")(_.url)
+    Result.all(
+      List(
+        linkOf(model).flatMap(_.qr) ==== None,
+        linkOf(after(model, Msg.QrDrawn(url, "picture"))).flatMap(_.qr) ==== Some("picture"),
+      )
+    )
+  }
+
+  def opensCard: Result = opened.page ==== Page.Card(card, CardMoment.Start)
+
+  def brokenLink: Result = Model.initial(base, site, Route.BrokenCard).page ==== Page.Ask(true)
+
+  def playsCard: Result = Result.all(
+    List(
+      effects(opened, Msg.RocketTapped) ==== List(Effect.StartCard, Effect.FocusWhenDrawn(Ids.Skip)),
+      effects(opened, Msg.SkipCard) ==== List(Effect.SkipToSunrise),
+    )
+  )
+
+  def followsMoments: Result = {
+    val seoul = CardMoment.at(CardTime.Strike)
+    Result.all(
+      List(
+        after(opened, Msg.CardMoved(seoul)).page ==== Page.Card(card, seoul),
+        // The picture behind the form sends its first moment too.
+        after(home, Msg.CardMoved(seoul)).page ==== home.page,
+        CardMoment.at(CardTime.End).stage ==== CardStage.Ended,
+      )
+    )
+  }
+
+  def watchAgain: Result =
+    effects(opened, Msg.WatchAgain) ==== List(Effect.ResetCard, Effect.FocusWhenDrawn(Ids.Rocket))
+
+  def otherCard: Result = {
+    val other          = cardFor("Mia")
+    val (model, found) =
+      Update.all(opened, List(Msg.CardMoved(CardMoment.at(CardTime.End)), Msg.RouteChanged(Route.Card(other))))
+    Result.all(
+      List(model.page ==== Page.Card(other, CardMoment.Start), Result.assert(found.contains(Effect.ResetCard)))
+    )
+  }
+
+  def loadingScreen: Result = Result.all(
+    List(
+      opened.shownPage ==== None,
+      after(opened, Msg.PictureMounted).shownPage ==== Some(opened.page),
+      after(opened, Msg.PictureFailed).shownPage ==== Some(opened.page),
+      effects(opened, Msg.CapabilitiesDetected(Capabilities(webgl = true, canShare = false))) ==== List(
+        Effect.MountPicture
+      ),
+      after(opened, Msg.CapabilitiesDetected(Capabilities(webgl = false, canShare = false))).picture ====
+        PictureState.Missing,
+    )
+  )
+
+  private val shared: Model = after(home, Msg.FromTyped("Noah"), Msg.ToTyped("Emma"), Msg.MakeCard)
+
+  def backToLink: Result = {
+    val looking = after(shared, Msg.VisitCard, Msg.RouteChanged(Route.Card(card)))
+    val back    = after(looking, Msg.BackToLink, Msg.RouteChanged(Route.Home))
+    Result.all(
+      List(
+        looking.preview.isDefined ==== true,
+        opened.preview ==== None,
+        linkOf(back).map(_.url) ==== linkOf(shared).map(_.url),
+      )
+    )
+  }
+
+  def sendYourOwn: Result = {
+    val (model, found) = Update.all(opened, List(Msg.SendYourOwn, Msg.RouteChanged(Route.Home)))
+    Result.all(
+      List(
+        model.page ==== Page.Ask(false),
+        model.form ==== CardForm.empty(english),
+        Result.assert(found.contains(Effect.Go(Route.Home))),
+      )
+    )
+  }
+
+  def copyLink: Result = {
+    val (model, found) = Update.all(shared, List(Msg.LinkCopied(LinkCopy.Copied)))
+    Result.all(
+      List(
+        linkOf(model).map(_.copy) ==== Some(LinkCopy.Copied),
+        found ==== List(Effect.ResetCopy),
+        effects(shared, Msg.LinkCopied(LinkCopy.Ready)) ==== Nil,
+      )
+    )
+  }
+
+  private def pages(found: List[Effect]): List[TrackedPage] =
+    found.collect { case Effect.TrackPageView(_, page) => page }
+
+  def pageViews: Result = Result.all(
+    List(
+      pages(Update.start(opened)) ==== List(TrackedPage.Card),
+      pages(effects(home, Msg.FromTyped("Noah"), Msg.ToTyped("Emma"), Msg.MakeCard)) ==== List(TrackedPage.Link),
+      pages(effects(opened, Msg.CardMoved(CardMoment.at(20.0)), Msg.CardMoved(CardMoment.at(39.0)))) ==== Nil,
+      // The first address comes through the router too.
+      pages(effects(opened, Msg.RouteChanged(Route.Card(card)))) ==== Nil,
+    )
+  )
+
+  def privatePageViews: Property =
+    for {
+      name <- Gen.string(Gen.alpha, Range.linear(12, 20)).forAll
+      msgs = List(Msg.FromTyped(name), Msg.ToTyped(name), Msg.MakeCard, Msg.VisitCard)
+      sent = Route.Card(cardFor(name))
+      all  = Update.start(home) ++ effects(home, msgs*) ++ effects(home, Msg.PictureMounted, Msg.RouteChanged(sent))
+      text = all.collect {
+               case Effect.TrackPageView(address, page) => page.address(address) + page.title
+               case Effect.SetTitle(title) => title
+             }
+    } yield Result.assert(text.nonEmpty && !text.exists(_.contains(name))).log(text.toString)
+
+  private def inKorean(f: SiteLanguage => Result): Result = SiteLanguage.parse("ko").fold(Result.failure)(f)
+
+  def messageFollows: Result = inKorean { korean =>
+    val chosen = after(home, Msg.MessageLanguageChosen(korean.language), Msg.SiteLanguageChosen(site))
+    Result.all(
+      List(
+        after(home, Msg.SiteLanguageChosen(korean)).form.language ==== korean.language,
+        chosen.form.language ==== korean.language,
+        chosen.form.greeting ==== korean.language.defaultGreeting,
+      )
+    )
+  }
+
+  def cardKeepsLanguage: Result = inKorean { korean =>
+    after(opened, Msg.SiteLanguageChosen(korean)).messageLanguage ==== english
+  }
+
+  def titleGetsName: Result = {
+    val named = Texts.tabTitleFor(site.texts, card)
+    Result.all(
+      List(
+        Update.titleOf(opened) ==== site.texts.card.tabTitleForAnyone,
+        effects(opened, Msg.PageViewSent) ==== List(Effect.SetTitle(named)),
+        effects(opened, Msg.PageViewSent, Msg.PageViewSent) ==== List(Effect.SetTitle(named)),
+        Result.assert(named.contains("Emma")),
+        SiteLanguage.parse("ko").map(korean => Update.titleOf(after(opened, Msg.SiteLanguageChosen(korean)))) ====
+          Some(site.texts.card.tabTitleForAnyone),
+      )
+    )
+  }
+
+  def popUps: Result = Result.all(
+    List(
+      effects(home, Msg.OpenBuiltWith) ==== List(Effect.ShowDialog(Ids.BuiltWithDialog)),
+      effects(home, Msg.OpenBuiltWith, Msg.BuiltWithClosed).lastOption ==== Some(Effect.Focus(Ids.BuiltWithButton)),
+      effects(home, Msg.OpenLanguages) ==== List(
+        Effect.ShowDialogAt(Ids.LanguagesDialog, Ids.messageLanguage(english))
+      ),
+      effects(home, Msg.OpenLanguages, Msg.LanguagesClosed).lastOption ==== Some(Effect.Focus(Ids.MessageLanguage)),
+    )
+  )
+
+  def popUpOnOtherPage: Result = {
+    val model = after(home, Msg.OpenBuiltWith, Msg.OpenLanguages, Msg.RouteChanged(Route.Card(card)))
+    (model.builtWithOpen, model.languagePicker.isDefined) ==== ((false, false))
+  }
+}

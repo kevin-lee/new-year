@@ -1,0 +1,145 @@
+{
+  "format": 1,
+  "code": "en",
+  "englishName": "English",
+  "nativeName": "English",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "Dear {name},",
+        "use": "General, for everyone"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Happy New Year!",
+    "newYearTall": "Happy|New Year!",
+    "wish": "May a healthy today lead to a happy tomorrow,|and may every new day of the coming year|be filled with warm hope.",
+    "wishTall": "May a healthy today lead|to a happy tomorrow,|and may every new day|of the coming year|be filled with warm hope.",
+    "signature": "From {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australia",
+    "seoul": "Seoul, South Korea",
+    "london": "London, United Kingdom"
+  },
+  "calendar": {
+    "december": "December {year}",
+    "january": "January {year}",
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday"
+  },
+  "site": {
+    "page": {
+      "loadingTitle": "Please wait",
+      "loadingNote": "The rocket is getting ready…",
+      "language": "Language"
+    },
+    "form": {
+      "title": "Send a New Year card",
+      "lead": "It flies from Sydney to Seoul and London, and ends with the first sunrise.",
+      "brokenLink": "This link is not complete. Ask the sender for the link again, or make a new card here.",
+      "from": "From",
+      "fromHint": "Your name",
+      "fromMissing": "Enter your name.",
+      "to": "To",
+      "toHint": "Their name",
+      "toMissing": "Enter a name, or select “Send without a name”.",
+      "withoutName": "Send without a name",
+      "messageLanguage": "Language of the message",
+      "searchLanguage": "Search for a language",
+      "noLanguage": "No language has this name.",
+      "greeting": "The message starts with",
+      "submit": "Make the card"
+    },
+    "link": {
+      "ready": "The card for {name} is ready",
+      "readyForAnyone": "Your card is ready",
+      "lead": "Send the link, or let them scan the code.",
+      "qrCode": "QR code of the link",
+      "address": "Link to share",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "selected": "Selected",
+      "saveQrCode": "Save QR code",
+      "share": "Share",
+      "shareTitle": "A New Year card for {name}",
+      "shareTitleForAnyone": "A New Year card for you",
+      "visit": "See it as they will",
+      "changeNames": "Change the names"
+    },
+    "card": {
+      "tabTitle": "A New Year card for {name}",
+      "tabTitleForAnyone": "A New Year card for you",
+      "heading": "{name}, a New Year card is here for you",
+      "headingForAnyone": "A New Year card is here for you",
+      "picture": "A New Year journey in paper cut style: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar that turns to 1 January, and the first sunrise",
+      "tap": "Tap the rocket",
+      "skip": "Skip",
+      "again": "Watch again",
+      "backToLink": "Back to the link",
+      "sendYourOwn": "Send your own"
+    },
+    "builtWith": {
+      "name": "Built with Scala",
+      "hint": "Built with Scala: show the libraries that build the site",
+      "intro": "This site is written in Scala 3. These are the languages, the libraries and the tools that build it. Each link opens in a new tab.",
+      "source": "Source code on GitHub",
+      "close": "Close",
+      "languages": "Languages",
+      "scalaLibraries": "Scala libraries",
+      "tests": "Tests",
+      "buildTools": "Build tools",
+      "webLibraries": "JavaScript libraries and fonts",
+      "sounds": "Sounds"
+    },
+    "libraries": {
+      "scala3": "The language of all the code of the site",
+      "scalaJs": "Compiles the Scala code to JavaScript for the browser",
+      "tyrian": "Elm-style framework for the pages and the state of the app",
+      "cats": "Type classes for functional programming",
+      "catsEffect": "IO for the drawing, the sound and the storage",
+      "kittens": "Derives the type classes of Cats",
+      "circe": "Reads and writes the JSON in the link of a card",
+      "refined4s": "Refined types, for example for the names",
+      "scalaJsDom": "Types for the browser API",
+      "hedgehog": "Property-based tests",
+      "sbt": "Builds and tests the Scala code",
+      "sbtCrossproject": "Builds the shared code for the JVM and for Scala.js",
+      "sbtDevoops": "sbt settings for Scala and GitHub",
+      "sbtGithubPages": "Publishes the site to GitHub Pages",
+      "scalafmt": "Formats the Scala code",
+      "scalafix": "Lint rules and refactoring of the Scala code",
+      "vite": "Bundles the JavaScript, the styles and the assets",
+      "vitePluginScalajs": "Connects Vite to the Scala.js output",
+      "qrcodeGenerator": "The QR code of the link",
+      "gochiHand": "The font of the hand-written texts",
+      "gaegu": "The font of the hand-written Korean texts",
+      "playpenSans": "The font of the messages with other Latin, Cyrillic, Greek, Thai, Devanagari, Arabic or Hebrew letters",
+      "notoSerif": "The font of the Georgian, Armenian, Lao, Khmer, Bengali, Kannada, Gujarati, Gurmukhi and Sinhala messages",
+      "kleeOne": "The font of the Japanese messages",
+      "wenkai": "The font of the Chinese messages",
+      "padauk": "The font of the Burmese messages",
+      "kavivanar": "The font of the Tamil messages",
+      "lakkiReddy": "The font of the Telugu messages",
+      "chilanka": "The font of the Malayalam messages",
+      "bodoniModa": "The font of the numbers on the calendar",
+      "notoSerifKr": "The font of the sign on the bell pavilion and of the numbers on Big Ben",
+      "fireworksSound": "The fireworks, by waxsocks (CC0)",
+      "koreanBellSound": "The bell of Manbongsa temple, by JICA, 전주정보문화산업진흥원, from 공유마당 (KOGL Type 1, source named)",
+      "bigBenSound": "Big Ben, by SometimesJasmine (CC0)",
+      "paperSound": "The page of the calendar, by aldenroth2 (CC0)"
+    }
+  },
+  "confidence": "high",
+  "notes": ""
+}

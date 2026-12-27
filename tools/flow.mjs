@@ -1,0 +1,141 @@
+// Clicks through the built site in headless Chrome, as a sender and as a receiver.
+//
+// node tools/flow.mjs <dist folder> <out folder> <flow|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
+//
+// flow:  the form, the link, the card, Skip, Watch again and Send your own. It checks each step and writes screenshots.
+// speed: plays the whole card, and tells the frames per second of each part.
+// --slow makes the processor n times slower. The graphics chip keeps its speed, so this is not the speed of a phone. See `tools/speed`.
+// calm:  the visitor asked the device for less motion. The card moves also then.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { sleep, start } from "./chrome.mjs";
+
+const args = process.argv.slice(2), at = args.indexOf("--lang"), lang = at < 0 ? "en" : args.splice(at, 2)[1];
+const slowAt = args.indexOf("--slow"), slow = slowAt < 0 ? 1 : +args.splice(slowAt, 2)[1];
+const [dist, out, what, w, h, calm] = args, width = +w, height = +h, phone = width < 500;
+mkdirSync(out, { recursive: true });
+const { open, end, site } = await start(path => join(resolve(dist), path === "/" ? "index.html" : path), 58000);
+const { send, run, errors } = await open();
+await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: phone ? 3 : 2, mobile: phone });
+await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: calm ? "reduce" : "no-preference" }] });
+await send("Emulation.setLocaleOverride", { locale: lang });
+const name = `${what}-${width}x${height}-${lang}${calm ? "-calm" : ""}`;
+let failed = 0, count = 0;
+const check = (label, ok, detail = "") => { if (!ok) failed++; console.log(`${ok ? "ok  " : "FAIL"} ${label}${ok || !detail ? "" : ": " + detail}`); };
+const shot = async label => {
+  const { result } = await send("Page.captureScreenshot", { format: "jpeg", quality: 85 });
+  writeFileSync(join(out, `${name}-${++count}-${label}.jpg`), Buffer.from(result.data, "base64"));
+};
+const wait = async (code, label) => {
+  const found = await run(`const end = performance.now() + 9000; while (performance.now() < end) { const x = (() => { ${code} })(); if (x) return x; await new Promise(r => setTimeout(r, 30)); } return null;`);
+  if (!found) check(label, false, "it did not come");
+  return found;
+};
+// A real click of the mouse, so that the browser takes it as an action of the visitor.
+const click = async (find, label) => {
+  const place = await wait(`const e = ${find}; if (!e) return null; const r = e.getBoundingClientRect(); return r.width ? [r.x + r.width / 2, r.y + r.height / 2] : null;`, label);
+  if (!place) return;
+  for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: place[0], y: place[1], button: "left", clickCount: 1 });
+};
+const type = async (id, text) => { await run(`document.getElementById("${id}").focus()`); await send("Input.insertText", { text }); };
+const id = x => `document.getElementById("${x}")`;
+const button = text => `[...document.querySelectorAll("button")].find(b => b.textContent.trim() === ${JSON.stringify(text)})`;
+const T = lang === "ko"
+  ? { visit: "받는 분의 화면 미리 보기", skip: "건너뛰기", again: "다시 보기", back: "링크로 돌아가기", own: "나도 보내기", dear: "Emma에게,", title: "새해 카드 보내기" }
+  : { visit: "See it as they will", skip: "Skip", again: "Watch again", back: "Back to the link", own: "Send your own", dear: "Dear Emma,", title: "Send a New Year card" };
+await send("Page.addScriptToEvaluateOnNewDocument", { source: `
+  Object.defineProperty(navigator, "languages", { get: () => ["${lang}"] });
+  // Headless Chrome has no screen to keep on, so this counts the requests.
+  window.awake = { now: 0, all: 0 };
+  Object.defineProperty(navigator, "wakeLock", { value: { request: async () => { awake.now++; awake.all++; const lock = new EventTarget(); lock.release = async () => { awake.now--; lock.dispatchEvent(new Event("release")); }; return lock; } } });
+  const Real = window.AudioContext; window.audio = [];
+  window.AudioContext = class extends Real { constructor(...a) { super(...a); window.audio.push(this); } decodeAudioData(...a) { return super.decodeAudioData(...a).then(b => { (window.decoded ??= []).push(b.duration); return b; }); } };` });
+const code = Buffer.from(JSON.stringify(["Noah", "Emma", lang === "ko" ? "to" : "dear", lang])).toString("base64url");
+const card = `${site}/#/2027/${code}`;
+const rocket = () => wait(`return document.getElementById("loading").classList.contains("gone") && ${id("rocket")} && true`, "the rocket waits");
+
+if (what === "flow") {
+  await send("Page.navigate", { url: site + "/" });
+  await wait(`return document.getElementById("loading")?.classList.contains("gone")`, "the site loads");
+  await sleep(800);
+  check("the form has its title", (await run(`return document.querySelector("h1")?.textContent`)) === T.title, await run(`return document.querySelector("h1")?.textContent`));
+  await click(id("make-card"), "the button of the form");
+  await sleep(150);
+  check("an empty form shows what is missing", await run(`return [...document.querySelectorAll(".error")].filter(e => e.textContent).length === 2`));
+  await type("card-from", "Noah"); await type("card-to", "Emma"); await sleep(400);
+  await shot("form");
+  await click(id("make-card"), "the button of the form");
+  const url = await wait(`return document.getElementById("share-url")?.value`, "the link");
+  check("the link has the card after #", url === card, url);
+  await wait(`return document.querySelector("img.qr")?.naturalWidth > 100`, "the QR code");
+  await shot("link");
+  await click(button(T.visit), "the button that shows the card"); await rocket(); await sleep(500);
+  check("the sender can go back to the link", !!(await run(`return !!(${button(T.back)})`)));
+  check("the screen can go off before the tap", (await run(`return window.awake.now`)) === 0);
+  check("no sound before the tap", (await run(`return window.audio.map(a => a.state).join()`)) === "suspended");
+  await shot("rocket");
+  await click(id("rocket"), "the rocket"); await sleep(2600);
+  check("1 audio context runs after the tap", (await run(`return window.audio.map(a => a.state).join()`)) === "running", await run(`return window.audio.map(a => a.state).join()`));
+  check("all 4 recordings are ready", (await run(`return (window.decoded ?? []).length`)) === 4);
+  check("the screen stays on while the card plays", (await run(`return window.awake.now`)) === 1);
+  check("Sydney shows its name and its clock", (await run(`return document.querySelector(".place").innerText`)).includes("00:00"));
+  // The picture of the card must also move for a visitor who asked the device for less motion.
+  const pictures = await run(`const c = document.querySelector("canvas"), small = document.createElement("canvas"); small.width = 97; small.height = 131; const g = small.getContext("2d"), seen = new Set();
+    for (let i = 0; i < 12; i++) { await new Promise(r => requestAnimationFrame(r)); g.drawImage(c, 0, 0, 97, 131); seen.add(small.toDataURL()); } return seen.size;`);
+  check("the card moves in each frame", pictures >= 10, pictures + " different pictures in 12 frames");
+  await shot("sydney");
+  await click(button(T.skip), "Skip"); await sleep(900);
+  check("Skip goes away at the sunrise", await run(`return !(${button(T.skip)})`));
+  await wait(`return !!(${button(T.again)})`, "the end");
+  await sleep(3000);
+  check("the screen can go off after the end", (await run(`return window.awake.now`)) === 0);
+  check("a screen reader gets the message", (await run(`return document.querySelector("main .sr[aria-live]").textContent`)).startsWith(T.dear));
+  await shot("end");
+  await click(button(T.again), "Watch again"); await rocket();
+  check("Watch again shows the rocket", await run(`return !!(${id("rocket")})`));
+  await click(button(T.back), "Back to the link");
+  check("the same link is there again", (await wait(`return document.getElementById("share-url")?.value`, "the link again")) === card);
+  // A Korean card has Korean buttons also in an English browser, and an English card has English ones in a Korean browser.
+  const other = lang === "ko" ? ["en", "dear", "Tap the rocket"] : ["ko", "to", "로켓을 눌러 보세요"];
+  await send("Page.navigate", { url: "about:blank" });
+  await send("Page.navigate", { url: `${site}/#/2027/${Buffer.from(JSON.stringify(["Noah", "Emma", other[1], other[0]])).toString("base64url")}` }); await rocket();
+  check("the rocket speaks the language of the card", (await run(`return ${id("rocket")}.innerText.trim()`)) === other[2], await run(`return ${id("rocket")}.innerText`));
+  // The receiver.
+  await send("Page.navigate", { url: "about:blank" }); await send("Page.navigate", { url: card }); await rocket();
+  check("the receiver has no way back to a link", await run(`return !(${button(T.back)})`));
+  check("the title has the name", (await run(`return document.title`)).includes("Emma"), await run(`return document.title`));
+  // Right after the loading screen, 1 short touch must be enough.
+  const place = await run(`const r = ${id("rocket")}.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2];`);
+  await send("Emulation.setTouchEmulationEnabled", { enabled: true });
+  await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: place[0], y: place[1] }] });
+  await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await sleep(300);
+  check("the first touch starts the card with sound", await run(`return !!(${id("skip")}) && window.audio.at(-1).state === "running" && window.awake.now === 1`));
+  await click(button(T.skip), "Skip");
+  await click(button(T.own), "Send your own");
+  await wait(`return document.getElementById("card-from")`, "the form");
+  check("Send your own opens an empty form", await run(`return document.getElementById("card-from").value === "" && document.getElementById("card-to").value === "" && location.hash === "#/"`));
+  await click(id("built-with-button"), "the badge"); await sleep(400);
+  await shot("built-with");
+  await run(`document.querySelector("dialog").close()`);
+  await send("Page.navigate", { url: "about:blank" }); await send("Page.navigate", { url: card.slice(0, -5) });
+  await wait(`return document.querySelector(".notice")`, "a broken link shows a notice");
+} else {
+  await send("Page.navigate", { url: card }); await rocket(); await sleep(2500);
+  await run(`window.frames_ = []; let last = performance.now(); const f = () => { const now = performance.now(); window.frames_.push([now, now - last]); last = now; requestAnimationFrame(f); }; requestAnimationFrame(f);`);
+  if (slow > 1) await send("Emulation.setCPUThrottlingRate", { rate: slow });
+  await click(id("rocket"), "the rocket");
+  await wait(`return ${id("skip")} && true`, "the start"); const begun = await run(`return performance.now()`);
+  await sleep(36500);
+  const frames = await run(`return window.frames_`);
+  const parts = { wait: [-2, 0], Sydney: [0, 5.2], "Seoul far": [5.2, 8.1], "Seoul close": [8.1, 14.9], London: [14.9, 22.9], calendar: [22.9, 26], sunrise: [26, 29.1], letters: [29.1, 34.3] };
+  console.log(name + ", GPU " + (await run(`const g = document.createElement("canvas").getContext("webgl2"); return g.getParameter(g.getExtension("WEBGL_debug_renderer_info").UNMASKED_RENDERER_WEBGL)`)));
+  for (const [part, [a, b]] of Object.entries(parts)) {
+    const mine = frames.filter(([t]) => t >= begun + a * 1000 && t < begun + b * 1000).map(([, d]) => d);
+    if (!mine.length) continue;
+    const fps = 1000 * mine.length / mine.reduce((x, y) => x + y, 0);
+    console.log(`  ${part.padEnd(12)} ${fps.toFixed(0)} frames per second, slowest ${Math.max(...mine).toFixed(0)} ms, over 25 ms: ${mine.filter(d => d > 25).length} of ${mine.length}`);
+  }
+}
+check("no errors on the page", errors.length === 0);
+end(failed ? 1 : 0);

@@ -1,0 +1,13 @@
+The recordings of the card. The pop-up of the site names all of them.
+
+This one is under the Korea Open Government License (KOGL, 공공누리) Type 1. Its source must be named, and it can be changed and used for any purpose:
+
+korean-bell.mp3: 1 strike of 산_망경대산 만봉사_범종 소리 by JICA, (재)전주정보문화산업진흥원, 공유마당, https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13372528&menuNo=200020
+
+These are Creative Commons Zero (CC0), so no name is needed:
+
+fireworks.mp3: 8 bursts of https://freesound.org/people/waxsocks/sounds/254836/ by waxsocks
+big-ben.mp3: the first strike of https://freesound.org/people/SometimesJasmine/sounds/403131/ by SometimesJasmine, with less of the low traffic noise
+paper.mp3: a part of https://freesound.org/people/aldenroth2/sounds/272028/ by aldenroth2
+
+All other sounds are generated in the browser, see `SoundService.scala`.

@@ -1,0 +1,150 @@
+{
+  "format": 1,
+  "code": "ko",
+  "englishName": "Korean",
+  "nativeName": "한국어",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "{name}에게,",
+        "use": "To a friend or a younger person"
+      },
+      {
+        "id": "respectful",
+        "text": "{name}께,",
+        "use": "To an older person or with respect"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "새해 복 많이 받으세요!",
+    "newYearTall": "새해 복 많이|받으세요!",
+    "wish": "건강한 오늘이 행복한 내일로 이어지고,|맞이하는 모든 날이 따뜻한 희망으로 채워지는|한 해가 되기를 바랍니다.",
+    "wishTall": "건강한 오늘이|행복한 내일로 이어지고,|맞이하는 모든 날이|따뜻한 희망으로 채워지는|한 해가 되기를 바랍니다.",
+    "signature": "{sender} 드림"
+  },
+  "places": {
+    "sydney": "호주 시드니",
+    "seoul": "대한민국 서울",
+    "london": "영국 런던"
+  },
+  "calendar": {
+    "december": "{year}년 12월",
+    "january": "{year}년 1월",
+    "sunday": "일요일",
+    "monday": "월요일",
+    "tuesday": "화요일",
+    "wednesday": "수요일",
+    "thursday": "목요일",
+    "friday": "금요일",
+    "saturday": "토요일"
+  },
+  "site": {
+    "page": {
+      "loadingTitle": "잠시만 기다려 주세요",
+      "loadingNote": "로켓을 준비하고 있어요…",
+      "language": "언어"
+    },
+    "form": {
+      "title": "새해 카드 보내기",
+      "lead": "시드니에서 서울과 런던을 지나 새해 첫 해돋이까지 날아가는 카드예요.",
+      "brokenLink": "링크가 완전하지 않아요. 보낸 분에게 링크를 다시 요청하거나, 여기에서 새 카드를 만들어 보세요.",
+      "from": "보내는 분",
+      "fromHint": "내 이름",
+      "fromMissing": "이름을 입력해 주세요.",
+      "to": "받는 분",
+      "toHint": "받는 분 이름",
+      "toMissing": "이름을 입력하거나 ‘이름 없이 보내기’를 선택해 주세요.",
+      "withoutName": "이름 없이 보내기",
+      "messageLanguage": "메시지 언어",
+      "searchLanguage": "언어 검색",
+      "noLanguage": "이 이름의 언어가 없어요.",
+      "greeting": "메시지의 첫 줄",
+      "submit": "카드 만들기"
+    },
+    "link": {
+      "ready": "카드가 준비됐어요! 받는 분: {name}",
+      "readyForAnyone": "카드가 준비됐어요!",
+      "lead": "링크를 보내거나 QR 코드를 보여 주세요.",
+      "qrCode": "링크의 QR 코드",
+      "address": "공유할 링크",
+      "copy": "링크 복사",
+      "copied": "복사됨",
+      "selected": "선택됨",
+      "saveQrCode": "QR 코드 저장",
+      "share": "공유",
+      "shareTitle": "{name}, 새해 카드가 도착했어요",
+      "shareTitleForAnyone": "새해 카드가 도착했어요",
+      "visit": "받는 분의 화면 미리 보기",
+      "changeNames": "이름 바꾸기"
+    },
+    "card": {
+      "tabTitle": "{name}, 새해 카드가 왔어요",
+      "tabTitleForAnyone": "새해 카드가 왔어요",
+      "heading": "{name}, 새해 카드가 도착했어요",
+      "headingForAnyone": "새해 카드가 도착했어요",
+      "picture": "종이 오리기 그림으로 떠나는 새해 여행: 시드니의 불꽃놀이, 서울 보신각의 종, 런던의 빅벤, 1월 1일로 넘어가는 달력, 그리고 새해 첫 해돋이",
+      "tap": "로켓을 눌러 보세요",
+      "skip": "건너뛰기",
+      "again": "다시 보기",
+      "backToLink": "링크로 돌아가기",
+      "sendYourOwn": "나도 보내기"
+    },
+    "builtWith": {
+      "name": "Scala로 만들었어요",
+      "hint": "Scala로 만들었어요: 이 사이트를 만든 라이브러리 보기",
+      "intro": "이 사이트는 Scala 3로 작성했어요. 이 사이트를 만드는 데 쓴 언어와 라이브러리, 도구예요. 링크는 새 탭에서 열려요.",
+      "source": "GitHub에서 소스 코드 보기",
+      "close": "닫기",
+      "languages": "언어",
+      "scalaLibraries": "Scala 라이브러리",
+      "tests": "테스트",
+      "buildTools": "빌드 도구",
+      "webLibraries": "JavaScript 라이브러리와 글꼴",
+      "sounds": "소리"
+    },
+    "libraries": {
+      "scala3": "이 사이트의 모든 코드를 작성한 언어",
+      "scalaJs": "Scala 코드를 브라우저용 JavaScript로 컴파일",
+      "tyrian": "페이지와 앱의 상태를 위한 Elm 방식의 프레임워크",
+      "cats": "함수형 프로그래밍을 위한 타입 클래스",
+      "catsEffect": "그리기와 소리, 저장소 같은 효과를 다루는 IO",
+      "kittens": "Cats의 타입 클래스를 자동으로 유도",
+      "circe": "카드 링크에 있는 JSON을 쓰고 읽기",
+      "refined4s": "이름 등에 쓰는 정제 타입",
+      "scalaJsDom": "브라우저 API의 타입",
+      "hedgehog": "속성 기반 테스트",
+      "sbt": "Scala 코드를 빌드하고 테스트",
+      "sbtCrossproject": "JVM과 Scala.js가 함께 쓰는 코드를 빌드",
+      "sbtDevoops": "Scala와 GitHub를 위한 sbt 설정",
+      "sbtGithubPages": "사이트를 GitHub Pages에 배포",
+      "scalafmt": "Scala 코드의 형식을 정리",
+      "scalafix": "Scala 코드의 린트 규칙과 리팩터링",
+      "vite": "JavaScript와 스타일, 자산을 번들링",
+      "vitePluginScalajs": "Vite를 Scala.js의 결과물과 연결",
+      "qrcodeGenerator": "링크의 QR 코드",
+      "gochiHand": "손글씨 글꼴",
+      "gaegu": "한국어 손글씨 글꼴",
+      "playpenSans": "확장 라틴 문자와 키릴 문자, 그리스 문자, 태국 문자, 데바나가리 문자, 아랍 문자, 히브리 문자 메시지의 글꼴",
+      "notoSerif": "조지아어, 아르메니아어, 라오어, 크메르어, 벵골어, 칸나다어, 구자라트어, 구르무키 문자 펀자브어, 싱할라어 메시지의 글꼴",
+      "kleeOne": "일본어 메시지의 글꼴",
+      "wenkai": "중국어 메시지의 글꼴",
+      "padauk": "버마어 메시지의 글꼴",
+      "kavivanar": "타밀어 메시지의 글꼴",
+      "lakkiReddy": "텔루구어 메시지의 글꼴",
+      "chilanka": "말라얄람어 메시지의 글꼴",
+      "bodoniModa": "달력 숫자의 글꼴",
+      "notoSerifKr": "보신각 현판과 빅벤 숫자의 글꼴",
+      "fireworksSound": "불꽃놀이 소리, waxsocks (CC0)",
+      "koreanBellSound": "망경대산 만봉사 범종 소리, JICA, (재)전주정보문화산업진흥원, 공유마당 (공공누리 제1유형: 출처표시)",
+      "bigBenSound": "빅벤 소리, SometimesJasmine (CC0)",
+      "paperSound": "달력을 뜯는 소리, aldenroth2 (CC0)"
+    }
+  },
+  "confidence": "high",
+  "notes": ""
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- The page of `speed.mjs`. It plays the card and waits for the graphics chip after each frame. -->
+<html lang="en">
+  <head><meta charset="utf-8"><title>Speed</title></head>
+  <body>
+    <script type="module">
+      const q = new URLSearchParams(location.search), report = data => fetch("/report", { method: "POST", body: JSON.stringify(data) });
+      try {
+        const { painter } = await import(q.get("module"));
+        const canvas = document.createElement("canvas"), draw = painter(canvas, +q.get("w"), +q.get("h"), 2, "en", "Noah", "Emma", true);
+        const gl = canvas.getContext("webgl2"), pixel = new Uint8Array(4), seconds = [];
+        const frame = (t, amb) => { const start = performance.now(); draw(t, amb); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); return performance.now() - start; };
+        for (let i = 0; i < 150; i++) frame(0, i / 60);
+        for (let i = 0; i < 2058; i++) { (seconds[Math.floor(i / 60)] ??= []).push(frame(i / 60, i / 60 + 3)); if (i % 60 === 0) await new Promise(done => setTimeout(done)); }
+        await report({ size: [canvas.width, canvas.height], seconds });
+      } catch (error) { await report({ error: String(error?.stack ?? error) }); }
+    </script>
+  </body>
+</html>
