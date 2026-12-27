@@ -6,9 +6,10 @@
 # It waits <delay-seconds> between attempts. It exits with 0 when an attempt succeeds,
 # with the exit code of the last attempt when all attempts fail, and with 2 when the usage is wrong.
 #
-# The deploy uses it for publishToGitHubPages, because one GitHub API error (502, or 422 "request timed out")
-# fails the whole publish and the plugin does not retry. A failed attempt does not change the gh-pages branch,
-# because the plugin moves the branch only after it has created the commit.
+# The deploy uses it for the tasks of sbt-github-pages. The plugin sends a failed GitHub API request again, but
+# the task fails when GitHub has errors for longer, or when Git cannot read or push the gh-pages branch.
+# A failed publish does not change the gh-pages branch, because the plugin moves the branch only after it has
+# created the commit.
 set -u
 
 usage() {

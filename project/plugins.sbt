@@ -2,7 +2,7 @@ addSbtPlugin("org.scala-js" % "sbt-scalajs" % "1.23.0")
 
 addSbtPlugin("org.portable-scala" % "sbt-scalajs-crossproject" % "1.4.0")
 
-addSbtPlugin("io.kevinlee" % "sbt-github-pages" % "0.22.0")
+addSbtPlugin("io.kevinlee" % "sbt-github-pages" % "0.23.0")
 
 val SbtDevOopsVersion = "3.9.1"
 
