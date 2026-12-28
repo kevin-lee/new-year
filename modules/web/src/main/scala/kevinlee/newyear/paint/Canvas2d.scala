@@ -60,7 +60,7 @@ private[paint] trait Canvas2d extends js.Object {
     back: Boolean,
   ): Unit                                                                                                    = js.native
   def rect(x: Double, y: Double, w: Double, h: Double): Unit                                                 = js.native
-  def roundRect(x: Double, y: Double, w: Double, h: Double, r: Double): Unit                                 = js.native
+  def arcTo(ax: Double, ay: Double, bx: Double, by: Double, r: Double): Unit                                 = js.native
   def fill(): Unit                                                                                           = js.native
   def fill(path: Path): Unit                                                                                 = js.native
   def stroke(): Unit                                                                                         = js.native
@@ -134,5 +134,16 @@ private[paint] object Canvas2d {
 
   extension (c: Canvas2d) {
     def turn(direction: TextDirection): Unit = c.direction = direction.code
+
+    /** Adds a box with round corners to the path. Safari has `roundRect` only since version 16, so this does not use it. */
+    def roundBox(x: Double, y: Double, w: Double, h: Double, r: Double): Unit = {
+      val corner = math.max(0.0, math.min(r, math.min(w, h) / 2.0))
+      c.moveTo(x + corner, y)
+      c.arcTo(x + w, y, x + w, y + h, corner)
+      c.arcTo(x + w, y + h, x, y + h, corner)
+      c.arcTo(x, y + h, x, y, corner)
+      c.arcTo(x, y, x + w, y, corner)
+      c.closePath()
+    }
   }
 }

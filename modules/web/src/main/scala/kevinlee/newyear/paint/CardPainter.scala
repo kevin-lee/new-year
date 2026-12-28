@@ -43,6 +43,9 @@ final class CardPainter private (stage: Stage) {
     made
   }
 
+  /** Whether the browser took the WebGL context of the picture away. */
+  def isLost: Boolean = stage.isLost
+
   /** `share` is the part of the full sharpness, for a slow device. */
   def resize(width: Double, height: Double, density: Double, share: Double): Unit =
     pen.resize(width, height, density, share)

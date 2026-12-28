@@ -146,6 +146,9 @@ final private[paint] class Stage(gl: Gl, canvas: dom.HTMLCanvasElement, programs
     picture.shade.foreach(giveBack)
   }
 
+  /** Whether the browser took the context away. The browser tells the page about it a bit later. */
+  def isLost: Boolean = gl.isContextLost()
+
   /** The canvas with the last picture. */
   def picture: dom.HTMLCanvasElement = canvas
 

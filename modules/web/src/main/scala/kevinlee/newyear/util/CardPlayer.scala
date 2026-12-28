@@ -13,6 +13,7 @@ import org.scalajs.dom
 
 import scala.concurrent.duration.*
 import scala.scalajs.js
+import scala.util.Try
 
 /** The clock of the card. For each frame of the browser, it draws the picture of this moment and starts the sounds of this
   * moment. The time of the card stops while the page is hidden.
@@ -21,7 +22,8 @@ import scala.scalajs.js
   * event [[CardPlayer.Moved]] on the document.
   *
   * The browser can take the graphics memory of the page away, for example while a phone shows another app. The card then waits
-  * for it and continues from the same moment. When the memory does not come back, the application hears [[CardPlayer.Failed]].
+  * for it and continues from the same moment. When the memory does not come back, the application hears [[CardPlayer.Failed]]. It
+  * also hears it when the drawing fails.
   *
   * It also moves for a visitor who asked the device for less motion, because the visitor starts it with a tap and can skip it.
   */
@@ -30,7 +32,7 @@ object CardPlayer {
   /** The event on the document when [[moment]] changes. */
   val Moved: String = "new-year-moved"
 
-  /** The event on the document when the browser took the picture away and does not give it back. */
+  /** The event on the document when the drawing failed, or the browser took the picture away and does not give it back. */
   val Failed: String = "new-year-failed"
 
   /** The attribute of the button that starts the card. */
@@ -121,18 +123,19 @@ object CardPlayer {
   }
 
   /** Makes the painter for the canvas on the page, and listens to the browser. */
-  val mount: IO[Unit] =
+  val mount: IO[Unit] = {
     for {
       _      <- Browser.awaitElement(Ids.Picture)
       target <- IO.fromOption(canvas(Ids.Picture))(new NoSuchElementException("The page has no canvas"))
       made   <- IO(CardPainter.make(target).map(listen(target, _)))
       _      <- IO.fromEither(made.leftMap(new IllegalStateException(_)))
     } yield ()
+  }.onError(_ => IO { picture = Picture.Missing })
 
   private def listen(target: dom.HTMLCanvasElement, painter: CardPainter): Unit = {
     picture = Picture.Ready(painter)
     fit(target)
-    val resized: js.Function1[dom.Event, Unit]  = _ => fit(target)
+    val resized: js.Function1[dom.Event, Unit]  = _ => attempt(fit(target))(())
     dom.window.addEventListener("resize", resized)
     val hidden: js.Function1[dom.Event, Unit]   = _ => {
       // A hidden page gets no frames. It is set for both changes, because the browser can still draw a frame between them.
@@ -151,7 +154,7 @@ object CardPlayer {
       losePicture()
     }
     target.addEventListener("webglcontextlost", lost)
-    val restored: js.Function1[dom.Event, Unit] = _ => restorePicture(target)
+    val restored: js.Function1[dom.Event, Unit] = _ => attempt(restorePicture(target))(())
     target.addEventListener("webglcontextrestored", restored)
     SoundService.load()
   }
@@ -188,6 +191,24 @@ object CardPlayer {
     val _ = dom.document.dispatchEvent(new dom.Event(Failed))
   }
 
+  /** Runs a part of the drawing. When it fails, the card ends, and the result is `failed`. */
+  private def attempt[A](draw: => A)(failed: => A): A = Try(draw).fold(
+    { error =>
+      error.printStackTrace()
+      losePainter()
+      failed
+    },
+    identity,
+  )
+
+  /** The same drawing would fail again, so there is no second try. Only an error of a lost context is different, because the
+    * browser can give the context back.
+    */
+  private def losePainter(): Unit = picture match {
+    case Picture.Ready(painter) => if (painter.isLost) losePicture() else giveUp()
+    case Picture.Missing | Picture.Lost => ()
+  }
+
   /** The old textures and shaders are gone, so this makes a new painter. */
   private def restorePicture(target: dom.HTMLCanvasElement): Unit = picture match {
     case Picture.Lost =>
@@ -215,15 +236,15 @@ object CardPlayer {
   /** Draws the first picture and then all the next ones. */
   private val run: IO[Unit] = IO {
     running = true
-    if (painter.isDefined) startFrames() else ()
+    startFrames()
   }
 
   /** The first frame draws all sheets, so it is slow. Its time does not count. */
-  private def startFrames(): Unit = {
+  private def startFrames(): Unit = if (painter.isDefined) {
     fresh = true
     frame(dom.window.performance.now())
     fresh = true
-  }
+  } else ()
 
   private def fit(target: dom.HTMLCanvasElement): Unit = {
     val width  = target.clientWidth.toDouble
@@ -247,7 +268,7 @@ object CardPlayer {
 
   /** Makes the postcards of the calendar one after the other. With `pause`, the page can answer the visitor between them. */
   private def makePostcards(pause: FiniteDuration): IO[Unit] =
-    IO.sleep(pause) *> IO(painter.forall(_.prepare()))
+    IO.sleep(pause) *> IO(attempt(painter.forall(_.prepare()))(true))
       .flatMap(done => if (done) IO.unit else makePostcards(pause))
 
   /** Starts the picture behind the loading screen, and waits until the page can answer a tap at once: the fonts are there,
@@ -289,7 +310,9 @@ object CardPlayer {
 
   private val onFrame: js.Function1[Double, Unit] = now => frame(now)
 
-  private def frame(now: Double): Unit = {
+  private def frame(now: Double): Unit = attempt(drawFrame(now))(())
+
+  private def drawFrame(now: Double): Unit = {
     val step = if (fresh) 0.0 else FrameStep.between(last, now)
     last = now
     fresh = false

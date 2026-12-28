@@ -294,7 +294,7 @@ final private[paint] class Pen(stage: Stage, flag: Canvas2d) {
   def round(x: Double, y: Double, w: Double, h: Double, r: Double, f: Ink): Unit = {
     ink(f)
     c.beginPath()
-    c.roundRect(x, y, w, h, r)
+    c.roundBox(x, y, w, h, r)
     c.fill()
   }
 
@@ -712,7 +712,7 @@ final private[paint] class Pen(stage: Stage, flag: Canvas2d) {
       c.moveTo(x - w / 2.0 + w * u + w / n, y - q * 0.4)
       c.ellipse(x - w / 2.0 + w * u, y - q * 0.4, w / n * 0.95, q * 0.72, 0, 0, Tau)
     }
-    c.roundRect(x - w / 2.0, y - h * 0.34, w, h * 0.44, h * 0.2)
+    c.roundBox(x - w / 2.0, y - h * 0.34, w, h * 0.44, h * 0.2)
   }
 
   def cloud(x: Double, y: Double, w: Double, h: Double, color: Color, edge: Color, seed: Int): Unit = saved {

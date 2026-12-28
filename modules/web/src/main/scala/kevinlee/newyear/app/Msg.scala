@@ -9,7 +9,7 @@ enum Msg {
   case CapabilitiesDetected(capabilities: Capabilities)
   case PictureMounted
 
-  /** The browser cannot draw the card, or it took the picture away later and did not give it back. */
+  /** The browser cannot draw the card, the drawing failed later, or the browser took the picture away and did not give it back. */
   case PictureFailed
   case RouteChanged(route: Route)
 
