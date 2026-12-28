@@ -45,7 +45,7 @@ Every part of a scene is a sheet of paper that throws a shadow on the sheets bel
 - At the end of each frame, a WebGL2 shader (`PaperShader`) gives the picture its paper grain and adds the light of the sparks and the sun.
 - When most frames come late, the picture gets less sharp (`Pace`).
 - The browser can take the WebGL context away, for example while a phone shows another app. `CardPlayer` then stops the card and its sounds, makes a new `CardPainter` when the context comes back, and continues from the same moment. When it does not come back in 3 seconds, the visitor reads the message as a text.
-- When the drawing fails, in the first frame or later, `CardPlayer` stops the card, and the visitor gets the letter: the message as a text on a paper card. `LetterPainter` draws the animal of the year on it with a 2D canvas only. When this fails too, the words stay.
+- When the drawing fails, in the first frame or later, `CardPlayer` stops the card, and the visitor gets the letter: the message as a text on a paper card. `LetterPainter` draws the animal of the year on it with a 2D canvas only. When this fails too, the words stay. To see the letter in any browser, put `?debug=text` before the `#` of a card, for example `http://localhost:5173/?debug=text#/2027/...`.
 
 After a change of the drawing, measure the time for each frame in Safari's engine and in Chrome. The goal on a computer is about 4 ms, because a phone is slower:
 
