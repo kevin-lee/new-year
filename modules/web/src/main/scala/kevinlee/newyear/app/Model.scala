@@ -6,6 +6,8 @@ import cats.{Eq, Show}
 import kevinlee.newyear.card.{CardStage, CardTime, CardYear, PlaceLabel}
 import kevinlee.newyear.i18n.{Greeting, Language, SiteLanguage}
 import kevinlee.newyear.model.{NewYearCard, PersonName, Receiver, Route}
+import refined4s.*
+import refined4s.modules.cats.derivation.*
 
 import scala.scalajs.js.JSStringOps.*
 import scala.scalajs.js.UnicodeNormalizationForm
@@ -96,8 +98,25 @@ enum LinkCopy derives Eq, Show {
   case Selected
 }
 
-/** The link for the apps whose preview opens the first page with the normal link. */
-final case class OtherLink(url: String, copy: LinkCopy) derives Eq, Show
+type CopyNumber = CopyNumber.Type
+
+/** The number of a copy. Each copy gets the next number, also when it is a copy of another link. So the timer of an older
+  * copy never has the number of a newer one.
+  */
+object CopyNumber extends Newtype[Int], CatsEqShow[Int] {
+
+  /** The number before the first copy. No timer has it. */
+  val NoCopy: CopyNumber = CopyNumber(0)
+
+  extension (number: CopyNumber) {
+    def next: CopyNumber = CopyNumber(number.value + 1)
+  }
+}
+
+/** The link for the apps whose preview opens the first page with the normal link. `copyNumber` is the number of its last
+  * copy.
+  */
+final case class OtherLink(url: String, copy: LinkCopy, copyNumber: CopyNumber) derives Eq, Show
 
 /** The QR code of a link. */
 enum QrPicture derives Eq, Show {
@@ -112,13 +131,16 @@ enum QrPicture derives Eq, Show {
   case TooLong
 }
 
-/** A link to share: the address, and its QR code. `other` is the second link of the page. */
+/** A link to share: the address, and its QR code. `other` is the second link of the page. `copyNumber` is the number of the
+  * last copy of `url`.
+  */
 final case class SharedLink(
   card: NewYearCard,
   url: String,
   other: OtherLink,
   qr: QrPicture,
   copy: LinkCopy,
+  copyNumber: CopyNumber,
 ) derives Eq,
       Show
 
@@ -128,6 +150,15 @@ object SharedLink {
     /** The link with no result of an older copy. */
     def withNoCopy: SharedLink =
       link.copy(copy = LinkCopy.Ready, other = link.other.copy(copy = LinkCopy.Ready))
+
+    /** The link after the time of the copy with this `number`. A button with a newer copy keeps its result. */
+    def withCopyOver(number: CopyNumber): SharedLink = {
+      val other = link.other
+      link.copy(
+        copy = if (link.copyNumber === number) LinkCopy.Ready else link.copy,
+        other = if (other.copyNumber === number) other.copy(copy = LinkCopy.Ready) else other,
+      )
+    }
   }
 }
 
@@ -163,7 +194,7 @@ enum PictureState derives Eq, Show {
 /** `base` is the address of the site. `site` is the language of the site. `sent` is the link of the sender who looks at the
   * own card. `titleHasName` is false until Google Analytics can no longer read the title of the browser tab.
   * `builtWithOpen` is true while the pop-up with the libraries of the site shows, and `languagePicker` is there while the
-  * pop-up with the languages of a message shows.
+  * pop-up with the languages of a message shows. `lastCopy` is the number of the last copy of any link.
   */
 final case class Model(
   base: String,
@@ -176,6 +207,7 @@ final case class Model(
   titleHasName: Boolean,
   builtWithOpen: Boolean,
   languagePicker: Option[LanguagePicker],
+  lastCopy: CopyNumber,
 ) derives Eq,
       Show
 
@@ -193,6 +225,7 @@ object Model {
     titleHasName = false,
     builtWithOpen = false,
     languagePicker = none[LanguagePicker],
+    lastCopy = CopyNumber.NoCopy,
   )
 
   def pageOf(route: Route): Page = route match {

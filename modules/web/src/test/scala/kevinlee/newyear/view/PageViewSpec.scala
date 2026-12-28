@@ -197,7 +197,7 @@ object PageViewSpec extends Properties {
         statuses(sharePage(site, Msg.LinkCopied(LinkCopy.Selected))) ==== List(texts.selectedStatus, ""),
         statuses(sharePage(site, Msg.OtherLinkCopied(LinkCopy.Copied))) ==== List("", texts.copiedStatus),
         statuses(sharePage(site, Msg.OtherLinkCopied(LinkCopy.Selected))) ==== List("", texts.selectedStatus),
-        statuses(sharePage(site, Msg.LinkCopied(LinkCopy.Copied), Msg.LinkCopied(LinkCopy.Ready))) ==== List("", ""),
+        statuses(sharePage(site, Msg.LinkCopied(LinkCopy.Copied), Msg.CopyTimeOver(CopyNumber(1)))) ==== List("", ""),
       )
     })
   }
