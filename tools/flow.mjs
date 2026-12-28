@@ -1,9 +1,11 @@
 // Clicks through the built site in headless Chrome, as a sender and as a receiver.
 //
-// node tools/flow.mjs <dist folder> <out folder> <flow|lost|away|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
+// node tools/flow.mjs <dist folder> <out folder> <flow|lost|broken|away|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
 //
 // flow:  the form, the link, the card, Skip, Watch again and Send your own. It checks each step and writes screenshots.
 // lost:  the browser takes the WebGL context of the picture away and gives it back, or does not give it back.
+// broken: the drawing fails in the first frame, while the card plays, or after a loss of the context. The visitor gets the letter.
+//        A browser with no `roundRect` plays the card.
 // away:  the visitor leaves the page and comes back, with and without a loss of the context. The card must not skip a part.
 // speed: plays the whole card, and tells the frames per second of each part.
 // --slow makes the processor n times slower. The graphics chip keeps its speed, so this is not the speed of a phone. See `tools/speed`.
@@ -181,6 +183,65 @@ if (what === "flow") {
   check("the loading screen shows", await run(`return !document.getElementById("loading").classList.contains("gone")`));
   await lose(); await sleep(300); await giveBack(); await rocket(); await sleep(300);
   await alive("the picture is there after a loss behind the loading screen");
+} else if (what === "broken") {
+  // Each part gets a new page. `before` runs before the scripts of the page.
+  const fresh = async (before, address = card) => {
+    const { result } = await send("Page.addScriptToEvaluateOnNewDocument", { source: before });
+    await send("Page.navigate", { url: "about:blank" }); await send("Page.navigate", { url: address });
+    await wait(`return document.readyState === "complete"`, "the page");
+    await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: result.identifier });
+  };
+  const gone = `document.getElementById("loading").classList.contains("gone")`;
+  const letter = () => run(`return document.querySelector(".letter")?.innerText ?? ""`);
+  // Each frame uses this function of the graphics chip.
+  const fail = `window.draws = WebGL2RenderingContext.prototype.drawArrays; WebGL2RenderingContext.prototype.drawArrays = () => { throw new Error("the drawing fails"); };`;
+  const work = `WebGL2RenderingContext.prototype.drawArrays = window.draws;`;
+  const lose = `window.loss = document.querySelector("canvas").getContext("webgl2").getExtension("WEBGL_lose_context"); window.loss.loseContext();`;
+  const alive = async label => {
+    const seen = await run(`const c = document.querySelector("canvas"); if (!c) return 0; const small = document.createElement("canvas"); small.width = 97; small.height = 131; const g = small.getContext("2d"), all = new Set();
+      for (let i = 0; i < 12; i++) { await new Promise(r => requestAnimationFrame(r)); g.drawImage(c, 0, 0, 97, 131); all.add(small.toDataURL()); } return all.size;`);
+    check(label, seen >= 10, seen + " different pictures in 12 frames");
+  };
+  const lettered = async label => {
+    await wait(`return ${gone} && document.querySelector(".letter")`, label);
+    check(`${label}: the letter has the message, and no canvas`, (await letter()).startsWith(T.dear) && (await run(`return !document.querySelector("canvas")`)), await letter());
+    check(`${label}: the screen can go off`, (await run(`return window.awake.now`)) === 0);
+    check(`${label}: the console has the error`, errors.some(e => e.includes("the drawing fails")));
+    errors.length = 0;
+  };
+  const play = async () => { await rocket(); await click(id("rocket"), "the rocket"); await sleep(1200); };
+
+  await fresh(`delete CanvasRenderingContext2D.prototype.roundRect;`); await play();
+  await alive("the card plays with no roundRect");
+  check("no errors with no roundRect", errors.length === 0);
+  errors.length = 0;
+
+  await fresh(fail); await lettered("an error in the first frame"); await sleep(1000); await shot("letter");
+  await fresh(fail, site + "/");
+  await wait(`return ${gone} && document.getElementById("card-from")`, "the form after an error in the first frame");
+  errors.length = 0;
+
+  await fresh(""); await play(); await run(fail); await lettered("an error while the card plays");
+  check("the letter has the badge", await run(`return !!(${id("built-with-button")})`));
+
+  await fresh(""); await play(); await run(lose); await sleep(300);
+  await run(fail + `window.loss.restoreContext();`); await lettered("an error after the context is back");
+
+  // A new size of the page needs new pictures on the graphics chip.
+  await fresh(""); await play();
+  await run(`WebGL2RenderingContext.prototype.createFramebuffer = () => { throw new Error("the drawing fails"); };`);
+  await send("Emulation.setDeviceMetricsOverride", { width: height, height: width, deviceScaleFactor: 1, mobile: phone });
+  await lettered("an error after a new size of the page");
+  await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: phone ? 3 : 2, mobile: phone });
+
+  // The context can be lost before the page hears about it. Then the picture can still come back.
+  await fresh(""); await play();
+  await run(`const get = WebGL2RenderingContext.prototype.isContextLost; WebGL2RenderingContext.prototype.isContextLost = () => true; ${fail} await new Promise(r => setTimeout(r, 200)); ${work} WebGL2RenderingContext.prototype.isContextLost = get; ${lose}`);
+  await sleep(500);
+  check("an error of a lost context does not show the letter", (await letter()) === "");
+  await run(`window.loss.restoreContext();`); await sleep(500);
+  await alive("the card continues after an error of a lost context");
+  errors.length = 0;
 } else if (what === "away") {
   // A hidden page gets no frames. Headless Chrome never hides its page, so this keeps the frames until the visitor is back.
   await send("Page.addScriptToEvaluateOnNewDocument", { source: `
