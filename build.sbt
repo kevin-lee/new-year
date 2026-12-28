@@ -92,6 +92,14 @@ lazy val web = project
     testFrameworks += TestFramework("hedgehog.sbt.Framework"),
   )
 
+// The names of the libraries that the script of the site is built with. `LicenseNoticesSpec` compares them with the notices.
+lazy val listLibraries = Def.task {
+  val target = (Test / resourceManaged).value / "web-libraries.txt"
+  val jars   = (web / Runtime / externalDependencyClasspath).value.map(_.data.name)
+  IO.write(target, jars.distinct.sorted.mkString("", "\n", "\n"))
+  Seq(target)
+}
+
 /* Writes `index.html` on the JVM, with the Google tag when `GA_TRACKING_ID` is set (see `GenerateSite`). */
 lazy val gen = project
   .in(file("modules/gen"))
@@ -99,6 +107,7 @@ lazy val gen = project
   .settings(
     name := "gen",
     libraryDependencies ++= libs.tyrianTags.value :: testDeps.value,
+    Test / resourceGenerators += listLibraries.taskValue,
     testFrameworks += TestFramework("hedgehog.sbt.Framework"),
     Compile / mainClass := Some("kevinlee.newyear.gen.GenerateSite"),
     // `gen/run` runs in its own JVM, in the root folder of the repository, so it writes `index.html` there.
