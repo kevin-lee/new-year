@@ -13,7 +13,7 @@ object Texts {
   def tabTitleFor(texts: SiteTexts, card: NewYearCard): String =
     withReceiver(card, texts.card.tabTitle, texts.card.tabTitleForAnyone)
 
-  /** The heading of a card in a browser that cannot draw it. */
+  /** The heading of a card for a screen reader, with the animation and with the letter. */
   def headingFor(texts: SiteTexts, card: NewYearCard): String =
     withReceiver(card, texts.card.heading, texts.card.headingForAnyone)
 

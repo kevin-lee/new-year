@@ -31,6 +31,7 @@ object PageViewSpec extends Properties {
     example("the place name stays in the language of the card", placeLanguage),
     example("a screen reader gets the message at the end, and not before", message),
     example("a browser that cannot draw shows the message as a text", letter),
+    example("a screen reader gets the heading of the letter in the language of its button", letterHeading),
     example("nobody sees the marks for the lines", noMarks),
     example("the page has only one canvas, and it has a description", picture),
   )
@@ -267,6 +268,40 @@ object PageViewSpec extends Properties {
         has(page, "Send your own"),
         "<canvas[^>]*>".r.findAllIn(page).toList.flatMap(attributeOf("id")) ==== List(Ids.LetterPicture),
       )
+    )
+  }
+
+  /** The language of `main` and the text of the hidden heading in it. */
+  private def headingOf(page: String): List[(String, String)] =
+    """<main[^>]* lang="([^"]*)"[^>]*><h1 class="sr">([^<]*)</h1>"""
+      .r
+      .findAllMatchIn(page)
+      .map(found => (found.group(1), found.group(2)))
+      .toList
+
+  /** The page with the animation has the same heading and the same language. */
+  def letterHeading: Result = Language.parse("ko").fold(Result.failure) { korean =>
+    // The site has no texts in this language, so the heading and the button are in the language of the site.
+    val messageOnly = korean.copy(code = "ja")
+
+    def check(shown: NewYearCard, lang: String, heading: String): List[Result] = {
+      val model = ready(Route.Card(shown))
+      val page  = html(model.copy(picture = PictureState.Missing))
+      List(
+        headingOf(page) ==== List((lang, heading)),
+        headingOf(html(model)) ==== List((lang, heading)),
+        "<h1".r.findAllIn(page).length ==== 1,
+        "<p class=\"letter-wish\"[^>]*>".r.findAllIn(page).toList.flatMap(attributeOf("lang")).distinct ====
+          List(shown.language.code),
+      )
+    }
+
+    Result.all(
+      check(card, "en", "Emma, a New Year card is here for you") ++
+        check(card.copy(to = none), "en", "A New Year card is here for you") ++
+        check(card.copy(language = korean), "ko", "Emma, 새해 카드가 도착했어요") ++
+        check(card.copy(language = korean, to = none), "ko", "새해 카드가 도착했어요") ++
+        check(card.copy(language = messageOnly), "en", "Emma, a New Year card is here for you")
     )
   }
 
