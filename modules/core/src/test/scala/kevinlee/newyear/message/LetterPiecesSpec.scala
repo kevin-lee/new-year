@@ -14,6 +14,7 @@ object LetterPiecesSpec extends Properties {
     example("a joined letter is 1 piece in the scripts with no line above the letters", noLines),
     example("a Tamil letter with a dot is alone, but not in the 2 joined shapes", tamil),
     example("a sign that keeps 2 letters apart does not join them", apart),
+    example("letters with a joiner between them stay together", joined),
     example("Arabic letters stay together until a letter that does not join the next one", arabic),
     example("the letters of Urdu, Persian and Shahmukhi join too", otherArabic),
     example("vowel marks do not change where Arabic letters join", arabicMarks),
@@ -67,6 +68,13 @@ object LetterPiecesSpec extends Properties {
       parts(LetterPieces.smallest)("क्\u200cष" -> List("क्\u200c", "ष")),
       splits("می\u200cکنم"                     -> List("می\u200c", "کنم")),
     )
+  )
+
+  def joined: Result = splits(
+    "ه\u200Dم"    -> List("ه\u200Dم"),
+    "a\u200Db"    -> List("a\u200Db"),
+    "ශ්\u200Dරී"  -> List("ශ්\u200Dරී"),
+    "👩\u200D👧a" -> List("👩\u200D👧", "a"),
   )
 
   def arabic: Result = splits(

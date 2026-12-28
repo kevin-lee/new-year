@@ -17,6 +17,7 @@ object UpdateSpec extends Properties {
     example("a card with no receiver is for anyone", noReceiver),
     example("an empty sender keeps the form, shows what is missing and moves the focus there", missingSender),
     example("a sender with no name in To must choose a card with no name", missingReceiver),
+    example("a name with no visible character is missing in From and in To", invisibleNames),
     example("a card with no name keeps the typed name for later", withoutName),
     example(
       "the picture changes with the language of the message, and not with each letter of a name",
@@ -132,6 +133,21 @@ object UpdateSpec extends Properties {
       )
     )
   }
+
+  def invisibleNames: Result = Result.all(
+    List("\u200B", "\u2060", "\u3164").flatMap { typed =>
+      val (noSender, toFrom) = Update.all(home, List(Msg.FromTyped(typed), Msg.ToTyped("Emma"), Msg.MakeCard))
+      val (noReceiver, toTo) = Update.all(home, List(Msg.FromTyped("Noah"), Msg.ToTyped(typed), Msg.MakeCard))
+      List(
+        noSender.page ==== Page.Ask(false),
+        noSender.form.sender ==== None,
+        toFrom.lastOption ==== Some(Effect.Focus(Ids.From)),
+        noReceiver.page ==== Page.Ask(false),
+        noReceiver.form.receiverMissing ==== true,
+        toTo.lastOption ==== Some(Effect.Focus(Ids.To)),
+      )
+    }
+  )
 
   def withoutName: Result = {
     val (model, found) = Update.all(home, List(Msg.ToTyped("Emma"), Msg.WithoutNameSet(true)))
