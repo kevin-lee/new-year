@@ -128,8 +128,7 @@
   justify-content: center;
 }
 
-.end button,
-.letter .own {
+.end button {
   min-height: 44px;
   padding: 11px 20px;
   border: 1.5px solid #5b1722;
@@ -138,8 +137,7 @@
   color: #5b1722;
 }
 
-.end .own,
-.letter .own {
+.end .own {
   background: #5b1722;
   color: #fff3dc;
 }

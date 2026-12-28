@@ -2,6 +2,7 @@ package kevinlee.newyear.app
 
 import cats.derived.*
 import cats.{Eq, Show}
+import kevinlee.newyear.card.CardYear
 import kevinlee.newyear.i18n.{Language, SiteLanguage}
 import kevinlee.newyear.model.{NewYearCard, Route}
 import kevinlee.newyear.site.TrackedPage
@@ -48,6 +49,9 @@ enum Effect derives Eq, Show {
 
   /** Goes back to the rocket that waits, with no sound. */
   case ResetCard
+
+  /** Draws the animal of the year on the letter, which a browser shows when it cannot draw the card. */
+  case DrawLetter(year: CardYear)
 
   // the link
   case DrawQr(url: String)

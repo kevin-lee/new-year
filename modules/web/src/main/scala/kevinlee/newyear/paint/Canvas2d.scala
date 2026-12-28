@@ -84,6 +84,9 @@ private[paint] trait Canvas2d extends js.Object {
     w: Double,
     h: Double,
   ): Unit                                                                                                    = js.native
+  def createPattern(image: dom.HTMLCanvasElement, repetition: String): js.Any                                = js.native
+  def createImageData(w: Double, h: Double): dom.ImageData                                                   = js.native
+  def putImageData(data: dom.ImageData, x: Double, y: Double): Unit                                          = js.native
   def createLinearGradient(x0: Double, y0: Double, x1: Double, y1: Double): Gradient                         = js.native
   def createRadialGradient(x0: Double, y0: Double, r0: Double, x1: Double, y1: Double, r1: Double): Gradient = js.native
 }

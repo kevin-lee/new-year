@@ -65,12 +65,19 @@ object MessageLayout {
       List(MessageLine(texts.signature.fill(card.from.value), LineRole.Signature, 0.38, 0.6))
   }
 
-  /** The whole message as a text, for a screen reader. */
-  def textOf(card: NewYearCard): List[String] = {
+  /** The parts of the message as texts, for a page with no picture. */
+  def partsOf(card: NewYearCard): List[(LineRole, String)] = {
     val texts = card.language.message
-    card.to.map(to => to.greeting.text.fill(to.name.value)).toList ++
-      List(texts.newYear.plain, texts.wish.plain, texts.signature.fill(card.from.value))
+    card.to.map(to => LineRole.Greeting -> to.greeting.text.fill(to.name.value)).toList ++
+      List(
+        LineRole.NewYear   -> texts.newYear.plain,
+        LineRole.Wish      -> texts.wish.plain,
+        LineRole.Signature -> texts.signature.fill(card.from.value),
+      )
   }
+
+  /** The whole message as a text, for a screen reader. */
+  def textOf(card: NewYearCard): List[String] = partsOf(card).map { case (_, text) => text }
 
   /** A piece with its place in the order of reading, or a space. */
   final private case class Piece(text: String, direction: TextDirection, index: Option[Int])

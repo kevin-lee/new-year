@@ -4,7 +4,7 @@ import cats.syntax.all.*
 import kevinlee.newyear.app.*
 import kevinlee.newyear.card.{CardPlace, CardStage}
 import kevinlee.newyear.i18n.{Language, Languages, SiteLanguage, SiteTexts}
-import kevinlee.newyear.message.{MessageFont, MessageLayout}
+import kevinlee.newyear.message.{LineRole, MessageFont, MessageLayout}
 import kevinlee.newyear.model.{NewYearCard, PersonName}
 import kevinlee.newyear.util.{CardPlayer, EnterKey, LinkCopier}
 import org.scalajs.dom
@@ -306,11 +306,27 @@ object PageView {
     )
   }
 
-  /** The card in a browser that cannot draw it. */
+  private def letterClass(role: LineRole): String = role match {
+    case LineRole.Greeting => "letter-greeting"
+    case LineRole.NewYear => "letter-new-year"
+    case LineRole.Wish => "letter-wish"
+    case LineRole.Signature => "letter-signature"
+  }
+
+  /** The card in a browser that cannot draw the animation. The words are texts and not a part of the picture, so they show
+    * also when the browser cannot draw the picture.
+    */
   private def letter(model: Model, card: NewYearCard): Html[Msg] = {
     val attributes = written(card.language, card.from :: card.to.toList.map(_.name))
-    tag("main")(cls := "card letter")(
-      MessageLayout.textOf(card).map(line => p(attributes)(text(line))) :+ nextStep(model, card)
+    val year       = p((cls := "letter-year") :: attributes)(text(card.language.calendar.titleOf(card.year)))
+    val message    = MessageLayout.partsOf(card).map {
+      case (role, line) => p((cls := letterClass(role)) :: attributes)(text(line))
+    }
+    tag("main")(cls := "letter")(
+      div(cls := "letter-paper")(
+        div(cls := "letter-window", attribute("aria-hidden", "true"))(tag("canvas")(id := Ids.LetterPicture)()),
+        div(cls := "letter-words")((year :: message) :+ nextStep(model, card)),
+      )
     )
   }
 }

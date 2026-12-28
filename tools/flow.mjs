@@ -164,9 +164,9 @@ if (what === "flow") {
   check("the wait stops while the page is hidden", (await letter()) === "");
   await hide(false); await sleep(1000);
   check("the whole wait starts again when the visitor is back", (await letter()) === "");
-  await wait(`return document.querySelector(".letter")`, "the letter");
-  check("the letter has the message", (await letter()).startsWith(T.dear), await letter());
-  check("the letter has no canvas and no sound", (await run(`return !document.querySelector("canvas")`)) && (await sound()) === "suspended", await sound());
+  await wait(`return document.querySelector(".letter")`, "the letter"); await sleep(300);
+  check("the letter has the message", (await letter()).includes(T.dear), await letter());
+  check("the letter has no animation and no sound", (await run(`return !document.getElementById("picture")`)) && (await sound()) === "suspended", await sound());
   check("the screen can go off with the letter", (await run(`return window.awake.now`)) === 0);
   check("the letter has the badge", await run(`return !!(${id("built-with-button")})`));
   await shot("letter");
@@ -204,7 +204,9 @@ if (what === "flow") {
   };
   const lettered = async label => {
     await wait(`return ${gone} && document.querySelector(".letter")`, label);
-    check(`${label}: the letter has the message, and no canvas`, (await letter()).startsWith(T.dear) && (await run(`return !document.querySelector("canvas")`)), await letter());
+    check(`${label}: the letter has the message, and no animation`, (await letter()).includes(T.dear) && (await run(`return !document.getElementById("picture")`)), await letter());
+    const colors = await run(`await new Promise(r => setTimeout(r, 300)); const c = document.getElementById("letter-picture"); return c.width > 100 ? new Set(new Uint32Array(c.getContext("2d").getImageData(0, 0, c.width, c.height).data.buffer)).size : 0;`);
+    check(`${label}: the letter has its picture`, colors > 1000, colors + " colors");
     check(`${label}: the screen can go off`, (await run(`return window.awake.now`)) === 0);
     check(`${label}: the console has the error`, errors.some(e => e.includes("the drawing fails")));
     errors.length = 0;
@@ -217,6 +219,11 @@ if (what === "flow") {
   errors.length = 0;
 
   await fresh(fail); await lettered("an error in the first frame"); await sleep(1000); await shot("letter");
+  // The 2D canvas can fail too. The words stay.
+  await fresh(fail + `CanvasRenderingContext2D.prototype.createPattern = () => { throw new Error("no letter picture"); };`);
+  await wait(`return ${gone} && document.querySelector(".letter-window")?.hidden`, "the window of the letter goes away when its picture fails");
+  check("the words stay when the picture of the letter fails", (await letter()).includes(T.dear), await letter());
+  errors.length = 0;
   await fresh(fail, site + "/");
   await wait(`return ${gone} && document.getElementById("card-from")`, "the form after an error in the first frame");
   errors.length = 0;

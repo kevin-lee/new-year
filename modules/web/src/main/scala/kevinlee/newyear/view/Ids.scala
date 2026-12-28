@@ -8,6 +8,9 @@ object Ids {
   /** The canvas with the card, and the canvas above it for the fades with no motion. */
   val Picture: String = "picture"
 
+  /** The canvas with the animal of the year, on the letter. */
+  val LetterPicture: String = "letter-picture"
+
   val From: String            = "card-from"
   val To: String              = "card-to"
   val WithoutName: String     = "card-without-name"
