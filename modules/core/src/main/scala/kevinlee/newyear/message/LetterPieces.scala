@@ -12,11 +12,6 @@ import kevinlee.newyear.model.Graphemes
   */
 object LetterPieces {
 
-  /** The signs that take the vowel of a letter away: in Devanagari, Bengali, Gurmukhi, Gujarati, Oriya, Telugu, Kannada,
-    * Malayalam and Sinhala. The next letter then joins. The one of Tamil is not here, because it is a dot above the letter.
-    */
-  private val Joining: Set[Int] = Set(0x094d, 0x09cd, 0x0a4d, 0x0acd, 0x0b4d, 0x0c4d, 0x0ccd, 0x0d4d, 0x0dca)
-
   /** The only Tamil letters that join. */
   private val TamilJoined: List[(String, String)] = List("க்" -> "ஷ", "ஸ்" -> "ரீ", "ஶ்" -> "ரீ")
 
@@ -63,12 +58,14 @@ object LetterPieces {
   private def joins(before: String, next: String): Boolean = {
     val codes = Graphemes.codePoints(before)
     val first = next.codePointAt(0)
-    val south = codes.lastOption.exists(Joining.contains) && Character.isLetter(first)
+    val south = codes.lastOption.exists(Graphemes.VowelKillers.contains) && Character.isLetter(first)
     val tamil = TamilJoined.exists { case (one, other) => before.endsWith(one) && next.startsWith(other) }
     // The sign that keeps 2 letters apart is not a mark, so it is the last code here and does not join.
     val arab  = isArabicLetter(first) &&
       codes.reverse.dropWhile(isMark).headOption.exists(code => isArabicLetter(code) && !isIn(ArabicEnds, code))
-    south || tamil || arab
+    // The joiner asks for the joined shape of the 2 letters around it.
+    val asked = codes.lastOption.contains_(Graphemes.Joiner) && next =!= " "
+    south || tamil || arab || asked
   }
 
   /** Whether 1 line goes through the end of `before` and the start of `next`. The digits and the marks have no line. */

@@ -16,6 +16,7 @@ object RouteSpec extends Properties {
     property("a link gives back its card, with names in any script", roundTrip),
     property("a link has only characters that an address does not escape", plainAddress),
     example("the links that people already have stay readable", knownLinks),
+    example("a link with a name that is too long opens the card with a shorter name", longNames),
     example("a broken link is a broken card", broken),
     property("a link that lost its end is not a card of other names", cutLink),
     example("each other address is the home page", home),
@@ -72,6 +73,19 @@ object RouteSpec extends Properties {
     })
   }
 
+  def longNames: Result = Result.all(
+    List(
+      "x" * 60                 -> "x" * 40,
+      "x\u200D" * 60           -> "x\u200D" * 40,
+      "x" + "\u0301" * 3000    -> ("x" + "\u0301" * 399),
+      "👨‍👩‍👧‍👦" * 40       -> "👨‍👩‍👧‍👦" * 40,
+      "\u200BNo\u200Bah\u2060" -> "Noah",
+    ).map {
+      case (sent, name) =>
+        Route.parse(code(s"""["$sent","$sent","dear","en"]""")) ==== card(english, name, (name, "dear").some)
+    }
+  )
+
   def broken: Result = Result.all(
     List(
       "#/2027/",
@@ -84,6 +98,8 @@ object RouteSpec extends Properties {
       code("[]"),
       code("""["Noah"]"""),
       code("""["","","","en"]"""),
+      code("[\"\u200B\",\"\",\"\",\"en\"]"),
+      code("[\"Noah\",\"\u3164\",\"dear\",\"en\"]"),
       code("""["Noah","Emma","","en"]"""),
       code("""["Noah","","dear","en"]"""),
       code("""["Noah","Emma","other","en"]"""),
