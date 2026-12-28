@@ -4,7 +4,7 @@ import cats.data.NonEmptyList
 import cats.effect.IO
 import cats.syntax.all.*
 import kevinlee.newyear.app.Capabilities
-import kevinlee.newyear.site.{Site, TrackedPage}
+import kevinlee.newyear.site.{DebugOption, Site, TrackedPage}
 import org.scalajs.dom
 
 import scala.concurrent.duration.*
@@ -17,14 +17,16 @@ object Browser {
   /** The address of the site with no `#` part and no query. */
   val base: IO[String] = IO(dom.window.location.origin + dom.window.location.pathname)
 
+  /** With [[DebugOption.Text]] in the address, the site behaves as if the browser had no WebGL. */
   val capabilities: IO[Capabilities] = IO {
-    val webgl = Try {
+    val onlyText = DebugOption.parse(dom.window.location.search).contains_(DebugOption.Text)
+    val webgl    = Try {
       val canvas =
         dom.document.createElement("canvas").asInstanceOf[dom.html.Canvas] // scalafix:ok DisableSyntax.asInstanceOf
       Option(canvas.getContext("webgl2")).isDefined
     }.getOrElse(false)
     Capabilities(
-      webgl = webgl,
+      webgl = webgl && !onlyText,
       canShare = !js.isUndefined(js.Dynamic.global.navigator.share),
     )
   }

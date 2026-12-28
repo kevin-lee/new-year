@@ -219,6 +219,15 @@ if (what === "flow") {
   errors.length = 0;
 
   await fresh(fail); await lettered("an error in the first frame"); await sleep(1000); await shot("letter");
+  // `?debug=text` shows the letter in a browser that can draw the card.
+  await fresh("", card.replace("/#/", "/?debug=text#/")); await wait(`return ${gone} && document.querySelector(".letter")`, "the letter with ?debug=text"); await sleep(300);
+  check("?debug=text shows the letter with its picture", (await letter()).includes(T.dear) && (await run(`return document.getElementById("letter-picture").width > 100 && !document.getElementById("picture")`)), await letter());
+  check("no errors with ?debug=text", errors.length === 0);
+  await fresh("", site + "/?debug=text"); await wait(`return ${gone} && document.getElementById("card-from")`, "the form with ?debug=text");
+  await type("card-from", "Noah"); await type("card-to", "Emma"); await sleep(300); await click(id("make-card"), "the button of the form");
+  const shared = await wait(`return document.getElementById("share-url")?.value`, "the link with ?debug=text");
+  check("a link to share never has the debug option", shared === card, shared);
+
   // The 2D canvas can fail too. The words stay.
   await fresh(fail + `CanvasRenderingContext2D.prototype.createPattern = () => { throw new Error("no letter picture"); };`);
   await wait(`return ${gone} && document.querySelector(".letter-window")?.hidden`, "the window of the letter goes away when its picture fails");
