@@ -62,7 +62,7 @@ sbt web/fastLinkJS
 node tools/stills/stills.mjs <out folder> seoul 960 540 en "7.6,13.5" --mock <card.html of the mock-up>
 ```
 
-`node tools/flow.mjs dist <out folder> flow 390 844` clicks through the built site, `focus` in place of `flow` checks the keyboard focus, `lost` takes the WebGL context away, `broken` makes the drawing fail, `away` leaves the page and comes back, `links` checks the link for LinkedIn and Discord, `long` checks a link that is too long for a QR code, and `speed` measures the frames per second.
+`node tools/flow.mjs dist <out folder> flow 390 844` clicks through the built site, `focus` in place of `flow` checks the keyboard focus, `lost` takes the WebGL context away, `broken` makes the drawing fail, `silent` makes the sound fail, `away` leaves the page and comes back, `links` checks the link for LinkedIn and Discord, `long` checks a link that is too long for a QR code, and `speed` measures the frames per second.
 
 Rules for each change:
 

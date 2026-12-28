@@ -6,11 +6,15 @@ import org.scalajs.dom
 
 import scala.scalajs.js
 import scala.scalajs.js.typedarray.ArrayBuffer
+import scala.util.Try
 
 /** Plays the sounds of the card.
   *
   * This object is the imperative audio boundary. All sounds go through 1 `AudioContext`, and [[unlock]] starts it during the
   * tap on the rocket. A browser then allows all the later sounds, also on an iPhone.
+  *
+  * The card also plays with no sound, for example in a browser that blocks Web Audio. So no function here fails: an error goes
+  * to the console, and the sound is off until the next [[startAt]].
   */
 object SoundService {
 
@@ -38,7 +42,6 @@ object SoundService {
   private var context: Option[dom.AudioContext]           = none
   private var output: Option[dom.GainNode]                = none
   private var noise: Option[dom.AudioBuffer]              = none
-  private var files: Map[Recording, ArrayBuffer]          = Map.empty
   private var recordings: Map[Recording, dom.AudioBuffer] = Map.empty
   private var scheduled: Double                           = 0.0
   // scalafix:on DisableSyntax.var
@@ -53,25 +56,32 @@ object SoundService {
     */
   private val BigBenVolume: Double = 0.14
 
+  /** Runs a part of the sound. When it fails, all sounds end, and there is no result. */
+  private def attempt[A](sound: => A): Option[A] = Try(sound).fold(
+    { error =>
+      error.printStackTrace()
+      output.foreach(gain => Try(gain.disconnect()))
+      output = none
+      none[A]
+    },
+    _.some,
+  )
+
   /** Makes the audio and loads the files before the tap, because both take time. The audio stays silent until [[unlock]].
     * With no network, the generated sounds play in place of the recordings.
     */
   def load(): Unit = {
-    val _ = started()
-    if (files.isEmpty)
-      Recording.values.foreach { recording =>
-        dom
-          .fetch("assets/audio/" + recording.file)
-          .`then`[ArrayBuffer](response => response.arrayBuffer())
-          .`then`[Unit](
-            { (data: ArrayBuffer) =>
-              files = files.updated(recording, data)
-              context.foreach(decode(_, recording, data))
-            },
-            js.defined((_: Any) => ()),
-          )
-      }
-    else ()
+    val _ = attempt(started())
+  }
+
+  private def loadRecordings(ac: dom.AudioContext): Unit = Recording.values.foreach { recording =>
+    dom
+      .fetch("assets/audio/" + recording.file)
+      .`then`[ArrayBuffer](response => response.arrayBuffer())
+      .`then`[Unit](
+        (data: ArrayBuffer) => decode(ac, recording, data),
+        js.defined((_: Any) => ()),
+      )
   }
 
   private def decode(ac: dom.AudioContext, recording: Recording, data: ArrayBuffer): Unit = {
@@ -79,47 +89,53 @@ object SoundService {
     val _ = ac.decodeAudioData(data).`then`[Unit](done, js.defined((_: Any) => ()))
   }
 
-  private def started(): dom.AudioContext = context.getOrElse {
-    val ac      = new dom.AudioContext()
-    context = ac.some
-    // An iPhone with the silent switch on plays the sound too. Only some browsers know it.
+  /** The audio, or none when the browser has no Web Audio or refuses it. The next call then tries again. */
+  private def started(): Option[dom.AudioContext] = context.orElse {
+    attempt(new dom.AudioContext()).map { ac =>
+      context = ac.some
+      val _ = attempt(playInSilentMode())
+      loadRecordings(ac)
+      ac
+    }
+  }
+
+  /** An iPhone with the silent switch on plays the sound too. Only some browsers know it. */
+  private def playInSilentMode(): Unit = {
     val session = js.Dynamic.global.navigator.audioSession
     if (js.isUndefined(session)) () else session.updateDynamic("type")("playback")
-    files.foreach { case (recording, data) => decode(ac, recording, data) }
-    ac
   }
 
   /** Starts the audio. It must run during the tap itself, because a browser refuses the sound later. */
   def unlock(): Unit = {
-    val _ = started().resume()
+    val _ = attempt(started().foreach(_.resume()))
   }
 
   /** Ends all sounds, and starts again at `t` seconds of the card. */
   def startAt(t: Double): Unit = {
     stop()
-    context.foreach { ac =>
+    val _ = attempt(context.foreach { ac =>
       val gain = ac.createGain()
       gain.gain.value = Volume
       gain.connect(ac.destination)
       output = gain.some
-    }
+    })
     scheduled = t
   }
 
   def stop(): Unit = {
-    for {
+    val _ = attempt(for {
       ac   <- context
       gain <- output
     } {
       gain.gain.setTargetAtTime(0.0, ac.currentTime, 0.03)
       val _ = dom.window.setTimeout(() => gain.disconnect(), 250)
-    }
+    })
     output = none
   }
 
   /** Gives the sounds that start soon to the audio thread. `t` is the time of the card now. */
-  def advance(t: Double): Unit =
-    for {
+  def advance(t: Double): Unit = {
+    val _ = attempt(for {
       ac  <- context
       out <- output
     } {
@@ -128,15 +144,16 @@ object SoundService {
         play(new Instrument(ac, out), cue.sound, ac.currentTime + math.max(0.0, cue.at - t))
       }
       scheduled = math.max(scheduled, until)
-    }
-
-  /** The page is hidden, so the card waits. */
-  def pause(): Unit = context.foreach { ac =>
-    val _ = ac.suspend()
+    })
   }
 
-  def continue(): Unit = context.foreach { ac =>
-    val _ = ac.resume()
+  /** The page is hidden, so the card waits. */
+  def pause(): Unit = {
+    val _ = attempt(context.foreach(_.suspend()))
+  }
+
+  def continue(): Unit = {
+    val _ = attempt(context.foreach(_.resume()))
   }
 
   // --- the sounds ------------------------------------------------------------------------------------------

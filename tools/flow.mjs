@@ -1,6 +1,6 @@
 // Clicks through the built site in headless Chrome, as a sender and as a receiver.
 //
-// node tools/flow.mjs <dist folder> <out folder> <flow|focus|lost|broken|away|links|long|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
+// node tools/flow.mjs <dist folder> <out folder> <flow|focus|lost|broken|silent|away|links|long|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
 //
 // flow:  the form, the link, the card, Skip, Watch again and Send your own. It checks each step and writes screenshots.
 // focus: the keyboard focus after Skip, at the end of the card and after a copy, and what a screen reader hears about the copy.
@@ -8,6 +8,7 @@
 // broken: the drawing fails in the first frame, while the card plays, or after a loss of the context. The visitor gets the letter,
 //        and its heading gets the focus when no control has it.
 //        A browser with no `roundRect` plays the card.
+// silent: the browser has no Web Audio, refuses it, or each sound fails. The card plays with no sound.
 // away:  the visitor leaves the page and comes back, with and without a loss of the context. The card must not skip a part.
 // links: the small link for LinkedIn and Discord: the copy, the card that it opens, and the way from there to a new card.
 // long:  a link that is too long for a QR code: the page tells it, the link opens the card, and shorter names get a code again.
@@ -401,6 +402,28 @@ if (what === "flow") {
   await run(`window.loss.restoreContext();`); await sleep(500);
   await alive("the card continues after an error of a lost context");
   errors.length = 0;
+} else if (what === "silent") {
+  // Each part gets a new page. `before` runs before the scripts of the page.
+  const part = async (label, before, reported) => {
+    const { result } = await send("Page.addScriptToEvaluateOnNewDocument", { source: before });
+    await send("Page.navigate", { url: "about:blank" }); await send("Page.navigate", { url: card }); await rocket();
+    await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: result.identifier });
+    await click(id("rocket"), "the rocket"); await sleep(1500);
+    const moves = await run(`const c = document.querySelector("canvas"); if (!c) return 0; const small = document.createElement("canvas"); small.width = 97; small.height = 131; const g = small.getContext("2d"), seen = new Set();
+      for (let i = 0; i < 12; i++) { await new Promise(r => requestAnimationFrame(r)); g.drawImage(c, 0, 0, 97, 131); seen.add(small.toDataURL()); } return seen.size;`);
+    check(`${label}: the card plays`, moves >= 10, moves + " different pictures in 12 frames");
+    check(`${label}: the screen stays on`, (await run(`return window.awake.now`)) === 1);
+    await click(button(T.skip), "Skip"); await wait(`return !!(${button(T.again)})`, `${label}: the end`);
+    check(`${label}: no letter`, await run(`return !document.querySelector(".letter") && !!document.getElementById("picture")`));
+    // The console gets each line of a stack trace as its own message. The sound is tried 2 times, and each frame must not write an error.
+    const found = errors.filter(e => !/^\s*at /.test(e));
+    check(`${label}: the console has only the 2 errors of the sound`, found.length === 2 && found.every(e => e.includes(reported)), found.join(" | "));
+    errors.length = 0;
+  };
+  await part("no AudioContext", `delete window.AudioContext;`, "AudioContext");
+  await part("a refused AudioContext", `window.AudioContext = class { constructor() { throw new Error("no Web Audio"); } };`, "no Web Audio");
+  await part("a sound that fails", `AudioContext.prototype.createBufferSource = () => { throw new Error("no sound"); }; AudioContext.prototype.createOscillator = AudioContext.prototype.createBufferSource;`, "no sound");
+  await shot("end");
 } else if (what === "away") {
   // A hidden page gets no frames. Headless Chrome never hides its page, so this keeps the frames until the visitor is back.
   await send("Page.addScriptToEvaluateOnNewDocument", { source: `
