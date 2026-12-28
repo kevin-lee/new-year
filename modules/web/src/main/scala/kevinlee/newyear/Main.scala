@@ -88,6 +88,7 @@ object Main extends TyrianIOApp[Msg, Model] {
       Cmd.Run(Browser.trackPageView(base, page).as(Msg.PageViewSent).handleError(_ => Msg.NoOp))
     case Effect.Focus(id) => quiet(Browser.focus(id))
     case Effect.FocusWhenDrawn(id) => quiet(Browser.focusWhenDrawn(id))
+    case Effect.FocusWhenFree(id) => quiet(Browser.focusWhenFree(id))
     case Effect.ShowDialog(id) => quiet(Browser.showDialog(id))
     case Effect.ShowDialogAt(id, shown) => quiet(Browser.showDialog(id) *> Browser.scrollTo(shown))
     case Effect.ScrollTo(id) => quiet(Browser.scrollTo(id))

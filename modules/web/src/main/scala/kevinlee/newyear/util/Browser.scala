@@ -111,6 +111,15 @@ object Browser {
   /** [[focus]] for an element that the last change of the page adds or replaces. */
   def focusWhenDrawn(id: String): IO[Unit] = nextFrame *> nextFrame *> focus(id)
 
+  /** Whether no control has the focus. After a control with the focus leaves the page, the focus is on `body`. */
+  def focusIsFree(): Boolean = Option(dom.document.activeElement).forall(_ == dom.document.body)
+
+  /** [[focusWhenDrawn]], but only when no control has the focus. */
+  def focusWhenFree(id: String): IO[Unit] =
+    nextFrame *> nextFrame *> awaitElement(id).attempt *> IO(focusIsFree()).flatMap(free =>
+      if (free) focus(id) else IO.unit
+    )
+
   /** Scrolls the list of an element until the element is in view. The application draws the page in a frame of the
     * browser, so this waits for the page with the last change.
     */

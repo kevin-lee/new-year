@@ -1,8 +1,9 @@
 // Clicks through the built site in headless Chrome, as a sender and as a receiver.
 //
-// node tools/flow.mjs <dist folder> <out folder> <flow|lost|broken|away|links|long|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
+// node tools/flow.mjs <dist folder> <out folder> <flow|focus|lost|broken|away|links|long|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
 //
 // flow:  the form, the link, the card, Skip, Watch again and Send your own. It checks each step and writes screenshots.
+// focus: the keyboard focus after Skip, at the end of the card and after a copy, and what a screen reader hears about the copy.
 // lost:  the browser takes the WebGL context of the picture away and gives it back, or does not give it back.
 // broken: the drawing fails in the first frame, while the card plays, or after a loss of the context. The visitor gets the letter.
 //        A browser with no `roundRect` plays the card.
@@ -169,6 +170,62 @@ if (what === "flow") {
   check("and the same other link", (await run(`return ${id("other-url")}.value`)) === link);
   await fresh(link.slice(0, -5)); await wait(`return document.querySelector(".notice")`, "a broken link shows a notice");
   check("a broken link has no query too", await run(`return location.search === ""`));
+} else if (what === "focus") {
+  // With `refuse`, no way to copy works. With `hold`, the clipboard answers only after `release`.
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: `
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: async () => { if (window.hold) await new Promise(done => window.release = done); if (window.refuse) throw new Error("refused"); } } });
+    document.execCommand = () => !window.refuse;` });
+  const focused = () => run(`const e = document.activeElement; return e.id || e.closest(".other-link, .link")?.className || e.tagName`);
+  const has = async (label, expected) => { const found = await focused(); check(label, found === expected, found); };
+  const press = async (key, code, text) => { for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key, code: key, windowsVirtualKeyCode: code, ...(text && type === "keyDown" ? { text } : {}) }); };
+  const enter = () => press("Enter", 13, "\r");
+  const tabTo = async element => { for (let i = 0; i < 25 && !(await run(`return document.activeElement === ${element}`)); i++) await press("Tab", 9); };
+  const fresh = async address => { await send("Page.navigate", { url: "about:blank" }); await send("Page.navigate", { url: address }); };
+  const ended = async () => { await wait(`return ${id("again")}`, "the end"); await sleep(200); };
+  await fresh(card); await rocket(); await sleep(300);
+  await tabTo(id("rocket")); await enter(); await sleep(400);
+  await has("Skip has the focus while the card plays", "skip");
+  await enter(); await sleep(300);
+  check("the sunrise has no button", await run(`return !document.querySelector("main button")`));
+  await ended();
+  await has("Watch again has the focus at the end", "again");
+  check("the focus has a ring for the keyboard", await run(`return document.activeElement.matches(":focus-visible")`));
+  await shot("end");
+  await press("Tab", 9); await sleep(300);
+  check("Tab goes to the next button and stays there", await run(`return document.activeElement === ${button(T.own)}`));
+  await run(`${id("again")}.focus()`); await enter(); await rocket(); await sleep(200);
+  await has("the rocket has the focus after Watch again", "rocket");
+  // The sunrise has no control, so the check adds one that the visitor can choose.
+  await enter(); await sleep(400); await enter(); await sleep(300);
+  await run(`const b = document.createElement("button"); b.id = "chosen"; document.body.append(b); b.focus()`);
+  await ended();
+  await has("a control that the visitor chose keeps the focus at the end", "chosen");
+  // The copy.
+  await fresh(site + "/"); await wait(`return document.getElementById("loading")?.classList.contains("gone") && ${id("card-from")}`, "the form");
+  await sleep(500); await type("card-from", "Noah"); await type("card-to", "Emma"); await sleep(300);
+  await tabTo(id("make-card")); await enter(); await wait(`return document.querySelector("img.qr")?.naturalWidth > 100`, "the QR code");
+  // The page moves the focus to its title a moment after it shows. Nobody presses Tab faster than that, but this script does.
+  await wait(`return document.activeElement.id === "share-title"`, "the focus on the title of the link");
+  const S = lang === "ko" ? { copied: "링크를 복사했어요.", selected: "링크를 복사하지 못했어요." } : { copied: "The link is copied.", selected: "The link is not copied." };
+  const said = () => run(`return [...document.querySelectorAll("section [role=status]")].map(e => e.textContent).join("|")`);
+  check("a screen reader hears nothing before a copy", (await said()) === "|", await said());
+  for (const [place, text] of [["link", S.copied + "|"], ["other-link", "|" + S.copied]]) {
+    const pressed = `document.querySelector(".${place} button")`;
+    await tabTo(pressed); await enter(); await sleep(200);
+    await has(`the button in .${place} has the focus after the copy`, place);
+    check(`and it is the button, not the input`, await run(`return document.activeElement === ${pressed}`));
+    check(`a screen reader hears the copy of .${place}`, (await said()) === text, await said());
+    await sleep(1900);
+    check("and the text goes away", (await said()) === "|", await said());
+  }
+  await run(`window.hold = true`); await run(`document.querySelector(".link button").focus()`); await enter(); await sleep(100);
+  await tabTo(button(T.visit)); await run(`window.release(); window.hold = false`); await sleep(200);
+  check("a control that the visitor chose keeps the focus after a late copy", await run(`return document.activeElement === ${button(T.visit)}`));
+  await sleep(1900); await run(`window.refuse = true; document.querySelector(".link button").focus()`); await enter(); await sleep(200);
+  await has("the link keeps the focus after a refused copy", "share-url");
+  check("the link is selected", await run(`const e = ${id("share-url")}; return e.selectionEnd - e.selectionStart === e.value.length`));
+  check("a screen reader hears that the copy failed", (await said()).startsWith(S.selected), await said());
+  await shot("refused");
 } else if (what === "long") {
   const family = "👨‍👩‍👧‍👦".repeat(40), clear = x => run(`const e = ${id(x)}; e.focus(); e.select()`);
   const texts = lang === "ko"

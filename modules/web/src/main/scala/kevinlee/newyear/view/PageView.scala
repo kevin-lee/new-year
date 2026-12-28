@@ -201,6 +201,18 @@ object PageView {
     case LinkCopy.Selected => texts.selected
   }
 
+  /** The result of a copy for a screen reader. It is on the page from the start, because a screen reader tells only the
+    * changes of a status.
+    */
+  private def copyStatus(texts: SiteTexts.Link, copy: LinkCopy): Html[Msg] =
+    div(cls := "sr", attribute("role", "status"))(
+      text(copy match {
+        case LinkCopy.Ready => ""
+        case LinkCopy.Copied => texts.copiedStatus
+        case LinkCopy.Selected => texts.selectedStatus
+      })
+    )
+
   /** The button that copies the other link, with the apps that it is for and its note. It is small text at the end of the
     * page, so that nobody takes it for the button that copies the normal link. The address shows only when the browser
     * refused to copy it.
@@ -225,6 +237,7 @@ object PageView {
         attribute(LinkCopier.InputId, Ids.OtherUrl),
         attribute("aria-describedby", Ids.OtherTitle + " " + Ids.OtherNote),
       )(text(copyText(texts, other.copy))),
+      copyStatus(texts, other.copy),
       p(id := Ids.OtherNote)(text(texts.previewNote)),
     )
 
@@ -260,6 +273,7 @@ object PageView {
             text(copyText(texts, link.copy))
           ),
         ),
+        copyStatus(texts, link.copy),
       ) ++ row.toList ++ List[Html[Msg]](
         button(cls := "main", attribute("type", "button"), onClick(Msg.VisitCard))(text(texts.visit)),
         button(cls := "plain", attribute("type", "button"), onClick(Msg.ChangeNames))(text(texts.changeNames)),
@@ -320,7 +334,7 @@ object PageView {
       case CardStage.Ended =>
         List(
           div(cls := "end")(
-            button(attribute("type", "button"), onClick(Msg.WatchAgain))(text(texts.again)),
+            button(id := Ids.Again, attribute("type", "button"), onClick(Msg.WatchAgain))(text(texts.again)),
             nextStep(model, card),
           ).setKey("end")
         )
