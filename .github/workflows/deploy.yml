@@ -10,6 +10,13 @@ on:
 permissions:
   contents: write
 
+# Two deploys at the same time could put an older commit back on the site. So a new deploy waits until the running one
+# ends. Only the newest deploy waits, and GitHub cancels the one that waited before it.
+# The group has no branch name, because a manual start of another branch publishes to the same site.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
