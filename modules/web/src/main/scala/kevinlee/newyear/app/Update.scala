@@ -48,9 +48,10 @@ object Update {
     SharedLink(
       card,
       CardAddress.AfterHash.of(model.base, card),
-      OtherLink(CardAddress.InQuery.of(model.base, card), LinkCopy.Ready),
+      OtherLink(CardAddress.InQuery.of(model.base, card), LinkCopy.Ready, CopyNumber.NoCopy),
       QrPicture.Drawing,
       LinkCopy.Ready,
+      CopyNumber.NoCopy,
     )
 
   /** What the picture needs for the page of now. */
@@ -132,6 +133,12 @@ object Update {
       val (next, effects) = change(link)
       (model.copy(page = Page.Share(next)), effects)
     case Page.Ask(_) | Page.Card(_, _) => only(model)
+  }
+
+  /** A copy of a link gets the next number. */
+  private def withCopy(model: Model)(change: (SharedLink, CopyNumber) => (SharedLink, List[Effect])): Result = {
+    val number = model.lastCopy.next
+    withLink(model.copy(lastCopy = number))(change(_, number))
   }
 
   private def makeCard(model: Model): Result = model.form.card match {
@@ -226,19 +233,21 @@ object Update {
       withLink(model)(link => (if (link.url === url) link.copy(qr = QrPicture.TooLong) else link, Nil))
 
     case Msg.LinkCopied(result) =>
-      withLink(model) { link =>
-        (link.copy(copy = result), if (result === LinkCopy.Ready) Nil else List(Effect.ResetCopy))
+      withCopy(model) { (link, number) =>
+        (link.copy(copy = result, copyNumber = number), List(Effect.ResetCopy(number)))
       }
 
     case Msg.OtherLinkCopied(result) =>
-      withLink(model) { link =>
+      withCopy(model) { (link, number) =>
         // After a refusal, the page shows the address, and it must stay there until the visitor copied it.
         val effects = result match {
-          case LinkCopy.Copied => List(Effect.ResetOtherCopy)
+          case LinkCopy.Copied => List(Effect.ResetCopy(number))
           case LinkCopy.Ready | LinkCopy.Selected => Nil
         }
-        (link.copy(other = link.other.copy(copy = result)), effects)
+        (link.copy(other = link.other.copy(copy = result, copyNumber = number)), effects)
       }
+
+    case Msg.CopyTimeOver(number) => withLink(model)(link => (link.withCopyOver(number), Nil))
 
     case Msg.SaveQr => withLink(model)(link => (link, List(Effect.SaveQr(link.url))))
     case Msg.ShareLink =>

@@ -61,7 +61,8 @@ enum Effect derives Eq, Show {
   // the link
   case DrawQr(url: String)
   case SaveQr(url: String)
-  case ResetCopy
-  case ResetOtherCopy
+
+  /** Waits, and then sends [[Msg.CopyTimeOver]] with this number. */
+  case ResetCopy(number: CopyNumber)
   case ShareLink(title: String, url: String)
 }

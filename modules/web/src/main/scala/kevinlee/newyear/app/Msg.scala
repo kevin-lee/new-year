@@ -36,6 +36,9 @@ enum Msg {
 
   /** The result for the link for LinkedIn and Discord. */
   case OtherLinkCopied(result: LinkCopy)
+
+  /** The button of this copy showed the result for its full time. */
+  case CopyTimeOver(number: CopyNumber)
   case SaveQr
   case ShareLink
   case VisitCard

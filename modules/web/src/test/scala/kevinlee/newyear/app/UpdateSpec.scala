@@ -42,6 +42,11 @@ object UpdateSpec extends Properties {
     example("the link for LinkedIn and Discord is another link to the same card", otherLink),
     example("each link shows the result of its own copy", otherLinkCopy),
     example("a refused copy of the other link stays, and coming back from the card ends it", otherLinkRefused),
+    example("the timer of an older copy does not end the text of a newer copy", secondCopy),
+    example("the timer of one link does not change the other link", timersOfBothLinks),
+    example("the timer of an older link does not change a new link", timerOfOldLink),
+    example("the timer of an older copy does not hide the address after a refusal", timerAfterRefusal),
+    property("only the timer of the last copy of a link ends its text", onlyLastTimer),
     example("each move to another page sends 1 page view, and a new moment sends none", pageViews),
     property("no page view has a name, and no title before the first one", privatePageViews),
     example("the message follows the language of the site until the sender chooses another one", messageFollows),
@@ -346,8 +351,10 @@ object UpdateSpec extends Properties {
     Result.all(
       List(
         linkOf(model).map(_.copy) ==== Some(LinkCopy.Copied),
-        found ==== List(Effect.ResetCopy),
-        effects(shared, Msg.LinkCopied(LinkCopy.Ready)) ==== Nil,
+        found ==== List(Effect.ResetCopy(CopyNumber(1))),
+        linkOf(after(model, Msg.CopyTimeOver(CopyNumber(1)))).map(_.copy) ==== Some(LinkCopy.Ready),
+        effects(model, Msg.CopyTimeOver(CopyNumber(1))) ==== Nil,
+        effects(shared, Msg.LinkCopied(LinkCopy.Selected)) ==== List(Effect.ResetCopy(CopyNumber(1))),
       )
     )
   }
@@ -355,7 +362,11 @@ object UpdateSpec extends Properties {
   def otherLink: Result = linkOf(shared).map(link => (link.url, link.other)) ==== Some(
     (
       base + "#/2027/WyJOb2FoIiwiRW1tYSIsImRlYXIiLCJlbiJd",
-      OtherLink(base + "card?m=mnGIzbu0uJFwthbZU3bJQLlanIB9SbM3BkCk0ofnpukVcJyqSRI", LinkCopy.Ready),
+      OtherLink(
+        base + "card?m=mnGIzbu0uJFwthbZU3bJQLlanIB9SbM3BkCk0ofnpukVcJyqSRI",
+        LinkCopy.Ready,
+        CopyNumber.NoCopy,
+      ),
     )
   )
 
@@ -367,9 +378,9 @@ object UpdateSpec extends Properties {
     Result.all(
       List(
         copiesOf(copied) ==== Some((LinkCopy.Ready, LinkCopy.Copied)),
-        found ==== List(Effect.ResetOtherCopy),
-        copiesOf(after(copied, Msg.OtherLinkCopied(LinkCopy.Ready))) ==== Some((LinkCopy.Ready, LinkCopy.Ready)),
-        effects(copied, Msg.OtherLinkCopied(LinkCopy.Ready)) ==== Nil,
+        found ==== List(Effect.ResetCopy(CopyNumber(1))),
+        copiesOf(after(copied, Msg.CopyTimeOver(CopyNumber(1)))) ==== Some((LinkCopy.Ready, LinkCopy.Ready)),
+        effects(copied, Msg.CopyTimeOver(CopyNumber(1))) ==== Nil,
         copiesOf(after(shared, Msg.LinkCopied(LinkCopy.Copied))) ==== Some((LinkCopy.Copied, LinkCopy.Ready)),
       )
     )
@@ -393,6 +404,73 @@ object UpdateSpec extends Properties {
       )
     )
   }
+
+  private val copied: Msg      = Msg.LinkCopied(LinkCopy.Copied)
+  private val otherCopied: Msg = Msg.OtherLinkCopied(LinkCopy.Copied)
+
+  private def timeOver(number: Int): Msg = Msg.CopyTimeOver(CopyNumber(number))
+
+  def secondCopy: Result = Result.all(
+    List(
+      effects(shared, copied, copied) ==== List(Effect.ResetCopy(CopyNumber(1)), Effect.ResetCopy(CopyNumber(2))),
+      copiesOf(after(shared, copied, copied, timeOver(1))) ==== Some((LinkCopy.Copied, LinkCopy.Ready)),
+      copiesOf(after(shared, copied, copied, timeOver(1), timeOver(2))) ==== Some((LinkCopy.Ready, LinkCopy.Ready)),
+      copiesOf(after(shared, otherCopied, otherCopied, timeOver(1))) ==== Some((LinkCopy.Ready, LinkCopy.Copied)),
+      copiesOf(after(shared, otherCopied, otherCopied, timeOver(1), timeOver(2))) ====
+        Some((LinkCopy.Ready, LinkCopy.Ready)),
+    )
+  )
+
+  def timersOfBothLinks: Result = {
+    val both = after(shared, copied, otherCopied)
+    Result.all(
+      List(
+        copiesOf(after(both, timeOver(1))) ==== Some((LinkCopy.Ready, LinkCopy.Copied)),
+        copiesOf(after(both, timeOver(2))) ==== Some((LinkCopy.Copied, LinkCopy.Ready)),
+        copiesOf(after(both, timeOver(1), timeOver(2))) ==== Some((LinkCopy.Ready, LinkCopy.Ready)),
+      )
+    )
+  }
+
+  /** The sender changes a name and copies the new link before the timer of the old link is over. */
+  def timerOfOldLink: Result = {
+    val changed = after(shared, copied, Msg.ChangeNames, Msg.ToTyped("Mia"), Msg.MakeCard)
+    val visited = after(
+      shared,
+      copied,
+      Msg.VisitCard,
+      Msg.RouteChanged(Route.Card(card)),
+      Msg.BackToLink,
+      Msg.RouteChanged(Route.Home),
+    )
+    Result.all(
+      List(
+        copiesOf(after(changed, copied, timeOver(1))) ==== Some((LinkCopy.Copied, LinkCopy.Ready)),
+        copiesOf(after(changed, otherCopied, timeOver(1))) ==== Some((LinkCopy.Ready, LinkCopy.Copied)),
+        copiesOf(after(visited, copied, timeOver(1))) ==== Some((LinkCopy.Copied, LinkCopy.Ready)),
+        copiesOf(after(visited, copied, timeOver(1), timeOver(2))) ==== Some((LinkCopy.Ready, LinkCopy.Ready)),
+      )
+    )
+  }
+
+  /** The address must stay on the page until the sender copied it by hand. */
+  def timerAfterRefusal: Result =
+    copiesOf(after(shared, otherCopied, Msg.OtherLinkCopied(LinkCopy.Selected), timeOver(1))) ====
+      Some((LinkCopy.Ready, LinkCopy.Selected))
+
+  def onlyLastTimer: Property =
+    for {
+      copies <- Gen.element1(copied, otherCopied).list(Range.linear(1, 10)).forAll
+      other  <- Gen.boolean.forAll
+      model    = after(shared, (copies :+ (if (other) otherCopied else copied))*)
+      older    = (1 to copies.length).toList.map(timeOver)
+      expected = if (other) (LinkCopy.Ready, LinkCopy.Copied) else (LinkCopy.Copied, LinkCopy.Ready)
+    } yield Result.all(
+      List(
+        copiesOf(after(model, older*)) ==== Some(expected),
+        copiesOf(after(model, (older :+ timeOver(copies.length + 1))*)) ==== Some((LinkCopy.Ready, LinkCopy.Ready)),
+      )
+    )
 
   private def pages(found: List[Effect]): List[TrackedPage] =
     found.collect { case Effect.TrackPageView(_, page) => page }

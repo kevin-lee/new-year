@@ -109,8 +109,7 @@ object Main extends TyrianIOApp[Msg, Model] {
       Cmd.Run(QrCode.picture(url, QrCode.OnPage).map(_.fold(Msg.QrTooLong(url))(Msg.QrDrawn(url, _))))
     case Effect.SaveQr(url) =>
       quiet(QrCode.picture(url, QrCode.InFile).flatMap(_.traverse_(Browser.download("new-year-card-qr.png", _))))
-    case Effect.ResetCopy => Cmd.Run(IO.sleep(1800.millis).as(Msg.LinkCopied(LinkCopy.Ready)))
-    case Effect.ResetOtherCopy => Cmd.Run(IO.sleep(1800.millis).as(Msg.OtherLinkCopied(LinkCopy.Ready)))
+    case Effect.ResetCopy(number) => Cmd.Run(IO.sleep(1800.millis).as(Msg.CopyTimeOver(number)))
     case Effect.ShareLink(title, url) => quiet(Browser.share(title, url))
   }
 
