@@ -52,11 +52,18 @@ object LinkCopier {
     dom.document.execCommand("copy", showUI = false, value = "")
   }
 
-  /** After a copy, the selection goes away. After a refusal it stays, so that the visitor can copy it by hand. */
-  private def finish(input: dom.HTMLInputElement, result: LinkCopy): Unit = {
+  /** After a copy, the selection goes away and the focus goes back to the button. After a refusal both stay on the input,
+    * so that the visitor can copy it by hand. The answer of the clipboard can come late, so a control that the visitor
+    * chose in the meantime keeps the focus.
+    */
+  private def finish(button: dom.Element, input: dom.HTMLInputElement, result: LinkCopy): Unit = {
     if (result === LinkCopy.Copied) {
+      val ours = dom.document.activeElement == input || Browser.focusIsFree()
       input.setSelectionRange(0, 0)
-      input.blur()
+      button match {
+        case element: dom.HTMLElement if ours => element.focus()
+        case _ => ()
+      }
     } else ()
     tell(result, input.id)
   }
@@ -76,11 +83,12 @@ object LinkCopier {
     e.target match {
       case element: dom.Element =>
         Option(element.closest("[" + InputId + "]"))
-          .flatMap(button => Option(dom.document.getElementById(button.getAttribute(InputId))))
-          .foreach {
-            case input: dom.HTMLInputElement =>
-              copy(clipboard(input.value), () => copySelection(input))(finish(input, _))
-            case _ => ()
+          .foreach { button =>
+            dom.document.getElementById(button.getAttribute(InputId)) match {
+              case input: dom.HTMLInputElement =>
+                copy(clipboard(input.value), () => copySelection(input))(finish(button, input, _))
+              case _ => ()
+            }
           }
       case _ => ()
     }

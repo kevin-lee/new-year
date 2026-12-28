@@ -30,6 +30,7 @@ object UpdateSpec extends Properties {
     example("a broken link shows the form with a notice", brokenLink),
     example("the tap starts the card, and Skip goes to the sunrise", playsCard),
     example("the page follows the moments of the card", followsMoments),
+    example("at the end of the card, Watch again gets the focus once, when no control has it", focusAtEnd),
     example("Watch again goes back to the rocket", watchAgain),
     example("another card starts with its own rocket", otherCard),
     example("only the loading screen shows until the picture is there or failed", loadingScreen),
@@ -229,6 +230,24 @@ object UpdateSpec extends Properties {
         // The picture behind the form sends its first moment too.
         after(home, Msg.CardMoved(seoul)).page ==== home.page,
         CardMoment.at(CardTime.End).stage ==== CardStage.Ended,
+      )
+    )
+  }
+
+  /** Only the first moment of the end moves the focus, so that a visitor can choose another control after it. */
+  def focusAtEnd: Result = {
+    val sunrise = CardMoment.at(CardTime.Dawn)
+    val end     = CardMoment.at(CardTime.End)
+    val focus   = List(Effect.FocusWhenFree(Ids.Again))
+    Result.all(
+      List(
+        effects(opened, Msg.CardMoved(CardMoment.at(CardTime.Strike)), Msg.CardMoved(sunrise)) ==== Nil,
+        effects(after(opened, Msg.CardMoved(sunrise)), Msg.CardMoved(end)) ==== focus,
+        effects(after(opened, Msg.CardMoved(end)), Msg.CardMoved(end)) ==== Nil,
+        // The card can end again after Watch again.
+        effects(opened, Msg.CardMoved(end), Msg.CardMoved(CardMoment.Start), Msg.CardMoved(end)) ==== focus ++ focus,
+        // The picture behind the form has no buttons.
+        effects(home, Msg.CardMoved(end)) ==== Nil,
       )
     )
   }

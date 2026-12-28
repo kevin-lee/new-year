@@ -72,6 +72,8 @@
       "copy": "Copy link",
       "copied": "Copied",
       "selected": "Selected",
+      "copiedStatus": "The link is copied.",
+      "selectedStatus": "The link is not copied. It is selected, so you can copy it yourself.",
       "saveQrCode": "Save QR code",
       "share": "Share",
       "shareTitle": "A New Year card for {name}",

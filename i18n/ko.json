@@ -77,6 +77,8 @@
       "copy": "링크 복사",
       "copied": "복사됨",
       "selected": "선택됨",
+      "copiedStatus": "링크를 복사했어요.",
+      "selectedStatus": "링크를 복사하지 못했어요. 링크가 선택되어 있으니 직접 복사해 주세요.",
       "saveQrCode": "QR 코드 저장",
       "share": "공유",
       "shareTitle": "{name}, 새해 카드가 도착했어요",

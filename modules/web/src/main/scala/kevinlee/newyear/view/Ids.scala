@@ -38,6 +38,7 @@ object Ids {
   /** The buttons on the card. */
   val Rocket: String = "rocket"
   val Skip: String   = "skip"
+  val Again: String  = "again"
 
   /** The button with the Scala logo, the pop-up that it opens, and the title of the pop-up. */
   val BuiltWithButton: String = "built-with-button"

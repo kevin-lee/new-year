@@ -26,6 +26,11 @@ enum Effect derives Eq, Show {
   /** Moves the focus after the browser drew the page with the last change, because the element can be new. */
   case FocusWhenDrawn(id: String)
 
+  /** As [[FocusWhenDrawn]], but only when no control has the focus. So it does not take the focus from a control that the
+    * visitor chose.
+    */
+  case FocusWhenFree(id: String)
+
   /** Shows a `<dialog>` in front of the page. The page behind it then gets no click and no focus. */
   case ShowDialog(id: String)
 

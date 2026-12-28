@@ -1,6 +1,7 @@
 package kevinlee.newyear.app
 
 import cats.syntax.all.*
+import kevinlee.newyear.card.CardStage
 import kevinlee.newyear.i18n.{Language, SiteLanguage}
 import kevinlee.newyear.model.{CardAddress, NewYearCard, Route}
 import kevinlee.newyear.site.TrackedPage
@@ -257,7 +258,16 @@ object Update {
 
     case Msg.CardMoved(moment) =>
       model.page match {
-        case Page.Card(card, _) => only(model.copy(page = Page.Card(card, moment)))
+        case Page.Card(card, before) =>
+          (
+            model.copy(page = Page.Card(card, moment)),
+            // Skip left the page with the focus, and the sunrise has no button. A new button is there only now.
+            Option
+              .when(moment.stage === CardStage.Ended && before.stage =!= CardStage.Ended)(
+                Effect.FocusWhenFree(Ids.Again)
+              )
+              .toList,
+          )
         case Page.Ask(_) | Page.Share(_) => only(model)
       }
 

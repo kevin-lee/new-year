@@ -24,8 +24,10 @@ object PageViewSpec extends Properties {
     example("a link that is too long for a QR code has a text about it, and no box and no Save button", tooLongForQr),
     example("the link for LinkedIn and Discord is small text at the end, with a note about the names", otherLink),
     example("a refused copy of the other link shows its address", otherLinkRefused),
+    example("a screen reader hears the result of the copy of each link", copyStatus),
     example("the rocket has the button that starts the sound", rocket),
     example("the buttons follow the stages of the card", stages),
+    example("Watch again has the id that gets the focus", watchAgain),
     example("the place name stays in the language of the card", placeLanguage),
     example("a screen reader gets the message at the end, and not before", message),
     example("a browser that cannot draw shows the message as a text", letter),
@@ -180,6 +182,25 @@ object PageViewSpec extends Properties {
     )
   }
 
+  /** The texts for a screen reader about the copy: first for the normal link, then for the other link. */
+  private def statuses(page: String): List[String] =
+    """<div[^>]* role="status"[^>]*>([^<]*)</div>""".r.findAllMatchIn(page).toList.map(_.group(1))
+
+  /** The 2 areas are there from the start, because a screen reader tells only the changes of an area. */
+  def copyStatus: Result = SiteLanguage.parse("ko").fold(Result.failure) { korean =>
+    Result.all(List(Languages.English, korean).flatMap { site =>
+      val texts = site.texts.link
+      List(
+        statuses(sharePage(site)) ==== List("", ""),
+        statuses(sharePage(site, Msg.LinkCopied(LinkCopy.Copied))) ==== List(texts.copiedStatus, ""),
+        statuses(sharePage(site, Msg.LinkCopied(LinkCopy.Selected))) ==== List(texts.selectedStatus, ""),
+        statuses(sharePage(site, Msg.OtherLinkCopied(LinkCopy.Copied))) ==== List("", texts.copiedStatus),
+        statuses(sharePage(site, Msg.OtherLinkCopied(LinkCopy.Selected))) ==== List("", texts.selectedStatus),
+        statuses(sharePage(site, Msg.LinkCopied(LinkCopy.Copied), Msg.LinkCopied(LinkCopy.Ready))) ==== List("", ""),
+      )
+    })
+  }
+
   def rocket: Result = {
     val page = html(opened)
     Result.all(
@@ -202,6 +223,11 @@ object PageViewSpec extends Properties {
         shows(at(CardTime.End), List(texts.again, texts.sendYourOwn)),
       )
     )
+  }
+
+  def watchAgain: Result = {
+    val again = s"""<button id="${Ids.Again}" type="button">${Languages.English.texts.card.again}</button>"""
+    Result.all(List(has(at(CardTime.End), again), hasNot(at(CardTime.Dawn), again)))
   }
 
   /** The words of the card and its buttons are in the language of the card, not in the one of the site. */

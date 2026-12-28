@@ -39,7 +39,7 @@ object SiteTexts {
     submit: String,
   )
 
-  /** `leadWithoutQrCode` is in the place of `lead` when the link is too long for a QR code. `previewOnly` names the apps that the second link is for, and `previewNote` tells who gets the names in it. */
+  /** `leadWithoutQrCode` is in the place of `lead` when the link is too long for a QR code. `previewOnly` names the apps that the second link is for, and `previewNote` tells who gets the names in it. A screen reader hears `copiedStatus` after a copy, and `selectedStatus` after the browser refused it. */
   final case class Link(
     ready: Template,
     readyForAnyone: String,
@@ -50,6 +50,8 @@ object SiteTexts {
     copy: String,
     copied: String,
     selected: String,
+    copiedStatus: String,
+    selectedStatus: String,
     saveQrCode: String,
     share: String,
     shareTitle: Template,
