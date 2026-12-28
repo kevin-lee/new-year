@@ -1,7 +1,7 @@
 The fonts of this site are under the SIL Open Font License, Version 1.1. The license is below the copyright notices.
 The fonts "Sign Hand", "Sign Number" and "Sign Serif" are parts of Gaegu, Bodoni Moda and Noto Serif KR with only some characters.
 
-Gochi Hand: Copyright (c) 2011, HT Fonts (www.htfonts.com info@htfonts.com), with Reserved Font Names "Gochi" and "Gochi Hand"
+Gochi Hand: Copyright (c) 2011, Juan Pablo del Peral (juandelperal@htfonts.com), with Reserved Font Names "Gochi" and "Gochi Hand"
 Gaegu: Copyright 2018 The Gaegu Project Authors
 Playpen Sans: Copyright 2023 The Playpen Sans Project Authors (https://github.com/TypeTogether/Playpen-Sans)
 Playpen Sans Thai: Copyright 2023 The Playpen Sans Project Authors (https://github.com/TypeTogether/Playpen-Sans)
@@ -11,14 +11,14 @@ Noto Serif Georgian: Copyright 2022 The Noto Project Authors (https://github.com
 Noto Serif Armenian: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/armenian)
 Noto Serif Lao: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/lao)
 Noto Serif Khmer: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/khmer)
-Padauk: Copyright (c) 2002-2022 SIL International
+Padauk: Copyright 2007-2022 SIL International (www.sil.org) with Reserved Font Names "Padauk", "Namkio" and "Deemawso".
 Playpen Sans Deva: Copyright 2023 The Playpen Sans Project Authors (https://github.com/TypeTogether/Playpen-Sans)
 Playpen Sans Arabic: Copyright 2023 The Playpen Sans Project Authors (https://github.com/TypeTogether/Playpen-Sans)
 Playpen Sans Hebrew: Copyright 2023 The Playpen Sans Project Authors (https://github.com/TypeTogether/Playpen-Sans)
 Kavivanar: Copyright (c) 2015, Tharique Azeez (http://thariqueazeez.com|zeezat@gmail.com)
 Lakki Reddy: Copyright (c) 2011 Silicon Andhra (fonts.siliconandhra.org). Copyright (c) 2010 by Font Diner, Inc DBA Sideshow.
-Chilanka: Copyright 2020 The Chilanka Project Authors (https://gitlab.com/smc/fonts/chilanka)
-Noto Serif Bengali: Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali)
+Chilanka: Copyright 2023 The Chilanka Project Authors (https://gitlab.com/smc/fonts/chilanka/)
+Noto Serif Bengali: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/bengali)
 Noto Serif Kannada: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/kannada)
 Noto Serif Gujarati: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/gujarati)
 Noto Serif Gurmukhi: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/gurmukhi)
