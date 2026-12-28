@@ -364,12 +364,14 @@ object PageView {
     * also when the browser cannot draw the picture.
     */
   private def letter(model: Model, card: NewYearCard): Html[Msg] = {
+    val site       = model.siteOf(card)
     val attributes = written(card.language, card.from :: card.to.toList.map(_.name))
     val year       = p((cls := "letter-year") :: attributes)(text(card.language.calendar.titleOf(card.year)))
     val message    = MessageLayout.partsOf(card).map {
       case (role, line) => p((cls := letterClass(role)) :: attributes)(text(line))
     }
-    tag("main")(cls := "letter")(
+    tag("main")(cls := "letter", attribute("lang", site.language.code))(
+      h1(cls := "sr")(text(Texts.headingFor(site.texts, card))),
       div(cls := "letter-paper")(
         div(cls := "letter-window", attribute("aria-hidden", "true"))(tag("canvas")(id := Ids.LetterPicture)()),
         div(cls := "letter-words")((year :: message) :+ nextStep(model, card)),
