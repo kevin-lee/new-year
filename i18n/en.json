@@ -66,6 +66,7 @@
       "ready": "The card for {name} is ready",
       "readyForAnyone": "Your card is ready",
       "lead": "Send the link, or let them scan the code.",
+      "leadWithoutQrCode": "Send the link. It is too long for a QR code. Shorter names make one.",
       "qrCode": "QR code of the link",
       "address": "Link to share",
       "copy": "Copy link",

@@ -229,16 +229,24 @@ object PageView {
     )
 
   private def share(site: SiteTexts, link: SharedLink, canShare: Boolean): Html[Msg] = {
-    val texts = site.link
+    val texts   = site.link
+    // A link that is too long for a QR code has no box and no button for it.
+    val tooLong = link.qr === QrPicture.TooLong
+    val qrCode  = link.qr match {
+      case QrPicture.Drawing => div(cls := "qr")().some
+      case QrPicture.Ready(picture) => img(cls := "qr", src := picture, attribute("alt", texts.qrCode)).some
+      case QrPicture.TooLong => none[Html[Msg]]
+    }
+    val save    =
+      Option.unless(tooLong)(button(attribute("type", "button"), onClick(Msg.SaveQr))(text(texts.saveQrCode)))
+    val send    =
+      Option.when(canShare)(button(attribute("type", "button"), onClick(Msg.ShareLink))(text(texts.share)))
+    val row     = (save.toList ++ send.toList).toNel.map(buttons => div(cls := "row")(buttons.toList))
     section(cls := "card", attribute("aria-labelledby", Ids.ShareTitle))(
       List[Html[Msg]](
         h1(id := Ids.ShareTitle, attribute("tabindex", "-1"))(text(Texts.readyFor(site, link.card))),
-        p(cls := "lead")(text(texts.lead)),
-        link
-          .qr
-          .fold[Html[Msg]](div(cls := "qr")())(picture =>
-            img(cls := "qr", src := picture, attribute("alt", texts.qrCode))
-          ),
+        p(cls := "lead")(text(if (tooLong) texts.leadWithoutQrCode else texts.lead)),
+      ) ++ qrCode.toList ++ List[Html[Msg]](
         div(cls := "link")(
           input(
             id := Ids.ShareUrl,
@@ -252,10 +260,7 @@ object PageView {
             text(copyText(texts, link.copy))
           ),
         ),
-        div(cls := "row")(
-          List(button(attribute("type", "button"), onClick(Msg.SaveQr))(text(texts.saveQrCode))) ++
-            Option.when(canShare)(button(attribute("type", "button"), onClick(Msg.ShareLink))(text(texts.share))).toList
-        ),
+      ) ++ row.toList ++ List[Html[Msg]](
         button(cls := "main", attribute("type", "button"), onClick(Msg.VisitCard))(text(texts.visit)),
         button(cls := "plain", attribute("type", "button"), onClick(Msg.ChangeNames))(text(texts.changeNames)),
         otherLink(texts, link.other),

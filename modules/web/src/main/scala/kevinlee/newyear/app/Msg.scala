@@ -29,6 +29,9 @@ enum Msg {
   case GreetingChosen(greeting: Greeting)
   case MakeCard
   case QrDrawn(url: String, picture: String)
+
+  /** The link does not fit in a QR code. */
+  case QrTooLong(url: String)
   case LinkCopied(result: LinkCopy)
 
   /** The result for the link for LinkedIn and Discord. */

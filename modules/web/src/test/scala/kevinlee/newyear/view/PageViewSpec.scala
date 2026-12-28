@@ -20,6 +20,8 @@ object PageViewSpec extends Properties {
     example("the form shows what is missing", missing),
     example("a broken link shows a notice", notice),
     example("the page with the link has the link, the QR code and the way to the card", share),
+    example("while the browser draws the QR code, the page has an empty box for it", drawingQr),
+    example("a link that is too long for a QR code has a text about it, and no box and no Save button", tooLongForQr),
     example("the link for LinkedIn and Discord is small text at the end, with a note about the names", otherLink),
     example("a refused copy of the other link shows its address", otherLinkRefused),
     example("the rocket has the button that starts the sound", rocket),
@@ -109,6 +111,38 @@ object PageViewSpec extends Properties {
     home.copy(site = site),
     (List(Msg.FromTyped("Noah"), Msg.ToTyped("Emma"), Msg.MakeCard) ++ msgs)*
   )
+
+  /** The box for the QR code, before the picture is there. */
+  private val emptyBox: String = """<div class="qr"></div>"""
+
+  def drawingQr: Result = {
+    val texts = Languages.English.texts.link
+    val page  = sharePage(Languages.English)
+    Result.all(
+      List(has(page, emptyBox), has(page, ">" + texts.lead + "<"), has(page, ">" + texts.saveQrCode + "<"))
+    )
+  }
+
+  def tooLongForQr: Result = SiteLanguage.parse("ko").fold(Result.failure) { korean =>
+    val tooLong = Msg.QrTooLong("https://new-year.kevinly.dev/" + Route.render(Route.Card(card)))
+    val sharing = Msg.CapabilitiesDetected(Capabilities(webgl = true, canShare = true))
+    Result.all(List(Languages.English, korean).flatMap { site =>
+      val texts = site.texts.link
+      val page  = sharePage(site, tooLong)
+      List(
+        has(page, ">" + texts.leadWithoutQrCode + "<"),
+        hasNot(page, ">" + texts.lead + "<"),
+        hasNot(page, "class=\"qr\""),
+        hasNot(page, ">" + texts.saveQrCode + "<"),
+        // With no Share button too, there is no empty row.
+        hasNot(page, "class=\"row\""),
+        has(sharePage(site, sharing, tooLong), ">" + texts.share + "<"),
+        // The link still works.
+        has(page, ">" + texts.copy + "<"),
+        has(page, ">" + texts.visit + "<"),
+      )
+    })
+  }
 
   private def otherInput(page: String): Option[String] =
     "<input[^>]*>".r.findAllIn(page).toList.find(input => attributeOf("id")(input).contains_(Ids.OtherUrl))
