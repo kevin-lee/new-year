@@ -143,12 +143,17 @@ object Update {
       (model.copy(form = model.form.copy(checked = true)), List(Effect.Focus(missing)))
   }
 
+  /** A new letter has an empty canvas. */
+  private def letterEffects(before: Model, now: Model): List[Effect] =
+    now.letter.filterNot(card => before.letter.contains_(card)).map(card => Effect.DrawLetter(card.year)).toList
+
   /** The next model and the effects. A move to another page also sends a page view. The first address comes through
     * the router too, but it is the page of the first model, so only [[start]] sends its page view.
     */
   def apply(model: Model, msg: Msg): Result = {
     val (next, effects) = decide(model, msg)
-    (next, if (samePage(model.page, next.page)) effects else effects :+ pageView(next))
+    val views           = if (samePage(model.page, next.page)) Nil else List(pageView(next))
+    (next, effects ++ letterEffects(model, next) ++ views)
   }
 
   private def decide(model: Model, msg: Msg): Result = msg match {

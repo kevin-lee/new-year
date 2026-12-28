@@ -101,6 +101,7 @@ object Main extends TyrianIOApp[Msg, Model] {
     case Effect.StartCard => quiet(CardPlayer.start)
     case Effect.SkipToSunrise => quiet(CardPlayer.skip)
     case Effect.ResetCard => quiet(CardPlayer.reset)
+    case Effect.DrawLetter(year) => quiet(LetterPicture.show(year))
     case Effect.DrawQr(url) => Cmd.Run(QrCode.picture(url, QrCode.OnPage).map(Msg.QrDrawn(url, _)))
     case Effect.SaveQr(url) =>
       quiet(QrCode.picture(url, QrCode.InFile).flatMap(Browser.download("new-year-card-qr.png", _)))

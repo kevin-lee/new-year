@@ -31,6 +31,7 @@ object UpdateSpec extends Properties {
     example("another card starts with its own rocket", otherCard),
     example("only the loading screen shows until the picture is there or failed", loadingScreen),
     example("a picture that fails while the card plays stops the card and shows the letter", failsLater),
+    example("each new letter gets its picture once, and the other pages get none", drawsLetter),
     example("the sender comes back from the card to the same link", backToLink),
     example("Send your own starts with an empty form", sendYourOwn),
     example("the button of the link shows the result of the copy, and gets its text back", copyLink),
@@ -217,6 +218,29 @@ object UpdateSpec extends Properties {
         found.headOption ==== Some(Effect.ResetCard),
         pages(found) ==== Nil,
         after(shared, Msg.PictureFailed).page ==== shared.page,
+      )
+    )
+  }
+
+  def drawsLetter: Result = {
+    val drawing                                    = Effect.DrawLetter(CardYear.Year2027)
+    val flat                                       = after(opened, Msg.PictureFailed)
+    def drawings(model: Model, msgs: Msg*): Result = {
+      val (_, found) = Update.all(model, msgs.toList)
+      found.filter(_ === drawing) ==== Nil
+    }
+    val other = Update.all(flat, List(Msg.RouteChanged(Route.Card(cardFor("Olivia")))))
+    val again = Update.all(flat, List(Msg.RouteChanged(Route.Home), Msg.RouteChanged(Route.Card(card))))
+    Result.all(
+      List(
+        effects(opened, Msg.PictureFailed).count(_ === drawing) ==== 1,
+        effects(opened, Msg.CapabilitiesDetected(Capabilities(webgl = false, canShare = false)))
+          .count(_ === drawing) ==== 1,
+        other._2.count(_ === drawing) ==== 1,
+        again._2.count(_ === drawing) ==== 1,
+        drawings(flat, Msg.NoOp, Msg.OpenBuiltWith, Msg.PageViewSent),
+        drawings(home, Msg.PictureFailed),
+        drawings(opened, Msg.PictureMounted, Msg.CardMoved(CardMoment.at(CardTime.Strike))),
       )
     )
   }

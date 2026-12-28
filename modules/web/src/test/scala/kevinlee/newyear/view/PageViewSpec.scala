@@ -157,7 +157,13 @@ object PageViewSpec extends Properties {
   def letter: Result = {
     val page = html(opened.copy(picture = PictureState.Missing))
     Result.all(
-      List(has(page, "Dear Emma,"), has(page, "From Noah"), has(page, "Send your own"), hasNot(page, "<canvas"))
+      List(
+        has(page, "2027, Year of the Red Sheep"),
+        has(page, "Dear Emma,"),
+        has(page, "From Noah"),
+        has(page, "Send your own"),
+        "<canvas[^>]*>".r.findAllIn(page).toList.flatMap(attributeOf("id")) ==== List(Ids.LetterPicture),
+      )
     )
   }
 

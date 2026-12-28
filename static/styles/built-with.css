@@ -160,12 +160,6 @@
     max-height: calc(100dvh - 108px - env(safe-area-inset-top));
   }
 
-  /* With no room, the letter ends above the logo and the button of the gift. */
-  .app.flat .letter {
-    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 66px);
-    max-height: calc(100dvh - 174px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  }
-
   .made-with.logo-only {
     left: 12px;
     top: auto;

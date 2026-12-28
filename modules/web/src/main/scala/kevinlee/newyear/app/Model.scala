@@ -191,6 +191,12 @@ object Model {
       case Page.Ask(_) | Page.Share(_) => none[NewYearCard]
     }
 
+    /** The card of the letter, when the browser cannot draw the card and the page shows the letter. */
+    def letter: Option[NewYearCard] = model.picture match {
+      case PictureState.Missing => model.card
+      case PictureState.Loading | PictureState.Ready => none[NewYearCard]
+    }
+
     /** The link of the card on the page, when the sender looks at their own card. */
     def preview: Option[SharedLink] = model.card.flatMap(card => model.sent.filter(_.card === card))
 

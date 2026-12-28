@@ -4,7 +4,7 @@ import cats.data.NonEmptyList
 import cats.derived.*
 import cats.syntax.all.*
 import cats.{Eq, Show}
-import kevinlee.newyear.card.Weekday
+import kevinlee.newyear.card.{CardYear, Weekday}
 import kevinlee.newyear.model.TextDirection
 
 /** A way to start the message, for example `Dear {name},`. Each language has its own ones. A link has the id, so an id
@@ -38,6 +38,7 @@ final case class CalendarTexts(
   thursday: String,
   friday: String,
   saturday: String,
+  redSheepYear: Template,
 )
 
 object CalendarTexts {
@@ -50,6 +51,11 @@ object CalendarTexts {
       case Weekday.Thursday => texts.thursday
       case Weekday.Friday => texts.friday
       case Weekday.Saturday => texts.saturday
+    }
+
+    /** The number of the year and its name in the East Asian calendar, which has a color and an animal. */
+    def titleOf(year: CardYear): String = year match {
+      case CardYear.Year2027 => texts.redSheepYear.fill(year.number.toString)
     }
   }
 }
