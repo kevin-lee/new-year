@@ -4,10 +4,10 @@ import cats.effect.IO
 import cats.syntax.all.*
 import kevinlee.newyear.app.*
 import kevinlee.newyear.card.CardYear
-import kevinlee.newyear.model.Route
+import kevinlee.newyear.model.{CardAddress, Route}
 import kevinlee.newyear.paint.CardContent
 import kevinlee.newyear.util.*
-import kevinlee.newyear.view.PageView
+import kevinlee.newyear.view.{Ids, PageView}
 import org.scalajs.dom as jsdom
 import tyrian.*
 import tyrian.classic.*
@@ -38,7 +38,7 @@ object Main extends TyrianIOApp[Msg, Model] {
     val model    =
       Model
         .initial(
-          location.origin + location.pathname,
+          CardAddress.baseOf(location.origin, location.pathname),
           LanguageService.siteLanguage(),
           Route.parse(location.href),
         )
@@ -61,13 +61,15 @@ object Main extends TyrianIOApp[Msg, Model] {
   def subscriptions(model: Model): Sub[IO, Msg] = Sub.Batch[IO, Msg](
     Sub.fromEvent[IO, jsdom.Event, Msg](CardPlayer.Moved, jsdom.document)(_ => Msg.CardMoved(CardPlayer.moment).some),
     Sub.fromEvent[IO, jsdom.Event, Msg](CardPlayer.Failed, jsdom.document)(_ => Msg.PictureFailed.some),
-    Sub.fromEvent[IO, jsdom.CustomEvent, Msg](LinkCopier.Copied, jsdom.document)(_ =>
-      Msg.LinkCopied(LinkCopy.Copied).some
-    ),
-    Sub.fromEvent[IO, jsdom.CustomEvent, Msg](LinkCopier.Selected, jsdom.document)(_ =>
-      Msg.LinkCopied(LinkCopy.Selected).some
-    ),
+    Sub.fromEvent[IO, jsdom.CustomEvent, Msg](LinkCopier.Copied, jsdom.document)(copied(LinkCopy.Copied)),
+    Sub.fromEvent[IO, jsdom.CustomEvent, Msg](LinkCopier.Selected, jsdom.document)(copied(LinkCopy.Selected)),
   )
+
+  /** The event has the id of the input with the link. */
+  private def copied(result: LinkCopy)(event: jsdom.CustomEvent): Option[Msg] = event.detail match {
+    case Ids.OtherUrl => Msg.OtherLinkCopied(result).some
+    case _ => Msg.LinkCopied(result).some
+  }
 
   // --- the effects --------------------------------------------------------------------------------------
 
@@ -106,6 +108,7 @@ object Main extends TyrianIOApp[Msg, Model] {
     case Effect.SaveQr(url) =>
       quiet(QrCode.picture(url, QrCode.InFile).flatMap(Browser.download("new-year-card-qr.png", _)))
     case Effect.ResetCopy => Cmd.Run(IO.sleep(1800.millis).as(Msg.LinkCopied(LinkCopy.Ready)))
+    case Effect.ResetOtherCopy => Cmd.Run(IO.sleep(1800.millis).as(Msg.OtherLinkCopied(LinkCopy.Ready)))
     case Effect.ShareLink(title, url) => quiet(Browser.share(title, url))
   }
 

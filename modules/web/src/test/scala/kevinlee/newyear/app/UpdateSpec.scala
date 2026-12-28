@@ -35,6 +35,9 @@ object UpdateSpec extends Properties {
     example("the sender comes back from the card to the same link", backToLink),
     example("Send your own starts with an empty form", sendYourOwn),
     example("the button of the link shows the result of the copy, and gets its text back", copyLink),
+    example("the link for LinkedIn and Discord is another link to the same card", otherLink),
+    example("each link shows the result of its own copy", otherLinkCopy),
+    example("a refused copy of the other link stays, and coming back from the card ends it", otherLinkRefused),
     example("each move to another page sends 1 page view, and a new moment sends none", pageViews),
     property("no page view has a name, and no title before the first one", privatePageViews),
     example("the message follows the language of the site until the sender chooses another one", messageFollows),
@@ -277,6 +280,48 @@ object UpdateSpec extends Properties {
         linkOf(model).map(_.copy) ==== Some(LinkCopy.Copied),
         found ==== List(Effect.ResetCopy),
         effects(shared, Msg.LinkCopied(LinkCopy.Ready)) ==== Nil,
+      )
+    )
+  }
+
+  def otherLink: Result = linkOf(shared).map(link => (link.url, link.other)) ==== Some(
+    (
+      base + "#/2027/WyJOb2FoIiwiRW1tYSIsImRlYXIiLCJlbiJd",
+      OtherLink(base + "card?m=mnGIzbu0uJFwthbZU3bJQLlanIB9SbM3BkCk0ofnpukVcJyqSRI", LinkCopy.Ready),
+    )
+  )
+
+  private def copiesOf(model: Model): Option[(LinkCopy, LinkCopy)] =
+    linkOf(model).map(link => (link.copy, link.other.copy))
+
+  def otherLinkCopy: Result = {
+    val (copied, found) = Update.all(shared, List(Msg.OtherLinkCopied(LinkCopy.Copied)))
+    Result.all(
+      List(
+        copiesOf(copied) ==== Some((LinkCopy.Ready, LinkCopy.Copied)),
+        found ==== List(Effect.ResetOtherCopy),
+        copiesOf(after(copied, Msg.OtherLinkCopied(LinkCopy.Ready))) ==== Some((LinkCopy.Ready, LinkCopy.Ready)),
+        effects(copied, Msg.OtherLinkCopied(LinkCopy.Ready)) ==== Nil,
+        copiesOf(after(shared, Msg.LinkCopied(LinkCopy.Copied))) ==== Some((LinkCopy.Copied, LinkCopy.Ready)),
+      )
+    )
+  }
+
+  /** The page shows the address then, so it must stay until the sender copied it by hand. */
+  def otherLinkRefused: Result = {
+    val (refused, found) = Update.all(shared, List(Msg.OtherLinkCopied(LinkCopy.Selected)))
+    val back             = after(
+      refused,
+      Msg.VisitCard,
+      Msg.RouteChanged(Route.Card(card)),
+      Msg.BackToLink,
+      Msg.RouteChanged(Route.Home),
+    )
+    Result.all(
+      List(
+        copiesOf(refused) ==== Some((LinkCopy.Ready, LinkCopy.Selected)),
+        found ==== Nil,
+        copiesOf(back) ==== Some((LinkCopy.Ready, LinkCopy.Ready)),
       )
     )
   }

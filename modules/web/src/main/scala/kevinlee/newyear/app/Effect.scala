@@ -57,5 +57,6 @@ enum Effect derives Eq, Show {
   case DrawQr(url: String)
   case SaveQr(url: String)
   case ResetCopy
+  case ResetOtherCopy
   case ShareLink(title: String, url: String)
 }

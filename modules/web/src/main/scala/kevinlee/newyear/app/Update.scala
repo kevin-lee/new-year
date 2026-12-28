@@ -2,7 +2,7 @@ package kevinlee.newyear.app
 
 import cats.syntax.all.*
 import kevinlee.newyear.i18n.{Language, SiteLanguage}
-import kevinlee.newyear.model.{NewYearCard, Route}
+import kevinlee.newyear.model.{CardAddress, NewYearCard, Route}
 import kevinlee.newyear.site.TrackedPage
 import kevinlee.newyear.util.LanguageNames
 import kevinlee.newyear.view.{Ids, Texts}
@@ -44,7 +44,13 @@ object Update {
   def start(model: Model): List[Effect] = List(Effect.ShowSiteLanguage(model.site), pageView(model))
 
   private def linkOf(model: Model, card: NewYearCard): SharedLink =
-    SharedLink(card, model.base + Route.render(Route.Card(card)), none[String], LinkCopy.Ready)
+    SharedLink(
+      card,
+      CardAddress.AfterHash.of(model.base, card),
+      OtherLink(CardAddress.InQuery.of(model.base, card), LinkCopy.Ready),
+      none[String],
+      LinkCopy.Ready,
+    )
 
   /** What the picture needs for the page of now. */
   private def pageEffects(model: Model): List[Effect] = List(
@@ -218,6 +224,16 @@ object Update {
     case Msg.LinkCopied(result) =>
       withLink(model) { link =>
         (link.copy(copy = result), if (result === LinkCopy.Ready) Nil else List(Effect.ResetCopy))
+      }
+
+    case Msg.OtherLinkCopied(result) =>
+      withLink(model) { link =>
+        // After a refusal, the page shows the address, and it must stay there until the visitor copied it.
+        val effects = result match {
+          case LinkCopy.Copied => List(Effect.ResetOtherCopy)
+          case LinkCopy.Ready | LinkCopy.Selected => Nil
+        }
+        (link.copy(other = link.other.copy(copy = result)), effects)
       }
 
     case Msg.SaveQr => withLink(model)(link => (link, List(Effect.SaveQr(link.url))))

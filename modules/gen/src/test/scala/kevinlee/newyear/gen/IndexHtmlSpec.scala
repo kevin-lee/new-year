@@ -13,6 +13,9 @@ object IndexHtmlSpec extends Properties {
 
   override def tests: List[Test] = List(
     example("the page has the place of the app, and the loading screen after it", wholePage),
+    example("the page of a card is the first page with no address of its own, and asks not to be listed", cardPage),
+    example("each page moves the query with a card after # before the Google tag loads", movedQuery),
+    example("the first page moves only a query with a card", cardQueries),
     example("the picture of a shared link is in the published files, with the type and the size in the tags", picture),
     example("with no analytics, the page has no Google tag", noAnalytics),
     example("with analytics, the head has the Google tag before the app starts", withAnalytics),
@@ -31,6 +34,7 @@ object IndexHtmlSpec extends Properties {
       """<meta property="og:description" content="Tap the rocket and fly from Sydney to Seoul and London, to the first sunrise.">""",
       """<meta property="og:type" content="website">""",
       """<meta property="og:url" content="https://new-year.kevinly.dev/">""",
+      s"<script>${IndexHtml.FirstPageScript}</script>",
       """<meta property="og:image" content="https://new-year.kevinly.dev/assets/link-preview.jpg">""",
       """<meta property="og:image:type" content="image/jpeg">""",
       """<meta property="og:image:width" content="1200">""",
@@ -49,6 +53,46 @@ object IndexHtmlSpec extends Properties {
       """<script type="module" src="/main.js"></script>""",
       "</body></html>\n",
     ).mkString
+
+  def cardPage: Result = {
+    val first =
+      """<meta property="og:url" content="https://new-year.kevinly.dev/">""" +
+        s"<script>${IndexHtml.FirstPageScript}</script>"
+    val own   = """<meta name="referrer" content="strict-origin">""" + s"<script>${IndexHtml.CardScript}</script>"
+    val html  = IndexHtml.renderCard(none[Analytics])
+    Result.all(
+      List(
+        html ==== IndexHtml.render(none[Analytics]).replace(first, own),
+        Result.assert(!html.contains("og:url")).log(html),
+        Result.assert(IndexHtml.CardScript.contains("noindex")).log(IndexHtml.CardScript),
+      )
+    )
+  }
+
+  def movedQuery: Result = {
+    val analytics = Analytics(NonEmptyList.of(Analytics.MeasurementId("G-ABC123"))).some
+    Result.all(
+      List(IndexHtml.render(analytics), IndexHtml.renderCard(analytics)).map { html =>
+        val moved = html.indexOf("history.replaceState")
+        Result.assert(moved > 0 && moved < html.indexOf("googletagmanager")).log(html)
+      }
+    )
+  }
+
+  def cardQueries: Result = {
+    val pattern                         = IndexHtml.CardQuery.r
+    def hasCard(query: String): Boolean = pattern.findFirstIn(query).isDefined
+    Result.all(
+      Result.assert(IndexHtml.FirstPageScript.contains(s"/${IndexHtml.CardQuery}/.test(location.search)")) ::
+        List("?m=abc", "?fbclid=x&m=abc", "?fbclid=x&amp;m=abc").map(query =>
+          Result.assert(hasCard(query)).log(query)
+        ) ++
+        // Google Analytics and the developers need these.
+        List("", "?utm_source=x&utm_medium=y", "?utm_medium=m", "?debug=text").map(query =>
+          Result.assert(!hasCard(query)).log(query)
+        )
+    )
+  }
 
   /** The folder that Vite copies to the site. The tests run in the root folder of the repository. */
   private val published: Path = Paths.get("static", "public")

@@ -76,7 +76,9 @@
       "shareTitle": "A New Year card for {name}",
       "shareTitleForAnyone": "A New Year card for you",
       "visit": "See it as they will",
-      "changeNames": "Change the names"
+      "changeNames": "Change the names",
+      "previewOnly": "Only for LinkedIn or Discord",
+      "previewNote": "This site's web host gets the names in this link."
     },
     "card": {
       "tabTitle": "A New Year card for {name}",

@@ -1,12 +1,13 @@
 // Clicks through the built site in headless Chrome, as a sender and as a receiver.
 //
-// node tools/flow.mjs <dist folder> <out folder> <flow|lost|broken|away|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
+// node tools/flow.mjs <dist folder> <out folder> <flow|lost|broken|away|links|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
 //
 // flow:  the form, the link, the card, Skip, Watch again and Send your own. It checks each step and writes screenshots.
 // lost:  the browser takes the WebGL context of the picture away and gives it back, or does not give it back.
 // broken: the drawing fails in the first frame, while the card plays, or after a loss of the context. The visitor gets the letter.
 //        A browser with no `roundRect` plays the card.
 // away:  the visitor leaves the page and comes back, with and without a loss of the context. The card must not skip a part.
+// links: the small link for LinkedIn and Discord: the copy, the card that it opens, and the way from there to a new card.
 // speed: plays the whole card, and tells the frames per second of each part.
 // --slow makes the processor n times slower. The graphics chip keeps its speed, so this is not the speed of a phone. See `tools/speed`.
 // calm:  the visitor asked the device for less motion. The card moves also then.
@@ -18,7 +19,7 @@ const args = process.argv.slice(2), at = args.indexOf("--lang"), lang = at < 0 ?
 const slowAt = args.indexOf("--slow"), slow = slowAt < 0 ? 1 : +args.splice(slowAt, 2)[1];
 const [dist, out, what, w, h, calm] = args, width = +w, height = +h, phone = width < 500;
 mkdirSync(out, { recursive: true });
-const { open, end, site } = await start(path => join(resolve(dist), path === "/" ? "index.html" : path), 58000);
+const { open, end, site } = await start(path => join(resolve(dist), path === "/" ? "index.html" : path === "/card" ? "card.html" : path), 58000);
 const { send, run, errors } = await open();
 await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: phone ? 3 : 2, mobile: phone });
 await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: calm ? "reduce" : "no-preference" }] });
@@ -124,6 +125,49 @@ if (what === "flow") {
   await run(`document.querySelector("dialog").close()`);
   await send("Page.navigate", { url: "about:blank" }); await send("Page.navigate", { url: card.slice(0, -5) });
   await wait(`return document.querySelector(".notice")`, "a broken link shows a notice");
+} else if (what === "links") {
+  // Headless Chrome has no clipboard for the page, so this keeps the text. With `refuse`, no way to copy works.
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: `
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: async text => { if (window.refuse) throw new Error("refused"); window.copied = text; } } });
+    document.execCommand = () => !window.refuse;` });
+  const fresh = async address => { await send("Page.navigate", { url: "about:blank" }); await send("Page.navigate", { url: address }); };
+  const other = `document.querySelector(".other-link button")`, normal = `document.querySelector(".link button")`;
+  const makeCard = async () => {
+    await wait(`return document.getElementById("loading")?.classList.contains("gone") && ${id("card-from")}`, "the form");
+    await sleep(800); await type("card-from", "Noah"); await type("card-to", "Emma"); await sleep(400);
+    await run(`${id("make-card")}.scrollIntoView()`); // On a small phone, the form scrolls.
+    await click(id("make-card"), "the button of the form");
+    await wait(`return document.querySelector("img.qr")?.naturalWidth > 100`, "the QR code");
+  };
+  const text = element => run(`return ${element}.textContent`);
+  await fresh(site + "/"); await makeCard(); await sleep(200);
+  const before = await text(other);
+  const [tall, seen] = await run(`const c = document.querySelector("section.card"); return [c.scrollHeight, c.clientHeight];`);
+  check("the page with the link does not scroll", tall <= seen, `${tall} of ${seen} pixels show`);
+  await shot("link");
+  await click(other, "the small button"); await sleep(200);
+  const link = await run(`return window.copied`);
+  check("the small button copies the link with the query", link?.startsWith(site + "/card?m="), link);
+  check("only the small button tells the copy", (await text(other)) !== before && (await text(normal)) === before);
+  await sleep(2000);
+  check("the small button gets its text back", (await text(other)) === before);
+  await click(normal, "the green button"); await sleep(200);
+  check("the green button copies the normal link", (await run(`return window.copied`)) === card, await run(`return window.copied`));
+  await run(`window.refuse = true`); await click(other, "the small button"); await sleep(300);
+  check("a refused copy shows the address, and it is selected", await run(`const e = ${id("other-url")}; return e.getBoundingClientRect().height > 20 && e.selectionEnd - e.selectionStart === e.value.length`));
+  await shot("refused");
+  // The receiver, with a part that an app added to the link.
+  await fresh(link + "&fbclid=x"); await rocket();
+  check("the query is after #", await run(`return location.search === "" && location.hash.startsWith("#?m=")`), await run(`return location.href`));
+  check("search engines may not list the card", await run(`return document.querySelector("meta[name=robots]").content === "noindex"`));
+  check("the page has no address for a preview", await run(`return !document.querySelector("meta[property='og:url']")`));
+  check("the title has the name", (await run(`return document.title`)).includes("Emma"), await run(`return document.title`));
+  await click(id("rocket"), "the rocket"); await click(button(T.skip), "Skip"); await click(button(T.own), "Send your own");
+  await makeCard();
+  check("a new card from there has the normal link", (await run(`return ${id("share-url")}.value`)) === card, await run(`return ${id("share-url")}.value`));
+  check("and the same other link", (await run(`return ${id("other-url")}.value`)) === link);
+  await fresh(link.slice(0, -5)); await wait(`return document.querySelector(".notice")`, "a broken link shows a notice");
+  check("a broken link has no query too", await run(`return location.search === ""`));
 } else if (what === "lost") {
   const fresh = async () => { await send("Page.navigate", { url: "about:blank" }); await send("Page.navigate", { url: card }); };
   // After a loss, the canvas does not give the extension any more, so the page keeps it.

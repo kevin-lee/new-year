@@ -39,6 +39,7 @@ object SiteTexts {
     submit: String,
   )
 
+  /** `previewOnly` names the apps that the second link is for, and `previewNote` tells who gets the names in it. */
   final case class Link(
     ready: Template,
     readyForAnyone: String,
@@ -54,6 +55,8 @@ object SiteTexts {
     shareTitleForAnyone: String,
     visit: String,
     changeNames: String,
+    previewOnly: String,
+    previewNote: String,
   )
 
   /** `picture` tells a screen reader what the animation shows. */

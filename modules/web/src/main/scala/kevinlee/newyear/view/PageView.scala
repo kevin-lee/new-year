@@ -201,6 +201,33 @@ object PageView {
     case LinkCopy.Selected => texts.selected
   }
 
+  /** The button that copies the other link, with the apps that it is for and its note. It is small text at the end of the
+    * page, so that nobody takes it for the button that copies the normal link. The address shows only when the browser
+    * refused to copy it.
+    */
+  private def otherLink(texts: SiteTexts.Link, other: OtherLink): Html[Msg] =
+    div(cls := "other-link")(
+      input(
+        id := Ids.OtherUrl,
+        cls := (other.copy match {
+          case LinkCopy.Selected => "other-url"
+          case LinkCopy.Ready | LinkCopy.Copied => "sr"
+        }),
+        attribute("type", "text"),
+        attribute("readonly", ""),
+        attribute("tabindex", "-1"),
+        attribute("aria-label", texts.previewOnly),
+        value := other.url,
+      ),
+      p(id := Ids.OtherTitle, cls := "other-title")(text(texts.previewOnly)),
+      button(
+        attribute("type", "button"),
+        attribute(LinkCopier.InputId, Ids.OtherUrl),
+        attribute("aria-describedby", Ids.OtherTitle + " " + Ids.OtherNote),
+      )(text(copyText(texts, other.copy))),
+      p(id := Ids.OtherNote)(text(texts.previewNote)),
+    )
+
   private def share(site: SiteTexts, link: SharedLink, canShare: Boolean): Html[Msg] = {
     val texts = site.link
     section(cls := "card", attribute("aria-labelledby", Ids.ShareTitle))(
@@ -231,6 +258,7 @@ object PageView {
         ),
         button(cls := "main", attribute("type", "button"), onClick(Msg.VisitCard))(text(texts.visit)),
         button(cls := "plain", attribute("type", "button"), onClick(Msg.ChangeNames))(text(texts.changeNames)),
+        otherLink(texts, link.other),
       )
     )
   }
