@@ -61,7 +61,7 @@ sbt web/fastLinkJS
 node tools/stills/stills.mjs <out folder> seoul 960 540 en "7.6,13.5" --mock <card.html of the mock-up>
 ```
 
-`node tools/flow.mjs dist <out folder> flow 390 844` clicks through the built site, `lost` in place of `flow` takes the WebGL context away, and `speed` measures the frames per second.
+`node tools/flow.mjs dist <out folder> flow 390 844` clicks through the built site, `lost` in place of `flow` takes the WebGL context away, `away` leaves the page and comes back, and `speed` measures the frames per second.
 
 Rules for each change:
 

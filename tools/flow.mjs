@@ -1,9 +1,10 @@
 // Clicks through the built site in headless Chrome, as a sender and as a receiver.
 //
-// node tools/flow.mjs <dist folder> <out folder> <flow|lost|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
+// node tools/flow.mjs <dist folder> <out folder> <flow|lost|away|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
 //
 // flow:  the form, the link, the card, Skip, Watch again and Send your own. It checks each step and writes screenshots.
 // lost:  the browser takes the WebGL context of the picture away and gives it back, or does not give it back.
+// away:  the visitor leaves the page and comes back, with and without a loss of the context. The card must not skip a part.
 // speed: plays the whole card, and tells the frames per second of each part.
 // --slow makes the processor n times slower. The graphics chip keeps its speed, so this is not the speed of a phone. See `tools/speed`.
 // calm:  the visitor asked the device for less motion. The card moves also then.
@@ -180,6 +181,37 @@ if (what === "flow") {
   check("the loading screen shows", await run(`return !document.getElementById("loading").classList.contains("gone")`));
   await lose(); await sleep(300); await giveBack(); await rocket(); await sleep(300);
   await alive("the picture is there after a loss behind the loading screen");
+} else if (what === "away") {
+  // A hidden page gets no frames. Headless Chrome never hides its page, so this keeps the frames until the visitor is back.
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: `
+    window.away = false;
+    const ask = window.requestAnimationFrame.bind(window), cancel = window.cancelAnimationFrame.bind(window), held = new Map();
+    window.requestAnimationFrame = f => { const id = ask(t => { if (window.away) held.set(id, f); else f(t); }); return id; };
+    window.cancelAnimationFrame = id => { held.delete(id); cancel(id); };
+    Object.defineProperty(document, "hidden", { get: () => window.away });
+    window.go = () => { window.away = false; const all = [...held.values()]; held.clear(); ask(t => all.forEach(f => f(t))); };
+    window.leave = away => { window.away = away; document.dispatchEvent(new Event("visibilitychange")); if (!away) go(); };
+    window.times = {};
+    setInterval(() => { const text = document.querySelector(".place")?.innerText ?? "";
+      if (document.getElementById("skip")) times.start ??= performance.now();
+      if (times.start && !/Sydney|시드니/.test(text)) times.end ??= performance.now(); }, 5);` });
+  // How many seconds Sydney shows, without the time in which the card waits.
+  const sydney = async pause => {
+    await send("Page.navigate", { url: "about:blank" }); await send("Page.navigate", { url: card }); await rocket();
+    await click(id("rocket"), "the rocket"); await sleep(1500);
+    const waited = await run(`const from = performance.now(), wait = ms => new Promise(r => setTimeout(r, ms)); ${pause} return performance.now() - from;`);
+    const { start, end } = await wait(`return times.end && times`, "the end of Sydney") ?? {};
+    return (end - start - waited) / 1000;
+  };
+  const whole = await sydney("");
+  const near = (label, seconds) => check(label, Math.abs(seconds - whole) < 0.3, `Sydney has ${seconds.toFixed(2)} s, and ${whole.toFixed(2)} s with no break`);
+  near("the card skips nothing after the page was hidden", await sydney(`leave(true); await wait(2500); leave(false);`));
+  const lose = `const loss = document.querySelector("canvas").getContext("webgl2").getExtension("WEBGL_lose_context"); `;
+  near("the card skips nothing after a loss on a hidden page", await sydney(lose + `leave(true); loss.loseContext(); await wait(2500); leave(false); await wait(300); loss.restoreContext(); await wait(50);`));
+  // A phone can show some frames before it tells the page about the loss.
+  near("the card skips nothing when the loss comes after the return", await sydney(lose + `leave(true); await wait(2500); leave(false); await wait(100); loss.loseContext(); await wait(300); loss.restoreContext(); await wait(50);`));
+  // The browser can also stop the frames for a moment and not tell the page.
+  near("the card skips at most a bit after a break with no event", await sydney(`window.away = true; await wait(2500); go();`));
 } else {
   await send("Page.navigate", { url: card }); await rocket(); await sleep(2500);
   await run(`window.frames_ = []; let last = performance.now(); const f = () => { const now = performance.now(); window.frames_.push([now, now - last]); last = now; requestAnimationFrame(f); }; requestAnimationFrame(f);`);
