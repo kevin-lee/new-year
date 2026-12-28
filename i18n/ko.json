@@ -71,6 +71,7 @@
       "ready": "카드가 준비됐어요! 받는 분: {name}",
       "readyForAnyone": "카드가 준비됐어요!",
       "lead": "링크를 보내거나 QR 코드를 보여 주세요.",
+      "leadWithoutQrCode": "링크를 보내 주세요. 링크가 너무 길어서 QR 코드는 만들 수 없어요. 이름을 줄이면 만들 수 있어요.",
       "qrCode": "링크의 QR 코드",
       "address": "공유할 링크",
       "copy": "링크 복사",

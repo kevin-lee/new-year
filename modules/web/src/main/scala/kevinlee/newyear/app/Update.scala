@@ -48,7 +48,7 @@ object Update {
       card,
       CardAddress.AfterHash.of(model.base, card),
       OtherLink(CardAddress.InQuery.of(model.base, card), LinkCopy.Ready),
-      none[String],
+      QrPicture.Drawing,
       LinkCopy.Ready,
     )
 
@@ -77,7 +77,7 @@ object Update {
       languagePicker = none[LanguagePicker],
     )
     val back    = link.toList.flatMap { shared =>
-      Effect.Focus(Ids.ShareTitle) :: Option.when(shared.qr.isEmpty)(Effect.DrawQr(shared.url)).toList
+      Effect.Focus(Ids.ShareTitle) :: Option.when(shared.qr === QrPicture.Drawing)(Effect.DrawQr(shared.url)).toList
     }
     (updated, pageEffects(updated) ++ back)
   }
@@ -219,7 +219,10 @@ object Update {
 
     case Msg.QrDrawn(url, picture) =>
       // The picture of an older link can arrive late.
-      withLink(model)(link => (if (link.url === url) link.copy(qr = picture.some) else link, Nil))
+      withLink(model)(link => (if (link.url === url) link.copy(qr = QrPicture.Ready(picture)) else link, Nil))
+
+    case Msg.QrTooLong(url) =>
+      withLink(model)(link => (if (link.url === url) link.copy(qr = QrPicture.TooLong) else link, Nil))
 
     case Msg.LinkCopied(result) =>
       withLink(model) { link =>

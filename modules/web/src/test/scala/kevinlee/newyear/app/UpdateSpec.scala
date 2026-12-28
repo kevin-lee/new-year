@@ -23,6 +23,8 @@ object UpdateSpec extends Properties {
       pictureFollowsLanguage
     ),
     example("the picture of an older link does not replace the picture of the new link", lateQr),
+    example("back at the link, the browser draws the QR code only when it is missing", drawsQrOnce),
+    example("a link that is too long for a QR code has no code, and an older link does not change it", tooLongForQr),
     example("a link opens the card, and the rocket waits", opensCard),
     example("a broken link shows the form with a notice", brokenLink),
     example("the tap starts the card, and Skip goes to the sunrise", playsCard),
@@ -157,11 +159,40 @@ object UpdateSpec extends Properties {
     val url   = linkOf(model).fold("")(_.url)
     Result.all(
       List(
-        linkOf(model).flatMap(_.qr) ==== None,
-        linkOf(after(model, Msg.QrDrawn(url, "picture"))).flatMap(_.qr) ==== Some("picture"),
+        linkOf(model).map(_.qr) ==== Some(QrPicture.Drawing),
+        linkOf(after(model, Msg.QrDrawn(url, "picture"))).map(_.qr) ==== Some(QrPicture.Ready("picture")),
       )
     )
   }
+
+  def tooLongForQr: Result = {
+    val (model, found) = Update.all(shared, List(Msg.QrTooLong(sharedUrl)))
+    val changed        = after(model, Msg.ChangeNames, Msg.FromTyped("Noah"), Msg.ToTyped("Emma"), Msg.MakeCard)
+    Result.all(
+      List(
+        linkOf(model).map(_.qr) ==== Some(QrPicture.TooLong),
+        linkOf(model).map(_.url) ==== Some(sharedUrl),
+        found ==== Nil,
+        linkOf(after(shared, Msg.QrTooLong("old"))).map(_.qr) ==== Some(QrPicture.Drawing),
+        // A new link starts again.
+        linkOf(changed).map(_.qr) ==== Some(QrPicture.Drawing),
+      )
+    )
+  }
+
+  /** The effects that draw a QR code when the sender comes back from the card, after `msgs` on the page with the link. */
+  private def drawsAfterBack(msgs: Msg*): List[Effect] = {
+    val looking = after(shared, (msgs.toList ++ List(Msg.VisitCard, Msg.RouteChanged(Route.Card(card))))*)
+    effects(looking, Msg.BackToLink, Msg.RouteChanged(Route.Home)).collect { case draw @ Effect.DrawQr(_) => draw }
+  }
+
+  def drawsQrOnce: Result = Result.all(
+    List(
+      drawsAfterBack() ==== List(Effect.DrawQr(sharedUrl)),
+      drawsAfterBack(Msg.QrDrawn(sharedUrl, "picture")) ==== Nil,
+      drawsAfterBack(Msg.QrTooLong(sharedUrl)) ==== Nil,
+    )
+  )
 
   def opensCard: Result = opened.page ==== Page.Card(card, CardMoment.Start)
 
@@ -249,6 +280,8 @@ object UpdateSpec extends Properties {
   }
 
   private val shared: Model = after(home, Msg.FromTyped("Noah"), Msg.ToTyped("Emma"), Msg.MakeCard)
+
+  private def sharedUrl: String = linkOf(shared).fold("")(_.url)
 
   def backToLink: Result = {
     val looking = after(shared, Msg.VisitCard, Msg.RouteChanged(Route.Card(card)))

@@ -99,12 +99,25 @@ enum LinkCopy derives Eq, Show {
 /** The link for the apps whose preview opens the first page with the normal link. */
 final case class OtherLink(url: String, copy: LinkCopy) derives Eq, Show
 
-/** A link to share: the address, and the picture of its QR code when it is ready. `other` is the second link of the page. */
+/** The QR code of a link. */
+enum QrPicture derives Eq, Show {
+
+  /** The browser did not draw it yet. */
+  case Drawing
+
+  /** The picture, as an address with the data in it. */
+  case Ready(picture: String)
+
+  /** The link has more characters than a QR code can hold, for example with 40 family emoji in each name. */
+  case TooLong
+}
+
+/** A link to share: the address, and its QR code. `other` is the second link of the page. */
 final case class SharedLink(
   card: NewYearCard,
   url: String,
   other: OtherLink,
-  qr: Option[String],
+  qr: QrPicture,
   copy: LinkCopy,
 ) derives Eq,
       Show

@@ -104,9 +104,10 @@ object Main extends TyrianIOApp[Msg, Model] {
     case Effect.SkipToSunrise => quiet(CardPlayer.skip)
     case Effect.ResetCard => quiet(CardPlayer.reset)
     case Effect.DrawLetter(year) => quiet(LetterPicture.show(year))
-    case Effect.DrawQr(url) => Cmd.Run(QrCode.picture(url, QrCode.OnPage).map(Msg.QrDrawn(url, _)))
+    case Effect.DrawQr(url) =>
+      Cmd.Run(QrCode.picture(url, QrCode.OnPage).map(_.fold(Msg.QrTooLong(url))(Msg.QrDrawn(url, _))))
     case Effect.SaveQr(url) =>
-      quiet(QrCode.picture(url, QrCode.InFile).flatMap(Browser.download("new-year-card-qr.png", _)))
+      quiet(QrCode.picture(url, QrCode.InFile).flatMap(_.traverse_(Browser.download("new-year-card-qr.png", _))))
     case Effect.ResetCopy => Cmd.Run(IO.sleep(1800.millis).as(Msg.LinkCopied(LinkCopy.Ready)))
     case Effect.ResetOtherCopy => Cmd.Run(IO.sleep(1800.millis).as(Msg.OtherLinkCopied(LinkCopy.Ready)))
     case Effect.ShareLink(title, url) => quiet(Browser.share(title, url))

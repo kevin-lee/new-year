@@ -1,6 +1,7 @@
 package kevinlee.newyear.util
 
 import cats.effect.IO
+import cats.syntax.all.*
 import org.scalajs.dom
 
 import scala.scalajs.js
@@ -16,7 +17,7 @@ object QrCode {
   }
 
   @js.native
-  private trait Code extends js.Object {
+  private[util] trait Code extends js.Object {
     def addData(data: String): Unit
     def make(): Unit
     def getModuleCount(): Int
@@ -33,12 +34,27 @@ object QrCode {
   private val Light: String = "#fffdf6"
   private val Dark: String  = "#1b1f4a"
 
-  /** The picture as an address with the data in it. `module` is the size of one module in pixels. */
-  def picture(text: String, module: Int): IO[String] = IO {
-    // 0 takes the smallest code for the text, and M still reads when 15 % of the code is damaged.
-    val code   = Generator(0, "M")
-    code.addData(text)
-    code.make()
+  /** The start of the error of the library for a text that is too long. The library throws a string, not an `Error`. */
+  private val TooLong: String = "code length overflow"
+
+  /** The code of a text, or nothing when the text is too long for a code. */
+  private[util] def codeOf(text: String): Option[Code] =
+    try {
+      // 0 takes the smallest code for the text, and M still reads when 15 % of the code is damaged.
+      val code = Generator(0, "M")
+      code.addData(text)
+      code.make()
+      code.some
+    } catch {
+      case js.JavaScriptException(error: String) if error.startsWith(TooLong) => none[Code]
+    }
+
+  /** The picture as an address with the data in it, or nothing when the text is too long for a code. `module` is the size of
+    * one module in pixels.
+    */
+  def picture(text: String, module: Int): IO[Option[String]] = IO(codeOf(text)).flatMap(_.traverse(draw(_, module)))
+
+  private def draw(code: Code, module: Int): IO[String] = IO {
     val count  = code.getModuleCount()
     val size   = (count + Quiet * 2) * module
     // scalafix:off DisableSyntax.asInstanceOf

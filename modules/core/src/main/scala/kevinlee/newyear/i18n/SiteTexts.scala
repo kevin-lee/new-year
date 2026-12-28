@@ -39,11 +39,12 @@ object SiteTexts {
     submit: String,
   )
 
-  /** `previewOnly` names the apps that the second link is for, and `previewNote` tells who gets the names in it. */
+  /** `leadWithoutQrCode` is in the place of `lead` when the link is too long for a QR code. `previewOnly` names the apps that the second link is for, and `previewNote` tells who gets the names in it. */
   final case class Link(
     ready: Template,
     readyForAnyone: String,
     lead: String,
+    leadWithoutQrCode: String,
     qrCode: String,
     address: String,
     copy: String,

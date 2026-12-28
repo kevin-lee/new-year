@@ -1,6 +1,6 @@
 // Clicks through the built site in headless Chrome, as a sender and as a receiver.
 //
-// node tools/flow.mjs <dist folder> <out folder> <flow|lost|broken|away|links|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
+// node tools/flow.mjs <dist folder> <out folder> <flow|lost|broken|away|links|long|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
 //
 // flow:  the form, the link, the card, Skip, Watch again and Send your own. It checks each step and writes screenshots.
 // lost:  the browser takes the WebGL context of the picture away and gives it back, or does not give it back.
@@ -8,6 +8,7 @@
 //        A browser with no `roundRect` plays the card.
 // away:  the visitor leaves the page and comes back, with and without a loss of the context. The card must not skip a part.
 // links: the small link for LinkedIn and Discord: the copy, the card that it opens, and the way from there to a new card.
+// long:  a link that is too long for a QR code: the page tells it, the link opens the card, and shorter names get a code again.
 // speed: plays the whole card, and tells the frames per second of each part.
 // --slow makes the processor n times slower. The graphics chip keeps its speed, so this is not the speed of a phone. See `tools/speed`.
 // calm:  the visitor asked the device for less motion. The card moves also then.
@@ -168,6 +169,34 @@ if (what === "flow") {
   check("and the same other link", (await run(`return ${id("other-url")}.value`)) === link);
   await fresh(link.slice(0, -5)); await wait(`return document.querySelector(".notice")`, "a broken link shows a notice");
   check("a broken link has no query too", await run(`return location.search === ""`));
+} else if (what === "long") {
+  const family = "👨‍👩‍👧‍👦".repeat(40), clear = x => run(`const e = ${id(x)}; e.focus(); e.select()`);
+  const texts = lang === "ko"
+    ? { lead: "QR 코드는 만들 수 없어요", save: "QR 코드 저장", change: "이름 바꾸기" }
+    : { lead: "too long for a QR code", save: "Save QR code", change: "Change the names" };
+  const lead = () => run(`return document.querySelector(".card .lead").textContent`);
+  await send("Page.navigate", { url: site + "/" });
+  await wait(`return document.getElementById("loading")?.classList.contains("gone") && ${id("card-from")}`, "the form");
+  await sleep(800); await type("card-from", family); await type("card-to", family); await sleep(400);
+  await run(`${id("make-card")}.scrollIntoView()`);
+  await click(id("make-card"), "the button of the form");
+  const long = await wait(`return document.getElementById("share-url")?.value`, "the link"); await sleep(300);
+  check("the link has more than 2,331 characters", long.length > 2331, long.length);
+  check("the page tells that the link is too long", (await lead()).includes(texts.lead), await lead());
+  check("the page has no box for the code", await run(`return !document.querySelector(".qr")`));
+  check("the page has no button that saves the code", await run(`return !(${button(texts.save)})`));
+  await shot("too-long");
+  await click(button(T.visit), "the button that shows the card"); await rocket();
+  check("the link still opens the card", (await run(`return location.href`)) === long);
+  await click(button(T.back), "Back to the link"); await wait(`return ${id("share-url")}`, "the link again");
+  check("the page tells it again after the card", (await lead()).includes(texts.lead), await lead());
+  await click(button(texts.change), "the button that changes the names"); await wait(`return ${id("card-from")}`, "the form");
+  await clear("card-from"); await type("card-from", "Noah"); await clear("card-to"); await type("card-to", "Emma"); await sleep(400);
+  await run(`${id("make-card")}.scrollIntoView()`);
+  await click(id("make-card"), "the button of the form");
+  await wait(`return document.querySelector("img.qr")?.naturalWidth > 100`, "the QR code of the shorter link");
+  check("the shorter link has the normal text and the button", !(await lead()).includes(texts.lead) && (await run(`return !!(${button(texts.save)})`)));
+  await shot("shorter");
 } else if (what === "lost") {
   const fresh = async () => { await send("Page.navigate", { url: "about:blank" }); await send("Page.navigate", { url: card }); };
   // After a loss, the canvas does not give the extension any more, so the page keeps it.
