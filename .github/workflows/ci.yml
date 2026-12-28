@@ -3,6 +3,11 @@ name: CI
 on:
   pull_request:
 
+# The jobs run the scripts of npm packages, so the token can only read the repository.
+# Without this, the token gets the default permissions of the repository, and that setting can change.
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
