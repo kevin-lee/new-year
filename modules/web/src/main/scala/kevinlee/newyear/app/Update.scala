@@ -183,13 +183,18 @@ object Update {
       (updated, pageEffects(updated) :+ Effect.EndLoading)
 
     // The picture can also fail while the card plays. The letter has no moments, so the card goes back to its start.
+    // The controls of the card leave the page with the focus, so the heading of the letter gets it.
     case Msg.PictureFailed =>
       val page    = model.page match {
         case Page.Card(card, _) => Page.Card(card, CardMoment.Start)
         case Page.Ask(_) | Page.Share(_) => model.page
       }
       val updated = model.copy(page = page, picture = PictureState.Missing)
-      (updated, List(Effect.ResetCard, Effect.EndLoading, Effect.SetTitle(titleOf(updated))))
+      val focus   = model.picture match {
+        case PictureState.Ready => updated.letter.as(Effect.FocusWhenFree(Ids.LetterTitle)).toList
+        case PictureState.Loading | PictureState.Missing => Nil
+      }
+      (updated, List(Effect.ResetCard, Effect.EndLoading, Effect.SetTitle(titleOf(updated))) ++ focus)
 
     case Msg.RouteChanged(route) =>
       openRoute(model, route)

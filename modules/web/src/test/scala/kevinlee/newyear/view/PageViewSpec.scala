@@ -32,6 +32,7 @@ object PageViewSpec extends Properties {
     example("a screen reader gets the message at the end, and not before", message),
     example("a browser that cannot draw shows the message as a text", letter),
     example("a screen reader gets the heading of the letter in the language of its button", letterHeading),
+    example("the heading of the letter can get the focus, and Tab does not stop there", letterFocus),
     example("nobody sees the marks for the lines", noMarks),
     example("the page has only one canvas, and it has a description", picture),
   )
@@ -273,7 +274,7 @@ object PageViewSpec extends Properties {
 
   /** The language of `main` and the text of the hidden heading in it. */
   private def headingOf(page: String): List[(String, String)] =
-    """<main[^>]* lang="([^"]*)"[^>]*><h1 class="sr">([^<]*)</h1>"""
+    """<main[^>]* lang="([^"]*)"[^>]*><h1[^>]* class="sr"[^>]*>([^<]*)</h1>"""
       .r
       .findAllMatchIn(page)
       .map(found => (found.group(1), found.group(2)))
@@ -302,6 +303,16 @@ object PageViewSpec extends Properties {
         check(card.copy(language = korean), "ko", "Emma, 새해 카드가 도착했어요") ++
         check(card.copy(language = korean, to = none), "ko", "새해 카드가 도착했어요") ++
         check(card.copy(language = messageOnly), "en", "Emma, a New Year card is here for you")
+    )
+  }
+
+  def letterFocus: Result = {
+    val headings = "<h1[^>]*>".r.findAllIn(html(opened.copy(picture = PictureState.Missing))).toList
+    Result.all(
+      List(
+        headings.map(attributeOf("id")) ==== List(Some(Ids.LetterTitle)),
+        headings.map(attributeOf("tabindex")) ==== List(Some("-1")),
+      )
     )
   }
 
