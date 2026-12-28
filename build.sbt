@@ -9,7 +9,7 @@ ThisBuild / scalacOptions ++= List("-deprecation", "-feature", "-unchecked", "-W
 ThisBuild / scalacOptions += "-Wconf:msg=@nowarn annotation does not suppress any warnings:s"
 
 lazy val testDeps = Def.setting(
-  libs.tests.munit.value :: libs.tests.hedgehogLibs.value
+  libs.tests.hedgehogLibs.value
 )
 
 /* Checks the language files in the folder `i18n`, and writes the Scala code of the languages for `core`. */

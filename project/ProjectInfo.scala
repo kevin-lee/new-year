@@ -31,8 +31,6 @@ object ProjectInfo {
 
     val HedgehogVersion = "0.16.0"
 
-    val MunitVersion = "1.3.7"
-
   }
 
   object libs {
@@ -56,8 +54,6 @@ object ProjectInfo {
     lazy val scalaJsDom = Def.setting("org.scala-js" %% "scalajs-dom" % props.ScalaJsDomVersion)
 
     object tests {
-      lazy val munit = Def.setting("org.scalameta" %% "munit" % props.MunitVersion % Test)
-
       lazy val hedgehogCore   = Def.setting("qa.hedgehog" %% "hedgehog-core" % props.HedgehogVersion % Test)
       lazy val hedgehogRunner = Def.setting("qa.hedgehog" %% "hedgehog-runner" % props.HedgehogVersion % Test)
       lazy val hedgehogSbt    = Def.setting("qa.hedgehog" %% "hedgehog-sbt" % props.HedgehogVersion % Test)
