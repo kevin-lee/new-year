@@ -16,6 +16,7 @@ object BuiltWithViewSpec extends Properties {
     example("the form and the link show the badge with the logo and the words", badge),
     example("the card shows only the logo, and its button has a label", logoOnly),
     example("the loading screen and the animation have no button", noButton),
+    example("the letter has the button, also when the picture failed while the card played", letterButton),
     example("the pop-up shows only while it is open", popUpOnlyOpen),
     example("the pop-up lists each item with its text and a link that opens in a new tab", lists),
     example("each item has its logo before its name, in the same link", itemLogos),
@@ -78,6 +79,9 @@ object BuiltWithViewSpec extends Properties {
       after(waiting, Msg.CardMoved(CardMoment.at(5.0))),
     ).map(model => count(html(model), button) ==== 0)
   )
+
+  def letterButton: Result =
+    count(html(after(waiting, Msg.CardMoved(CardMoment.at(5.0)), Msg.PictureFailed)), button) ==== 1
 
   def popUpOnlyOpen: Result = Result.all(
     List(form, waiting).flatMap { model =>

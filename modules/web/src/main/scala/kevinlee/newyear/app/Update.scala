@@ -163,9 +163,14 @@ object Update {
       val updated = model.copy(picture = PictureState.Ready)
       (updated, pageEffects(updated) :+ Effect.EndLoading)
 
+    // The picture can also fail while the card plays. The letter has no moments, so the card goes back to its start.
     case Msg.PictureFailed =>
-      val updated = model.copy(picture = PictureState.Missing)
-      (updated, List(Effect.EndLoading, Effect.SetTitle(titleOf(updated))))
+      val page    = model.page match {
+        case Page.Card(card, _) => Page.Card(card, CardMoment.Start)
+        case Page.Ask(_) | Page.Share(_) => model.page
+      }
+      val updated = model.copy(page = page, picture = PictureState.Missing)
+      (updated, List(Effect.ResetCard, Effect.EndLoading, Effect.SetTitle(titleOf(updated))))
 
     case Msg.RouteChanged(route) =>
       openRoute(model, route)

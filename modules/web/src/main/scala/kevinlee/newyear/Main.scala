@@ -60,6 +60,7 @@ object Main extends TyrianIOApp[Msg, Model] {
 
   def subscriptions(model: Model): Sub[IO, Msg] = Sub.Batch[IO, Msg](
     Sub.fromEvent[IO, jsdom.Event, Msg](CardPlayer.Moved, jsdom.document)(_ => Msg.CardMoved(CardPlayer.moment).some),
+    Sub.fromEvent[IO, jsdom.Event, Msg](CardPlayer.Failed, jsdom.document)(_ => Msg.PictureFailed.some),
     Sub.fromEvent[IO, jsdom.CustomEvent, Msg](LinkCopier.Copied, jsdom.document)(_ =>
       Msg.LinkCopied(LinkCopy.Copied).some
     ),

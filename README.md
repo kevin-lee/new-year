@@ -44,6 +44,7 @@ Every part of a scene is a sheet of paper that throws a shadow on the sheets bel
 - The scene that comes next is drawn early, a bit in each frame (`CardPainter.drawNext`).
 - At the end of each frame, a WebGL2 shader (`PaperShader`) gives the picture its paper grain and adds the light of the sparks and the sun.
 - When most frames come late, the picture gets less sharp (`Pace`).
+- The browser can take the WebGL context away, for example while a phone shows another app. `CardPlayer` then stops the card and its sounds, makes a new `CardPainter` when the context comes back, and continues from the same moment. When it does not come back in 3 seconds, the visitor reads the message as a text.
 
 After a change of the drawing, measure the time for each frame in Safari's engine and in Chrome. The goal on a computer is about 4 ms, because a phone is slower:
 
@@ -60,7 +61,7 @@ sbt web/fastLinkJS
 node tools/stills/stills.mjs <out folder> seoul 960 540 en "7.6,13.5" --mock <card.html of the mock-up>
 ```
 
-`node tools/flow.mjs dist <out folder> flow 390 844` clicks through the built site, and `speed` in place of `flow` measures the frames per second.
+`node tools/flow.mjs dist <out folder> flow 390 844` clicks through the built site, `lost` in place of `flow` takes the WebGL context away, and `speed` measures the frames per second.
 
 Rules for each change:
 
