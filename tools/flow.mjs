@@ -1,8 +1,9 @@
 // Clicks through the built site in headless Chrome, as a sender and as a receiver.
 //
-// node tools/flow.mjs <dist folder> <out folder> <flow|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
+// node tools/flow.mjs <dist folder> <out folder> <flow|lost|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
 //
 // flow:  the form, the link, the card, Skip, Watch again and Send your own. It checks each step and writes screenshots.
+// lost:  the browser takes the WebGL context of the picture away and gives it back, or does not give it back.
 // speed: plays the whole card, and tells the frames per second of each part.
 // --slow makes the processor n times slower. The graphics chip keeps its speed, so this is not the speed of a phone. See `tools/speed`.
 // calm:  the visitor asked the device for less motion. The card moves also then.
@@ -120,6 +121,65 @@ if (what === "flow") {
   await run(`document.querySelector("dialog").close()`);
   await send("Page.navigate", { url: "about:blank" }); await send("Page.navigate", { url: card.slice(0, -5) });
   await wait(`return document.querySelector(".notice")`, "a broken link shows a notice");
+} else if (what === "lost") {
+  const fresh = async () => { await send("Page.navigate", { url: "about:blank" }); await send("Page.navigate", { url: card }); };
+  // After a loss, the canvas does not give the extension any more, so the page keeps it.
+  const lose = () => run(`window.loss = document.querySelector("canvas").getContext("webgl2").getExtension("WEBGL_lose_context"); window.loss.loseContext();`);
+  const giveBack = () => run(`window.loss.restoreContext();`);
+  // Headless Chrome never hides its page, so the page only says that it is hidden.
+  const hide = away => run(`Object.defineProperty(document, "hidden", { configurable: true, get: () => ${away} }); document.dispatchEvent(new Event("visibilitychange"));`);
+  const sound = () => run(`return window.audio.map(a => a.state).join()`);
+  // The colors of a small copy of the canvas, and how many of 12 frames are different.
+  const look = () => run(`const c = document.querySelector("canvas"); if (!c) return { colors: 0, moves: 0 }; const small = document.createElement("canvas"); small.width = 97; small.height = 131; const g = small.getContext("2d", { willReadFrequently: true }), seen = new Set(); let colors = 0;
+    for (let i = 0; i < 12; i++) { await new Promise(r => requestAnimationFrame(r)); g.drawImage(c, 0, 0, 97, 131); colors = new Set(new Uint32Array(g.getImageData(0, 0, 97, 131).data.buffer)).size; seen.add(small.toDataURL()); } return { colors, moves: seen.size };`);
+  const alive = async label => { const { colors, moves } = await look(); check(label, colors > 50 && moves >= 10, `${colors} colors, ${moves} different pictures in 12 frames`); };
+  const letter = () => run(`return document.querySelector(".letter")?.innerText ?? ""`);
+  const place = () => run(`return document.querySelector(".place")?.innerText ?? ""`);
+
+  // The receiver goes to another app in Sydney, and comes back when Seoul would show.
+  await fresh(); await rocket(); await click(id("rocket"), "the rocket"); await sleep(1500);
+  await alive("the card plays");
+  await hide(true); await lose(); await sleep(4500);
+  check("no letter while the page is hidden", (await letter()) === "");
+  check("no sound while the page is hidden", (await sound()) === "suspended", await sound());
+  await hide(false); await sleep(300);
+  check("no sound without the picture", (await sound()) === "suspended", await sound());
+  await giveBack(); await sleep(500);
+  await alive("the picture is back");
+  check("the card continues from the same moment", (await place()).includes("Sydney") || (await place()).includes("시드니"), await place());
+  check("the sound is back", (await sound()) === "running", await sound());
+  check("the screen stays on", (await run(`return window.awake.now`)) === 1);
+  await shot("back");
+  await click(button(T.skip), "Skip"); await wait(`return !!(${button(T.again)})`, "the end");
+  await alive("the end has its picture"); await shot("end");
+
+  // The context does not come back.
+  await click(button(T.again), "Watch again"); await rocket(); await click(id("rocket"), "the rocket"); await sleep(1500);
+  await lose(); await sleep(1000);
+  check("the page waits for the picture first", (await letter()) === "" && (await sound()) === "suspended", await sound());
+  await hide(true); await sleep(3500);
+  check("the wait stops while the page is hidden", (await letter()) === "");
+  await hide(false); await sleep(1000);
+  check("the whole wait starts again when the visitor is back", (await letter()) === "");
+  await wait(`return document.querySelector(".letter")`, "the letter");
+  check("the letter has the message", (await letter()).startsWith(T.dear), await letter());
+  check("the letter has no canvas and no sound", (await run(`return !document.querySelector("canvas")`)) && (await sound()) === "suspended", await sound());
+  check("the screen can go off with the letter", (await run(`return window.awake.now`)) === 0);
+  check("the letter has the badge", await run(`return !!(${id("built-with-button")})`));
+  await shot("letter");
+  await click(button(T.own), "Send your own");
+  await wait(`return document.getElementById("card-from")`, "the form after the letter");
+
+  // The rocket still waits for the tap, and then the loading screen still shows.
+  await fresh(); await rocket(); await lose(); await sleep(300); await giveBack(); await sleep(500);
+  await alive("the rocket is back");
+  check("no sound before the tap", (await sound()) === "suspended", await sound());
+  await click(id("rocket"), "the rocket"); await sleep(500);
+  check("the tap still starts the card", (await run(`return !!(${id("skip")})`)) && (await sound()) === "running", await sound());
+  await fresh(); await wait(`return window.audio?.length`, "the painter");
+  check("the loading screen shows", await run(`return !document.getElementById("loading").classList.contains("gone")`));
+  await lose(); await sleep(300); await giveBack(); await rocket(); await sleep(300);
+  await alive("the picture is there after a loss behind the loading screen");
 } else {
   await send("Page.navigate", { url: card }); await rocket(); await sleep(2500);
   await run(`window.frames_ = []; let last = performance.now(); const f = () => { const now = performance.now(); window.frames_.push([now, now - last]); last = now; requestAnimationFrame(f); }; requestAnimationFrame(f);`);

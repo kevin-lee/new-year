@@ -8,6 +8,8 @@ enum Msg {
   case NoOp
   case CapabilitiesDetected(capabilities: Capabilities)
   case PictureMounted
+
+  /** The browser cannot draw the card, or it took the picture away later and did not give it back. */
   case PictureFailed
   case RouteChanged(route: Route)
 

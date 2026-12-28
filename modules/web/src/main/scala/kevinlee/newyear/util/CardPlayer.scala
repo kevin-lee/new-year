@@ -20,12 +20,18 @@ import scala.scalajs.js
   * This object is the imperative boundary of the animation. The application hears about each new [[CardMoment]] with the
   * event [[CardPlayer.Moved]] on the document.
   *
+  * The browser can take the graphics memory of the page away, for example while a phone shows another app. The card then waits
+  * for it and continues from the same moment. When the memory does not come back, the application hears [[CardPlayer.Failed]].
+  *
   * It also moves for a visitor who asked the device for less motion, because the visitor starts it with a tap and can skip it.
   */
 object CardPlayer {
 
   /** The event on the document when [[moment]] changes. */
   val Moved: String = "new-year-moved"
+
+  /** The event on the document when the browser took the picture away and does not give it back. */
+  val Failed: String = "new-year-failed"
 
   /** The attribute of the button that starts the card. */
   val StartAttribute: String = "data-card-start"
@@ -45,6 +51,19 @@ object CardPlayer {
   /** With a slow phone, the page shows after this time also when its frames come late. */
   private val LongestStart: FiniteDuration = 3.seconds
 
+  /** A visitor who looks at the page waits so long for a lost picture. After that, the page shows the message as a text. */
+  private val LongestLoss: FiniteDuration = 3.seconds
+
+  private enum Picture {
+
+    /** There is no canvas yet, or the browser cannot draw the card. */
+    case Missing
+    case Ready(painter: CardPainter)
+
+    /** The browser took the WebGL context away, and can give it back. */
+    case Lost
+  }
+
   private enum Clock derives Eq {
     case Waiting
     case Running(t: Double)
@@ -54,7 +73,7 @@ object CardPlayer {
   }
 
   // scalafix:off DisableSyntax.var
-  private var painter: Option[CardPainter] = none
+  private var picture: Picture             = Picture.Missing
   private var content: Option[CardContent] = none
   private var clock: Clock                 = Clock.Waiting
   private var ambient: Double              = 0.0
@@ -73,10 +92,24 @@ object CardPlayer {
 
   /** How many of the last frames came in time, one after the other. */
   private var quick: Int = 0
+
+  /** Whether [[run]] started the frames. A picture that comes back then starts them again. */
+  private var running: Boolean = false
+
+  /** The next frame of the browser. */
+  private var nextFrame: Option[Int] = none
+
+  /** The timer that ends the wait for a lost picture. */
+  private var giveUpTimer: Option[Int] = none
   // scalafix:on DisableSyntax.var
 
   /** What the card shows now. */
   def moment: CardMoment = shown
+
+  private def painter: Option[CardPainter] = picture match {
+    case Picture.Ready(painter) => painter.some
+    case Picture.Missing | Picture.Lost => none[CardPainter]
+  }
 
   private def timeOf(now: Clock): Double = now match {
     case Clock.Waiting => 0.0
@@ -88,32 +121,107 @@ object CardPlayer {
     case found: dom.HTMLCanvasElement => found
   }
 
-  /** Makes the painter for the canvas on the page, and starts the clock. */
+  /** Makes the painter for the canvas on the page, and listens to the browser. */
   val mount: IO[Unit] =
     for {
-      _       <- Browser.awaitElement(Ids.Picture)
-      target  <- IO.fromOption(canvas(Ids.Picture))(new NoSuchElementException("The page has no canvas"))
-      created <- IO.fromEither(CardPainter.make(target).leftMap(new IllegalStateException(_)))
-      _       <- IO {
-                   painter = created.some
-                   fit(target)
-                   val resized: js.Function1[dom.Event, Unit] = _ => fit(target)
-                   dom.window.addEventListener("resize", resized)
-                   val hidden: js.Function1[dom.Event, Unit]  = _ =>
-                     if (dom.document.hidden) SoundService.pause()
-                     else {
-                       if (clock =!= Clock.Waiting) SoundService.continue() else ()
-                       ScreenLight.again()
-                     }
-                   dom.document.addEventListener("visibilitychange", hidden)
-                   SoundService.load()
-                 }
+      _      <- Browser.awaitElement(Ids.Picture)
+      target <- IO.fromOption(canvas(Ids.Picture))(new NoSuchElementException("The page has no canvas"))
+      made   <- IO(CardPainter.make(target).map(listen(target, _)))
+      _      <- IO.fromEither(made.leftMap(new IllegalStateException(_)))
     } yield ()
+
+  private def listen(target: dom.HTMLCanvasElement, painter: CardPainter): Unit = {
+    picture = Picture.Ready(painter)
+    fit(target)
+    val resized: js.Function1[dom.Event, Unit]  = _ => fit(target)
+    dom.window.addEventListener("resize", resized)
+    val hidden: js.Function1[dom.Event, Unit]   = _ => {
+      if (dom.document.hidden) SoundService.pause()
+      else {
+        continueSound()
+        ScreenLight.again()
+      }
+      waitForPicture()
+    }
+    dom.document.addEventListener("visibilitychange", hidden)
+    val lost: js.Function1[dom.Event, Unit]     = { event =>
+      // Without this, the browser never gives the context back.
+      event.preventDefault()
+      losePicture()
+    }
+    target.addEventListener("webglcontextlost", lost)
+    val restored: js.Function1[dom.Event, Unit] = _ => restorePicture(target)
+    target.addEventListener("webglcontextrestored", restored)
+    SoundService.load()
+  }
+
+  /** The sound waits while the page is hidden, and while there is no picture. */
+  private def continueSound(): Unit =
+    if (painter.isDefined && !dom.document.hidden && clock =!= Clock.Waiting) SoundService.continue() else ()
+
+  /** The card stops at this moment. */
+  private def losePicture(): Unit = picture match {
+    case Picture.Ready(_) =>
+      picture = Picture.Lost
+      nextFrame.foreach(dom.window.cancelAnimationFrame)
+      nextFrame = none
+      SoundService.pause()
+      waitForPicture()
+    case Picture.Missing | Picture.Lost => ()
+  }
+
+  /** The time to wait for a lost picture runs only while the visitor looks at the page. */
+  private def waitForPicture(): Unit = {
+    giveUpTimer.foreach(dom.window.clearTimeout)
+    giveUpTimer = picture match {
+      case Picture.Lost if !dom.document.hidden =>
+        dom.window.setTimeout(() => giveUp(), LongestLoss.toMillis.toDouble).some
+      case Picture.Lost | Picture.Missing | Picture.Ready(_) => none[Int]
+    }
+  }
+
+  /** The application then shows the letter, and stops the card with [[reset]]. */
+  private def giveUp(): Unit = {
+    picture = Picture.Missing
+    waitForPicture()
+    val _ = dom.document.dispatchEvent(new dom.Event(Failed))
+  }
+
+  /** The old textures and shaders are gone, so this makes a new painter. */
+  private def restorePicture(target: dom.HTMLCanvasElement): Unit = picture match {
+    case Picture.Lost =>
+      CardPainter
+        .make(target)
+        .fold(
+          _ => giveUp(),
+          { made =>
+            picture = Picture.Ready(made)
+            waitForPicture()
+            fit(target)
+            if (running) {
+              if (content.exists(_.card.isDefined)) prepareAll(made) else ()
+              startFrames()
+            } else ()
+            continueSound()
+          },
+        )
+    case Picture.Missing | Picture.Ready(_) => ()
+  }
+
+  @scala.annotation.tailrec
+  private def prepareAll(painter: CardPainter): Unit = if (painter.prepare()) () else prepareAll(painter)
 
   /** Draws the first picture and then all the next ones. */
   private val run: IO[Unit] = IO {
-    last = dom.window.performance.now()
-    frame(last)
+    running = true
+    if (painter.isDefined) startFrames() else ()
+  }
+
+  /** The first frame draws all sheets, so it is slow. Its time does not count. */
+  private def startFrames(): Unit = {
+    fresh = true
+    frame(dom.window.performance.now())
+    fresh = true
   }
 
   private def fit(target: dom.HTMLCanvasElement): Unit = {
@@ -144,8 +252,8 @@ object CardPlayer {
   /** Starts the picture behind the loading screen, and waits until the page can answer a tap at once: the fonts are there,
     * and the last frames came in time. For a card, the postcards are ready too. With no picture, there is nothing to wait for.
     */
-  val getReady: IO[Unit] = IO(painter.isDefined).flatMap {
-    case true =>
+  val getReady: IO[Unit] = IO(picture).flatMap {
+    case Picture.Ready(_) | Picture.Lost =>
       for {
         _     <- waitFor(hasFonts).timeoutTo(LongestFonts, IO.unit)
         whole <- IO(content.exists(_.card.isDefined))
@@ -153,7 +261,7 @@ object CardPlayer {
         _     <- run
         _     <- waitFor(quick >= QuickFrames).timeoutTo(LongestStart, IO.unit)
       } yield ()
-    case false => IO.unit
+    case Picture.Missing => IO.unit
   }
 
   /** The form does not need the postcards, so they come after it. */
@@ -214,7 +322,7 @@ object CardPlayer {
       case Clock.Waiting => CardMoment.Start
       case Clock.Running(_) | Clock.Over => CardMoment.at(t)
     })
-    val _    = dom.window.requestAnimationFrame(onFrame)
+    nextFrame = dom.window.requestAnimationFrame(onFrame).some
   }
 
   /** The button is on the rocket, which moves with the waves. */

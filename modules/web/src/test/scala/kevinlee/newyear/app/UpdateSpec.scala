@@ -30,6 +30,7 @@ object UpdateSpec extends Properties {
     example("Watch again goes back to the rocket", watchAgain),
     example("another card starts with its own rocket", otherCard),
     example("only the loading screen shows until the picture is there or failed", loadingScreen),
+    example("a picture that fails while the card plays stops the card and shows the letter", failsLater),
     example("the sender comes back from the card to the same link", backToLink),
     example("Send your own starts with an empty form", sendYourOwn),
     example("the button of the link shows the result of the copy, and gets its text back", copyLink),
@@ -205,6 +206,20 @@ object UpdateSpec extends Properties {
         PictureState.Missing,
     )
   )
+
+  def failsLater: Result = {
+    val playing        = after(opened, Msg.PictureMounted, Msg.CardMoved(CardMoment.at(CardTime.Strike)))
+    val (model, found) = Update.all(playing, List(Msg.PictureFailed))
+    Result.all(
+      List(
+        model.picture ==== PictureState.Missing,
+        model.page ==== Page.Card(card, CardMoment.Start),
+        found.headOption ==== Some(Effect.ResetCard),
+        pages(found) ==== Nil,
+        after(shared, Msg.PictureFailed).page ==== shared.page,
+      )
+    )
+  }
 
   private val shared: Model = after(home, Msg.FromTyped("Noah"), Msg.ToTyped("Emma"), Msg.MakeCard)
 
