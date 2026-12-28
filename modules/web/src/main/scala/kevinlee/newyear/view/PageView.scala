@@ -371,7 +371,7 @@ object PageView {
       case (role, line) => p((cls := letterClass(role)) :: attributes)(text(line))
     }
     tag("main")(cls := "letter", attribute("lang", site.language.code))(
-      h1(cls := "sr")(text(Texts.headingFor(site.texts, card))),
+      h1(id := Ids.LetterTitle, cls := "sr", attribute("tabindex", "-1"))(text(Texts.headingFor(site.texts, card))),
       div(cls := "letter-paper")(
         div(cls := "letter-window", attribute("aria-hidden", "true"))(tag("canvas")(id := Ids.LetterPicture)()),
         div(cls := "letter-words")((year :: message) :+ nextStep(model, card)),

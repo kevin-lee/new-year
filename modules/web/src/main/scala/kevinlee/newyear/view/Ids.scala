@@ -11,6 +11,9 @@ object Ids {
   /** The canvas with the animal of the year, on the letter. */
   val LetterPicture: String = "letter-picture"
 
+  /** The hidden heading of the letter. It gets the focus when the letter takes the place of the card. */
+  val LetterTitle: String = "letter-title"
+
   val From: String            = "card-from"
   val To: String              = "card-to"
   val WithoutName: String     = "card-without-name"

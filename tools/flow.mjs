@@ -5,7 +5,8 @@
 // flow:  the form, the link, the card, Skip, Watch again and Send your own. It checks each step and writes screenshots.
 // focus: the keyboard focus after Skip, at the end of the card and after a copy, and what a screen reader hears about the copy.
 // lost:  the browser takes the WebGL context of the picture away and gives it back, or does not give it back.
-// broken: the drawing fails in the first frame, while the card plays, or after a loss of the context. The visitor gets the letter.
+// broken: the drawing fails in the first frame, while the card plays, or after a loss of the context. The visitor gets the letter,
+//        and its heading gets the focus when no control has it.
 //        A browser with no `roundRect` plays the card.
 // away:  the visitor leaves the page and comes back, with and without a loss of the context. The card must not skip a part.
 // links: the small link for LinkedIn and Discord: the copy, the card that it opens, and the way from there to a new card.
@@ -45,6 +46,7 @@ const click = async (find, label) => {
   for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: place[0], y: place[1], button: "left", clickCount: 1 });
 };
 const type = async (id, text) => { await run(`document.getElementById("${id}").focus()`); await send("Input.insertText", { text }); };
+const press = async (key, code, text) => { for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key, code: key, windowsVirtualKeyCode: code, ...(text && type === "keyDown" ? { text } : {}) }); };
 const id = x => `document.getElementById("${x}")`;
 const button = text => `[...document.querySelectorAll("button")].find(b => b.textContent.trim() === ${JSON.stringify(text)})`;
 const T = lang === "ko"
@@ -177,7 +179,6 @@ if (what === "flow") {
     document.execCommand = () => !window.refuse;` });
   const focused = () => run(`const e = document.activeElement; return e.id || e.closest(".other-link, .link")?.className || e.tagName`);
   const has = async (label, expected) => { const found = await focused(); check(label, found === expected, found); };
-  const press = async (key, code, text) => { for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key, code: key, windowsVirtualKeyCode: code, ...(text && type === "keyDown" ? { text } : {}) }); };
   const enter = () => press("Enter", 13, "\r");
   const tabTo = async element => { for (let i = 0; i < 25 && !(await run(`return document.activeElement === ${element}`)); i++) await press("Tab", 9); };
   const fresh = async address => { await send("Page.navigate", { url: "about:blank" }); await send("Page.navigate", { url: address }); };
@@ -367,8 +368,20 @@ if (what === "flow") {
   await wait(`return ${gone} && document.getElementById("card-from")`, "the form after an error in the first frame");
   errors.length = 0;
 
-  await fresh(""); await play(); await run(fail); await lettered("an error while the card plays");
+  const focused = () => run(`const e = document.activeElement; return e.id || e.className || e.tagName`);
+  const has = async (label, expected) => { const found = await focused(); check(label, found === expected, found); };
+  await fresh(""); await play(); await has("Skip has the focus while the card plays", "skip");
+  await run(fail); await lettered("an error while the card plays");
+  await has("the heading of the letter has the focus after an error while the card plays", "letter-title");
+  await press("Tab", 9); await has("Tab goes to the button of the letter", "own");
   check("the letter has the badge", await run(`return !!(${id("built-with-button")})`));
+
+  await fresh(""); await rocket(); await run(`${id("rocket")}.focus()`); await run(fail); await lettered("an error while the rocket waits");
+  await has("the heading of the letter has the focus after an error while the rocket waits", "letter-title");
+  // The page builds its own controls again, so the check adds one that the visitor can choose.
+  await fresh(""); await play(); await run(`const b = document.createElement("button"); b.id = "chosen"; document.body.append(b); b.focus()`);
+  await run(fail); await lettered("an error while another control has the focus");
+  await has("a control that the visitor chose keeps the focus when the letter comes", "chosen");
 
   await fresh(""); await play(); await run(lose); await sleep(300);
   await run(fail + `window.loss.restoreContext();`); await lettered("an error after the context is back");

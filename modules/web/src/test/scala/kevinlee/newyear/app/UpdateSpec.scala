@@ -35,6 +35,10 @@ object UpdateSpec extends Properties {
     example("another card starts with its own rocket", otherCard),
     example("only the loading screen shows until the picture is there or failed", loadingScreen),
     example("a picture that fails while the card plays stops the card and shows the letter", failsLater),
+    example(
+      "a letter that takes the place of the card gets the focus, when no control has it",
+      focusOnLetter
+    ),
     example("each new letter gets its picture once, and the other pages get none", drawsLetter),
     example("the sender comes back from the card to the same link", backToLink),
     example("Send your own starts with an empty form", sendYourOwn),
@@ -293,6 +297,29 @@ object UpdateSpec extends Properties {
         pages(found) ==== Nil,
         after(shared, Msg.PictureFailed).page ==== shared.page,
       )
+    )
+  }
+
+  /** Before the picture is there, only the loading screen shows, so no control of the card can lose the focus. */
+  def focusOnLetter: Result = {
+    val waiting                                       = after(opened, Msg.PictureMounted)
+    def focuses(model: Model, msg: Msg): List[Effect] = effects(model, msg).collect {
+      case focus @ (Effect.Focus(_) | Effect.FocusWhenDrawn(_) | Effect.FocusWhenFree(_)) => focus
+    }
+    val focus                                         = List(Effect.FocusWhenFree(Ids.LetterTitle))
+    val stages = CardMoment.Start :: List(1.0, CardTime.Dawn, CardTime.End).map(CardMoment.at)
+    Result.all(
+      stages.map(moment => focuses(after(waiting, Msg.CardMoved(moment)), Msg.PictureFailed) ==== focus) ++
+        List(
+          stages.map(_.stage).distinct.length ==== CardStage.values.length,
+          focuses(opened, Msg.PictureFailed) ==== Nil,
+          focuses(opened, Msg.CapabilitiesDetected(Capabilities(webgl = false, canShare = false))) ==== Nil,
+          // The letter is already there.
+          focuses(after(waiting, Msg.PictureFailed), Msg.PictureFailed) ==== Nil,
+          // The form and the link stay on the page with their controls.
+          focuses(after(home, Msg.PictureMounted), Msg.PictureFailed) ==== Nil,
+          focuses(after(shared, Msg.PictureMounted), Msg.PictureFailed) ==== Nil,
+        )
     )
   }
 
