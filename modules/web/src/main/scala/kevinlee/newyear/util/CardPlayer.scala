@@ -7,7 +7,7 @@ import cats.syntax.all.*
 import kevinlee.newyear.app.CardMoment
 import kevinlee.newyear.card.CardTime
 import kevinlee.newyear.paint.{CardContent, CardPainter, Effort, RocketPlace}
-import kevinlee.newyear.sheet.Pace
+import kevinlee.newyear.sheet.{FrameStep, Pace}
 import kevinlee.newyear.view.Ids
 import org.scalajs.dom
 
@@ -35,9 +35,6 @@ object CardPlayer {
 
   /** The attribute of the button that starts the card. */
   val StartAttribute: String = "data-card-start"
-
-  /** A longer time between 2 frames is a break of the browser, and the card does not jump over it. */
-  private val LongestStep: Double = 1.0
 
   /** The page is ready after this many frames in time, one after the other. */
   private val QuickFrames: Int = 5
@@ -79,7 +76,9 @@ object CardPlayer {
   private var ambient: Double              = 0.0
   private var last: Double                 = 0.0
 
-  /** Whether the card started and no frame showed it yet. The time before that frame does not count. */
+  /** Whether the card started, or the visitor came back to the page, and no frame showed it yet. The time before that frame
+    * does not count.
+    */
   private var fresh: Boolean              = false
   private var rocket: Option[RocketPlace] = none
 
@@ -136,6 +135,8 @@ object CardPlayer {
     val resized: js.Function1[dom.Event, Unit]  = _ => fit(target)
     dom.window.addEventListener("resize", resized)
     val hidden: js.Function1[dom.Event, Unit]   = _ => {
+      // A hidden page gets no frames. It is set for both changes, because the browser can still draw a frame between them.
+      fresh = true
       if (dom.document.hidden) SoundService.pause()
       else {
         continueSound()
@@ -289,7 +290,7 @@ object CardPlayer {
   private val onFrame: js.Function1[Double, Unit] = now => frame(now)
 
   private def frame(now: Double): Unit = {
-    val step = if (fresh) 0.0 else math.min(LongestStep, math.max(0.0, (now - last) / 1000.0))
+    val step = if (fresh) 0.0 else FrameStep.between(last, now)
     last = now
     fresh = false
     quick = if (step < QuickStep) quick + 1 else 0
