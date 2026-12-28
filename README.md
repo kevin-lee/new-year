@@ -134,3 +134,6 @@ The code is under the [MIT License](LICENSE). These parts are not under it:
 - The logos in `static/public/assets/logos` and `static/public/assets/scala-logo.svg`. They belong to their owners, and the site uses them only to name the projects.
 - The recordings in `static/public/assets/audio`. The Korean bell is under the Korea Open Government License (KOGL) Type 1, and its source must be named. The others are Creative Commons Zero (CC0). `sources.txt` in the same folder has the sources.
 - The fonts, which are under the SIL Open Font License. `static/public/assets/font-licenses.txt` has the notices.
+- The library `qrcode-generator`, which is in the script of the built site and is under its own MIT License. `static/public/assets/library-licenses.txt` has the notice.
+
+`LicenseNoticesSpec` compares both files of notices with the npm packages, so an update that changes a notice fails the tests until the file is correct.
