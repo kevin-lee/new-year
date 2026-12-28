@@ -81,7 +81,9 @@
       "shareTitle": "{name}, 새해 카드가 도착했어요",
       "shareTitleForAnyone": "새해 카드가 도착했어요",
       "visit": "받는 분의 화면 미리 보기",
-      "changeNames": "이름 바꾸기"
+      "changeNames": "이름 바꾸기",
+      "previewOnly": "LinkedIn, Discord 전용",
+      "previewNote": "이 링크를 쓰면 이 사이트의 웹 호스트가 이름을 받아요."
     },
     "card": {
       "tabTitle": "{name}, 새해 카드가 왔어요",

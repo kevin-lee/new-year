@@ -1,17 +1,21 @@
 package kevinlee.newyear.gen
 
 import cats.syntax.all.*
+import kevinlee.newyear.model.CardAddress
 
 import java.nio.charset.StandardCharsets
 import java.nio.file.{Files, Path, Paths}
 
-/** Writes `index.html`, the entry page of Vite, in the root folder of the repository.
+/** Writes `index.html` and `card.html`, the entry pages of Vite, in the root folder of the repository.
   *
   * Run it with `sbt gen/run`. The npm scripts `predev` and `prebuild` run it.
   */
 object GenerateSite {
 
   def indexHtmlUnder(root: Path): Path = root.resolve("index.html")
+
+  /** The page that the links of `CardAddress.InQuery` open. */
+  def cardHtmlUnder(root: Path): Path = root.resolve(CardAddress.Page + ".html")
 
   private def write(path: Path, content: String): Either[GenError, Unit] =
     Either
@@ -20,17 +24,20 @@ object GenerateSite {
       }
       .leftMap(error => GenError.WriteFailed(path, error.toString))
 
-  /** Writes the page for the value of [[Analytics.SettingName]], or nothing when the value is not valid. */
+  /** Writes the pages for the value of [[Analytics.SettingName]], or nothing when the value is not valid. */
   def generate(setting: Option[String], root: Path): Either[GenError, Option[Analytics]] =
     for {
       analytics <- Analytics.fromSetting(setting)
       _         <- write(indexHtmlUnder(root), IndexHtml.render(analytics))
+      _         <- write(cardHtmlUnder(root), IndexHtml.renderCard(analytics))
     } yield analytics
 
   /** What the person who runs it reads. */
   def report(analytics: Option[Analytics]): String =
-    analytics.fold(s"Generated index.html with no Google Analytics, because ${Analytics.SettingName} is not set.")(
-      found => s"Generated index.html with Google Analytics for ${found.ids.toList.map(_.value).mkString(", ")}."
+    analytics.fold(
+      s"Generated index.html and card.html with no Google Analytics, because ${Analytics.SettingName} is not set."
+    )(found =>
+      s"Generated index.html and card.html with Google Analytics for ${found.ids.toList.map(_.value).mkString(", ")}."
     )
 
   def main(args: Array[String]): Unit =

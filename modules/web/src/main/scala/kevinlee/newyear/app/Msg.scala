@@ -30,6 +30,9 @@ enum Msg {
   case MakeCard
   case QrDrawn(url: String, picture: String)
   case LinkCopied(result: LinkCopy)
+
+  /** The result for the link for LinkedIn and Discord. */
+  case OtherLinkCopied(result: LinkCopy)
   case SaveQr
   case ShareLink
   case VisitCard

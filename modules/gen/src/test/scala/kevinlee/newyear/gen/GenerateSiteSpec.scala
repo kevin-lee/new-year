@@ -11,9 +11,9 @@ import java.nio.file.{Files, Path}
 object GenerateSiteSpec extends Properties {
 
   override def tests: List[Test] = List(
-    example("with no setting, index.html has no Google tag", noSetting),
-    example("with an ID, index.html has the Google tag", withId),
-    example("an ID that is not valid stops the build, and index.html does not change", invalidId),
+    example("with no setting, the pages have no Google tag", noSetting),
+    example("with an ID, the pages have the Google tag", withId),
+    example("an ID that is not valid stops the build, and the pages do not change", invalidId),
     example("a folder that is not there gives an error with the path", noFolder),
   )
 
@@ -21,17 +21,23 @@ object GenerateSiteSpec extends Properties {
 
   private def emptyRoot: Path = Files.createTempDirectory("new-year-gen")
 
-  private def indexHtml(root: Path): String =
-    new String(Files.readAllBytes(GenerateSite.indexHtmlUnder(root)), StandardCharsets.UTF_8)
+  /** The texts of `index.html` and `card.html`. */
+  private def pages(root: Path): List[String] =
+    List("index.html", "card.html").map(name =>
+      new String(Files.readAllBytes(root.resolve(name)), StandardCharsets.UTF_8)
+    )
+
+  private def expected(analytics: Option[Analytics]): List[String] =
+    List(IndexHtml.render(analytics), IndexHtml.renderCard(analytics))
 
   def noSetting: Result = {
     val root = emptyRoot
     Result.all(
       List(
         GenerateSite.generate(none[String], root) ==== Right(None),
-        indexHtml(root) ==== IndexHtml.render(none[Analytics]),
+        pages(root) ==== expected(none[Analytics]),
         GenerateSite.report(none[Analytics]) ====
-          "Generated index.html with no Google Analytics, because GA_TRACKING_ID is not set.",
+          "Generated index.html and card.html with no Google Analytics, because GA_TRACKING_ID is not set.",
       )
     )
   }
@@ -41,8 +47,10 @@ object GenerateSiteSpec extends Properties {
     Result.all(
       List(
         GenerateSite.generate("G-ABC123".some, root) ==== Right(Some(analytics)),
-        indexHtml(root) ==== IndexHtml.render(analytics.some),
-        GenerateSite.report(analytics.some) ==== "Generated index.html with Google Analytics for G-ABC123.",
+        pages(root) ==== expected(analytics.some),
+        GenerateSite.report(
+          analytics.some
+        ) ==== "Generated index.html and card.html with Google Analytics for G-ABC123.",
       )
     )
   }
@@ -53,7 +61,7 @@ object GenerateSiteSpec extends Properties {
     Result.all(
       List(
         GenerateSite.generate("G-ABC123,UA-1".some, root) ==== Left(GenError.InvalidMeasurementIds(List("UA-1"))),
-        indexHtml(root) ==== IndexHtml.render(none[Analytics]),
+        pages(root) ==== expected(none[Analytics]),
       )
     )
   }

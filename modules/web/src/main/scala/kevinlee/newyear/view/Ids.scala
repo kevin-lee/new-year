@@ -19,6 +19,9 @@ object Ids {
   val SiteLanguage: String    = "site-language"
   val ShareTitle: String      = "share-title"
   val ShareUrl: String        = "share-url"
+  val OtherUrl: String        = "other-url"
+  val OtherTitle: String      = "other-title"
+  val OtherNote: String       = "other-note"
 
   /** The pop-up with the languages of a message: its title, the search and the list. */
   val LanguagesDialog: String = "languages-dialog"

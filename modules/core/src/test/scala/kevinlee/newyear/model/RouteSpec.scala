@@ -19,7 +19,12 @@ object RouteSpec extends Properties {
     example("a broken link is a broken card", broken),
     property("a link that lost its end is not a card of other names", cutLink),
     example("each other address is the home page", home),
-    example("only the part after # has the card", wholeAddress),
+    example("the normal link has the card after #, also in a whole address", wholeAddress),
+    example("the links with the card in the query stay readable", knownQueryLinks),
+    example("a broken code in the query is a broken card", brokenQuery),
+    property("a query with a card has only characters that an address does not escape", plainQuery),
+    property("a card in the query stays readable when an app adds its own parts to the link", addedParts),
+    example("the part after # comes before the query", hashFirst),
   )
 
   private def code(json: String): String =
@@ -108,6 +113,74 @@ object RouteSpec extends Properties {
         Route.parse("https://new-year.kevinly.dev/" + link) ==== card(english, "Noah", none),
         Route.parse("https://new-year.kevinly.dev/?fbclid=a" + link) ==== card(english, "Noah", none),
         Route.parse("https://new-year.kevinly.dev/?a=/2027/abc") ==== Route.Home,
+      )
+    )
+  }
+
+  private def queryOf(route: Route): Option[String] = route match {
+    case Route.Card(card) => Route.renderQuery(card).some
+    case Route.Home | Route.BrokenCard => none[String]
+  }
+
+  // Do not change these texts. A change breaks the links that people sent. Another program made these codes.
+  def knownQueryLinks: Result = Language.parse("ko").fold(Result.failure) { korean =>
+    Result.all(
+      List(
+        "?m=mnGIzbu0uJFwthbZU3bJQLlanIB9SbM3BkCk0ofnpukVcJyqSRI" -> card(english, "Noah", ("Emma", "dear").some),
+        "?m=NCNNsdq3lqrZdQOybxxI8FUnbQsmnD9sdUiVOtkp"            -> card(english, "Noah", none),
+        "?m=PTJHiAzEjC6FQCXXYvMgV9ANwz3yTEb9OWWfX-PwmC8FViAkgg0QNCs5qLcVBKMJjIvI" ->
+          card(korean, "케빈", ("할머니", "respectful").some),
+      ).flatMap { case (link, route) => List(Route.parse(link) ==== route, queryOf(route) ==== link.some) }
+    )
+  }
+
+  def brokenQuery: Result = Result.all(
+    List(
+      "",
+      "%%%",
+      "mnGIzbu0uJFwthbZU3bJQLlanIB9SbM3BkCk0ofnpukVcJyqS",
+      // The code of the normal link.
+      "WyJOb2FoIiwiRW1tYSIsImRlYXIiLCJlbiJd",
+      LinkCode.encode("no json"),
+      LinkCode.encode("""["1999","Noah","","","en"]"""),
+      LinkCode.encode("""["2027","Noah"]"""),
+      LinkCode.encode("""["Noah","Emma","dear","en"]"""),
+      LinkCode.encode("""["2027","Noah","Emma","dear","ko"]"""),
+      LinkCode.encode("""["2027","Noah","Emma","dear","en","more"]"""),
+    ).map(code => Route.parse("https://a.b/card?m=" + code) ==== Route.BrokenCard)
+  )
+
+  def plainQuery: Property =
+    for {
+      card <- NewYearGens.genCard.forAll
+      query = Route.renderQuery(card)
+    } yield Result.assert(query.matches("\\?m=[A-Za-z0-9_-]+")).log(query)
+
+  def addedParts: Property =
+    for {
+      card <- NewYearGens.genCard.forAll
+      code = Route.renderQuery(card).stripPrefix("?")
+    } yield Result.all(
+      List(
+        "?" + code + "&fbclid=a=b",
+        "?utm_source=m=1&" + code,
+        "https://a.b/card?" + code + "#",
+        "?" + code + "#:~:text=a",
+        // The page moves the query there, because the Google tag sends the address of the page with its query.
+        "https://a.b/card#?" + code,
+        "https://a.b/card#?fbclid=x&" + code,
+      ).map(address => Route.parse(address) ==== Route.Card(card))
+    )
+
+  /** The application changes only the part after `#` when the visitor moves to another page. */
+  def hashFirst: Result = {
+    val query = "https://a.b/card?m=NCNNsdq3lqrZdQOybxxI8FUnbQsmnD9sdUiVOtkp"
+    val other = card(english, "Mia", none)
+    Result.all(
+      List(
+        Route.parse(query + Route.render(other)) ==== other,
+        Route.parse(query + "#/2027/abc") ==== Route.BrokenCard,
+        Route.parse(query + "#/") ==== Route.Home,
       )
     )
   }

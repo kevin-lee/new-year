@@ -96,14 +96,25 @@ enum LinkCopy derives Eq, Show {
   case Selected
 }
 
-/** A link to share: the address, and the picture of its QR code when it is ready. */
-final case class SharedLink(card: NewYearCard, url: String, qr: Option[String], copy: LinkCopy) derives Eq, Show
+/** The link for the apps whose preview opens the first page with the normal link. */
+final case class OtherLink(url: String, copy: LinkCopy) derives Eq, Show
+
+/** A link to share: the address, and the picture of its QR code when it is ready. `other` is the second link of the page. */
+final case class SharedLink(
+  card: NewYearCard,
+  url: String,
+  other: OtherLink,
+  qr: Option[String],
+  copy: LinkCopy,
+) derives Eq,
+      Show
 
 object SharedLink {
   extension (link: SharedLink) {
 
     /** The link with no result of an older copy. */
-    def withNoCopy: SharedLink = link.copy(copy = LinkCopy.Ready)
+    def withNoCopy: SharedLink =
+      link.copy(copy = LinkCopy.Ready, other = link.other.copy(copy = LinkCopy.Ready))
   }
 }
 

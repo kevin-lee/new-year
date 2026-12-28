@@ -7,7 +7,7 @@ import kevinlee.newyear.app.*
 import kevinlee.newyear.card.{CardTime, CardYear}
 import kevinlee.newyear.i18n.{Language, Languages, SiteLanguage}
 import kevinlee.newyear.model.{NewYearCard, PersonName, Receiver, Route}
-import kevinlee.newyear.util.{CardPlayer, EnterKey}
+import kevinlee.newyear.util.{CardPlayer, EnterKey, LinkCopier}
 
 /** Tests of the HTML of the pages. */
 object PageViewSpec extends Properties {
@@ -20,6 +20,8 @@ object PageViewSpec extends Properties {
     example("the form shows what is missing", missing),
     example("a broken link shows a notice", notice),
     example("the page with the link has the link, the QR code and the way to the card", share),
+    example("the link for LinkedIn and Discord is small text at the end, with a note about the names", otherLink),
+    example("a refused copy of the other link shows its address", otherLinkRefused),
     example("the rocket has the button that starts the sound", rocket),
     example("the buttons follow the stages of the card", stages),
     example("the place name stays in the language of the card", placeLanguage),
@@ -100,6 +102,47 @@ object PageViewSpec extends Properties {
     val page  = html(home, (msgs :+ Msg.QrDrawn(url, "data:picture"))*)
     Result.all(
       List(url, "data:picture", texts.visit, texts.copy, texts.changeNames, "The card for Emma").map(has(page, _))
+    )
+  }
+
+  private def sharePage(site: SiteLanguage, msgs: Msg*): String = html(
+    home.copy(site = site),
+    (List(Msg.FromTyped("Noah"), Msg.ToTyped("Emma"), Msg.MakeCard) ++ msgs)*
+  )
+
+  private def otherInput(page: String): Option[String] =
+    "<input[^>]*>".r.findAllIn(page).toList.find(input => attributeOf("id")(input).contains_(Ids.OtherUrl))
+
+  def otherLink: Result = SiteLanguage.parse("ko").fold(Result.failure) { korean =>
+    Result.all(List(Languages.English, korean).flatMap { site =>
+      val texts = site.texts.link
+      val page  = sharePage(site)
+      val input = otherInput(page)
+      List(
+        input.flatMap(attributeOf("value")) ====
+          Some("https://new-year.kevinly.dev/card?m=mnGIzbu0uJFwthbZU3bJQLlanIB9SbM3BkCk0ofnpukVcJyqSRI"),
+        // Nobody sees the address, and Tab does not stop at it.
+        input.flatMap(attributeOf("class")) ==== Some("sr"),
+        input.flatMap(attributeOf("tabindex")) ==== Some("-1"),
+        has(page, s"""${LinkCopier.InputId}="${Ids.OtherUrl}""""),
+        has(page, s"""aria-describedby="${Ids.OtherTitle} ${Ids.OtherNote}""""),
+        has(page, s"""class="other-title">${texts.previewOnly}</p>"""),
+        // The note is the end of the page with the link.
+        has(page, s"""<p id="${Ids.OtherNote}">${texts.previewNote}</p></div></section>"""),
+        // The normal link is the first one that a person sees.
+        Result.assert(page.indexOf(Ids.ShareUrl) < page.indexOf(Ids.OtherUrl)).log(page),
+      )
+    })
+  }
+
+  def otherLinkRefused: Result = {
+    val page = sharePage(Languages.English, Msg.OtherLinkCopied(LinkCopy.Selected))
+    Result.all(
+      List(
+        otherInput(page).flatMap(attributeOf("class")) ==== Some("other-url"),
+        has(page, ">" + Languages.English.texts.link.selected + "<"),
+        has(page, ">" + Languages.English.texts.link.copy + "<"),
+      )
     )
   }
 

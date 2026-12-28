@@ -284,6 +284,7 @@ button {
   background: #8a1c0e;
 }
 
+/* The size leaves place for `.other-link`, so that the card does not scroll in a low window. */
 .qr {
   display: block;
   width: 176px;
@@ -353,6 +354,70 @@ button {
   text-underline-offset: 3px;
 }
 
+/* The other link: 1 line of small text at the end of the card, with no box and no color of its own. The green button of the
+ * normal link must stay the one that people see and click.
+ */
+.other-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  align-items: baseline;
+  justify-content: center;
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.other-link button {
+  padding: 4px 2px;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.other-link button:hover {
+  color: var(--ink);
+}
+
+.other-link p {
+  color: inherit;
+  font-size: inherit;
+}
+
+/* People who need the link look for the names of the apps, so only this part is stronger than the text around it. */
+.other-link .other-title {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* The arrow points to the button. The empty text after the slash keeps it from screen readers. */
+.other-link .other-title::after {
+  content: "\2192" / "";
+  margin-inline-start: 4px;
+}
+
+.other-link p:last-child {
+  width: 100%;
+}
+
+/* The address shows only when the browser refused to copy it. */
+.other-url {
+  width: 100%;
+  padding: 9px 8px;
+  border: 1px solid #b99f70;
+  border-radius: 6px;
+  background: #fffaf0;
+  font-size: 14px;
+}
+
 /* The language of the site. */
 .languages {
   position: fixed;
@@ -409,6 +474,10 @@ button {
 
   .qr {
     margin-top: 12px;
+  }
+
+  .other-link {
+    margin-top: 10px;
   }
 
   .languages {

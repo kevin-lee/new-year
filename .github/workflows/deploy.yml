@@ -45,7 +45,7 @@ jobs:
         run: npm ci
 
       # With the secret GA_TRACKING_ID (GA4 Measurement IDs, separated by commas), sbt gen/run adds the Google tag to
-      # index.html. With no secret, the site has no analytics. An ID that is not valid stops the deploy.
+      # index.html and card.html. With no secret, the site has no analytics. An ID that is not valid stops the deploy.
       - name: Build site (sbt gen/run, Scala.js fullLinkJS + Vite)
         run: npm run build
         env:

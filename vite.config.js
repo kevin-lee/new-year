@@ -27,6 +27,8 @@ export default defineConfig({
   publicDir: "static/public",
   build: {
     outDir: "dist",
+    // `card.html` is the page of the links for LinkedIn and Discord (see README.md).
+    rolldownOptions: { input: ["index.html", "card.html"] },
     // 8 % smaller than with esbuild, and the visitor waits for the whole script.
     minify: "terser",
     terserOptions: { module: true, compress: { passes: 2 } },
