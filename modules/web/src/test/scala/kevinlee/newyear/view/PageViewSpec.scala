@@ -8,6 +8,7 @@ import kevinlee.newyear.card.{CardTime, CardYear}
 import kevinlee.newyear.i18n.{Language, Languages, SiteLanguage}
 import kevinlee.newyear.model.{NewYearCard, PersonName, Receiver, Route}
 import kevinlee.newyear.util.{CardPlayer, EnterKey, LinkCopier}
+import tyrian.Tag
 
 /** Tests of the HTML of the pages. */
 object PageViewSpec extends Properties {
@@ -35,6 +36,8 @@ object PageViewSpec extends Properties {
     example("the heading of the letter can get the focus, and Tab does not stop there", letterFocus),
     example("nobody sees the marks for the lines", noMarks),
     example("the page has only one canvas, and it has a description", picture),
+    example("when the drawing fails, the form, the badge and the pop-ups keep their places on the page", places),
+    example("with no picture, its place is empty and nobody sees it", emptyPicture),
   )
 
   private def ready(route: Route): Model =
@@ -330,6 +333,53 @@ object PageViewSpec extends Properties {
         canvases.flatMap(attributeOf("role")) ==== List("img"),
         canvases.flatMap(attributeOf("aria-label")) ==== List(Languages.English.texts.card.picture),
         canvases.length ==== 1,
+      )
+    )
+  }
+
+  /** The elements directly in the element of the application: the name and the key of each one. */
+  private def placesOf(model: Model): List[(String, Option[String])] = PageView.view(model) match {
+    case Tag(_, _, children, _) => children.collect { case Tag(name, _, _, key) => (name, key) }
+    case _ => Nil
+  }
+
+  /** When one of these elements changes, the browser takes the elements after it out of the page and puts them back. Then
+    * they lose the focus, and a `<dialog>` is no longer modal.
+    */
+  def places: Result = {
+    val link                                        = List(Msg.FromTyped("Noah"), Msg.ToTyped("Emma"), Msg.MakeCard)
+    val ended                                       = Msg.CardMoved(CardMoment.at(CardTime.End))
+    val pages                                       = List(
+      (home, List(Msg.FromTyped("Noah")), 0),
+      (home, List(Msg.OpenLanguages), 1),
+      (home, List(Msg.OpenBuiltWith), 1),
+      (home, link, 0),
+      (home, link :+ Msg.OpenBuiltWith, 1),
+      (opened, Nil, 0),
+      (opened, List(Msg.OpenBuiltWith), 1),
+      (opened, List(ended, Msg.OpenBuiltWith), 1),
+    )
+    def after(model: Model, msgs: List[Msg]): Model = {
+      val (last, _) = Update.all(model, msgs)
+      last
+    }
+    Result.all(pages.flatMap {
+      case (model, msgs, popUps) =>
+        val before = placesOf(after(model, msgs))
+        List(
+          placesOf(after(model, msgs :+ Msg.PictureFailed)) ==== before,
+          // An element with no key can get the place of another one.
+          Result.assert(before.forall { case (_, key) => key.isDefined }).log(before.toString),
+          before.count { case (name, _) => name === "dialog" } ==== popUps,
+        )
+    })
+  }
+
+  def emptyPicture: Result = {
+    val empty = """<div hidden=""></div>"""
+    Result.all(
+      List(home, opened).flatMap(model =>
+        List(has(html(model.copy(picture = PictureState.Missing)), empty), hasNot(html(model), empty))
       )
     )
   }

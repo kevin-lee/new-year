@@ -1,6 +1,6 @@
 // Clicks through the built site in headless Chrome, as a sender and as a receiver.
 //
-// node tools/flow.mjs <dist folder> <out folder> <flow|focus|lost|broken|silent|away|links|long|memory|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
+// node tools/flow.mjs <dist folder> <out folder> <flow|focus|lost|broken|kept|silent|away|links|long|memory|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
 //
 // flow:  the form, the link, the card, Skip, Watch again and Send your own. It checks each step and writes screenshots.
 // focus: the keyboard focus after Skip, at the end of the card and after a copy, and what a screen reader hears about the copy.
@@ -8,6 +8,7 @@
 // broken: the drawing fails in the first frame, while the card plays, or after a loss of the context. The visitor gets the letter,
 //        and its heading gets the focus when no control has it.
 //        A browser with no `roundRect` plays the card.
+// kept:  the drawing fails while the visitor uses the form, the link or a pop-up. The focus, the typed text and the pop-up stay.
 // silent: the browser has no Web Audio, refuses it, or each sound fails. The card plays with no sound.
 // away:  the visitor leaves the page and comes back, with and without a loss of the context. The card must not skip a part.
 // links: the small link for LinkedIn and Discord: the copy, the card that it opens, and the way from there to a new card.
@@ -403,6 +404,58 @@ if (what === "flow") {
   await run(`window.loss.restoreContext();`); await sleep(500);
   await alive("the card continues after an error of a lost context");
   errors.length = 0;
+} else if (what === "kept") {
+  // Each part gets a new page. `fail` makes the drawing fail, and compares the page before and after it.
+  const fresh = async address => {
+    await send("Page.navigate", { url: "about:blank" }); await send("Page.navigate", { url: address });
+    await wait(`return document.readyState === "complete" && document.getElementById("loading").classList.contains("gone")`, "the page");
+  };
+  const state = () => run(`const e = document.activeElement, d = document.querySelector("dialog"); return { focus: e.id || e.className || e.tagName, value: e.value ?? "", caret: e.selectionStart ?? -1, dialog: d ? [d.id, d.open, d.matches(":modal"), d.contains(e)].join() : "" };`);
+  const fail = async label => {
+    const before = await state();
+    // An element that comes back is the same element, so this looks for each one that leaves the page.
+    await run(`const kept = [document.activeElement, ...document.querySelectorAll("dialog, #built-with-button")]; window.left = [];
+      new MutationObserver(all => all.forEach(m => m.removedNodes.forEach(n => kept.forEach(k => { if (n.contains(k)) left.push(k.id || k.className || k.tagName); })))).observe(document.body, { childList: true, subtree: true });
+      WebGL2RenderingContext.prototype.drawArrays = () => { throw new Error("the drawing fails"); };`);
+    await wait(`return document.querySelector(".app.flat") && true`, `${label}: the page with no picture`); await sleep(200);
+    const after = await state(), left = await run(`return left.join()`);
+    check(`${label}: the picture is gone`, await run(`return !document.getElementById("picture")`));
+    check(`${label}: the focus, the text and the pop-up stay`, before.focus !== "BODY" && JSON.stringify(after) === JSON.stringify(before), JSON.stringify({ before, after }));
+    check(`${label}: no element leaves the page`, left === "", left);
+    check(`${label}: the console has the error`, errors.some(e => e.includes("the drawing fails")));
+    errors.length = 0;
+  };
+  // The pop-up must be modal before the failure, or the check above says nothing.
+  const popUp = async (opener, dialog) => { await click(id(opener), opener); await wait(`return ${id(dialog)}?.matches(":modal")`, dialog); await sleep(200); };
+  const escape = async (label, dialog, opener) => {
+    await press("Escape", 27); await sleep(300);
+    check(`${label}: Escape closes the pop-up`, await run(`return !${id(dialog)}`));
+    const { focus } = await state();
+    check(`${label}: the button of the pop-up has the focus again`, focus === opener, focus);
+  };
+
+  await fresh(site + "/"); await type("card-from", "Noah"); await press("ArrowLeft", 37); await sleep(200);
+  await fail("the form"); await send("Input.insertText", { text: "x" });
+  check("the form: the visitor can type on at the same place", (await run(`return ${id("card-from")}.value`)) === "Noaxh");
+  await shot("form");
+
+  await fresh(site + "/"); await popUp("message-language", "languages-dialog");
+  await fail("the languages"); await shot("languages"); await escape("the languages", "languages-dialog", "message-language");
+
+  await fresh(site + "/"); await popUp("built-with-button", "built-with");
+  await fail("the badge on the form"); await escape("the badge on the form", "built-with", "built-with-button");
+
+  await fresh(site + "/"); await type("card-from", "Noah"); await type("card-to", "Emma"); await sleep(200); await click(id("make-card"), "the button of the form");
+  await wait(`return !!${id("share-url")}`, "the link"); await sleep(300); await run(`${id("share-url")}.focus()`);
+  await fail("the link"); await shot("link");
+
+  await fresh(card); await rocket(); await popUp("built-with-button", "built-with");
+  await fail("the badge on the rocket"); await shot("badge"); await escape("the badge on the rocket", "built-with", "built-with-button");
+  check("the badge on the rocket: the letter is behind the pop-up", (await run(`return document.querySelector(".letter")?.innerText ?? ""`)).includes(T.dear));
+
+  await fresh(card); await rocket(); await click(id("rocket"), "the rocket"); await sleep(600); await click(button(T.skip), "Skip");
+  await wait(`return !!(${button(T.again)})`, "the end"); await popUp("built-with-button", "built-with");
+  await fail("the badge at the end"); await escape("the badge at the end", "built-with", "built-with-button");
 } else if (what === "silent") {
   // Each part gets a new page. `before` runs before the scripts of the page.
   const part = async (label, before, reported) => {
