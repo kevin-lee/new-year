@@ -30,7 +30,7 @@ enum Msg {
   case MakeCard
   case QrDrawn(url: String, picture: String)
 
-  /** The link does not fit in a QR code. */
+  /** The link does not fit in a QR code that a phone reads easily. */
   case QrTooLong(url: String)
   case LinkCopied(result: LinkCopy)
 

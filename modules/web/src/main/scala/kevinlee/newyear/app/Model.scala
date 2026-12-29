@@ -127,7 +127,9 @@ enum QrPicture derives Eq, Show {
   /** The picture, as an address with the data in it. */
   case Ready(picture: String)
 
-  /** The link has more characters than a QR code can hold, for example with 40 family emoji in each name. */
+  /** The link has too many characters for a QR code that a phone reads easily, for example with 40 family emoji in each
+    * name.
+    */
   case TooLong
 }
 
