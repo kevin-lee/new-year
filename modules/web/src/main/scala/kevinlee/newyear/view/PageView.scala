@@ -17,24 +17,28 @@ object PageView {
   def view(model: Model): Html[Msg] = {
     val flat  = model.picture === PictureState.Missing
     val texts = model.site.texts
+    // Each element has a key, and the picture and the page keep their places when the drawing fails. When an element at the
+    // start goes away or gets another key, the browser takes the elements after it out of the page and puts them back. Then
+    // an input loses the focus, and an open pop-up is no longer modal.
     div(cls := (if (flat) "app flat" else "app"))(
-      // The picture stays while the pages change, so it has a stable key.
-      (if (flat) tyrian.Empty
+      (if (flat) div(attribute("hidden", ""))()
        else
          div(cls := "stage")(
            tag("canvas")(
              id := Ids.Picture,
              attribute("role", "img"),
              attribute("aria-label", texts.card.picture),
-           )(),
-         ).setKey("stage")),
-      model.shownPage.fold[Elem[Msg]](tyrian.Empty) {
-        case Page.Ask(broken) => div(siteLanguages(model.site), ask(texts.form, model.form, broken)).setKey("ask")
-        case Page.Share(link) =>
-          div(siteLanguages(model.site), share(texts, link, model.capabilities.exists(_.canShare))).setKey("share")
-        case Page.Card(card, _) if flat => letter(model, card).setKey("letter")
-        case Page.Card(card, moment) => cardPage(model, card, moment).setKey("card")
-      },
+           )()
+         )).setKey("stage"),
+      div(
+        model.shownPage.fold[Elem[Msg]](tyrian.Empty) {
+          case Page.Ask(broken) => div(siteLanguages(model.site), ask(texts.form, model.form, broken)).setKey("ask")
+          case Page.Share(link) =>
+            div(siteLanguages(model.site), share(texts, link, model.capabilities.exists(_.canShare))).setKey("share")
+          case Page.Card(card, _) if flat => letter(model, card).setKey("letter")
+          case Page.Card(card, moment) => cardPage(model, card, moment).setKey("card")
+        }
+      ).setKey("page"),
       BuiltWithView.opener(model).getOrElse(tyrian.Empty),
       BuiltWithView.popUp(model).getOrElse(tyrian.Empty),
       LanguagesView.popUp(model).getOrElse(tyrian.Empty),
