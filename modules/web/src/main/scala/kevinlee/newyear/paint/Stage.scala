@@ -152,11 +152,14 @@ final private[paint] class Stage(gl: Gl, canvas: dom.HTMLCanvasElement, programs
   /** The canvas with the last picture. */
   def picture: dom.HTMLCanvasElement = canvas
 
-  /** Ends the work on the graphics chip and gives all of its memory back. */
-  def close(): Unit =
+  /** Ends the work on the graphics chip and gives all of its memory back, also the memory of the canvas. */
+  def close(): Unit = {
     Option(gl.getExtension("WEBGL_lose_context")).foreach(
       _.asInstanceOf[js.Dynamic].loseContext() // scalafix:ok DisableSyntax.asInstanceOf
     )
+    canvas.width = 0
+    canvas.height = 0
+  }
 
   /** Gives the memory of the unused pictures back. */
   def clean(): Unit = {

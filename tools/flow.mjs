@@ -1,6 +1,6 @@
 // Clicks through the built site in headless Chrome, as a sender and as a receiver.
 //
-// node tools/flow.mjs <dist folder> <out folder> <flow|focus|lost|broken|silent|away|links|long|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
+// node tools/flow.mjs <dist folder> <out folder> <flow|focus|lost|broken|silent|away|links|long|memory|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
 //
 // flow:  the form, the link, the card, Skip, Watch again and Send your own. It checks each step and writes screenshots.
 // focus: the keyboard focus after Skip, at the end of the card and after a copy, and what a screen reader hears about the copy.
@@ -12,6 +12,7 @@
 // away:  the visitor leaves the page and comes back, with and without a loss of the context. The card must not skip a part.
 // links: the small link for LinkedIn and Discord: the copy, the card that it opens, and the way from there to a new card.
 // long:  a link that is too long for a QR code: the page tells it, the link opens the card, and shorter names get a code again.
+// memory: plays the whole card, and checks that the canvases that the drawing no longer needs are gone.
 // speed: plays the whole card, and tells the frames per second of each part.
 // --slow makes the processor n times slower. The graphics chip keeps its speed, so this is not the speed of a phone. See `tools/speed`.
 // calm:  the visitor asked the device for less motion. The card moves also then.
@@ -455,6 +456,31 @@ if (what === "flow") {
   near("the card skips nothing when the loss comes after the return", await sydney(lose + `leave(true); await wait(2500); leave(false); await wait(100); loss.loseContext(); await wait(300); loss.restoreContext(); await wait(50);`));
   // The browser can also stop the frames for a moment and not tell the page.
   near("the card skips at most a bit after a break with no event", await sydney(`window.away = true; await wait(2500); go();`));
+} else if (what === "memory") {
+  // `Pen` forgets a strip that nobody used for 240 frames. The page and this check do not count the same frames, so some more are fine.
+  const longest = 260;
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: `
+    window.canvases = []; window.frame_ = 0;
+    const of = canvas => canvases.find(c => c.ref.deref() === canvas), make = Document.prototype.createElement, context = HTMLCanvasElement.prototype.getContext, copy = WebGL2RenderingContext.prototype.texSubImage2D;
+    Document.prototype.createElement = function (name, ...a) { const made = make.call(this, name, ...a); if (made instanceof HTMLCanvasElement) canvases.push({ ref: new WeakRef(made) }); return made; };
+    HTMLCanvasElement.prototype.getContext = function (kind, ...a) { const c = of(this); if (c) c.kind = kind; return context.call(this, kind, ...a); };
+    // Only a strip of a sheet goes to the graphics chip this way.
+    WebGL2RenderingContext.prototype.texSubImage2D = function (...a) { const c = of(a.at(-1)); if (c) c.used = frame_; return copy.apply(this, a); };
+    const count = () => { frame_++; requestAnimationFrame(count); }; requestAnimationFrame(count);` });
+  await send("Page.navigate", { url: card }); await wait(`return !!document.getElementById("loading")`, "the page"); await rocket();
+  const look = async label => {
+    await send("HeapProfiler.collectGarbage"); await sleep(50); await send("HeapProfiler.collectGarbage");
+    const seen = await run(`const live = canvases.map(c => ({ ...c, canvas: c.ref.deref() })).filter(c => c.canvas), strips = live.filter(c => c.used !== undefined);
+      return { made: canvases.length, live: live.length, mb: live.reduce((sum, c) => sum + c.canvas.width * c.canvas.height * 4 / 1e6, 0), stages: live.filter(c => c.kind === "webgl2").length, strips: strips.length, old: strips.filter(c => frame_ - c.used > ${longest}).length };`);
+    console.log(`  ${label}: ${seen.live} of ${seen.made} canvases, ${seen.mb.toFixed(1)} MB, ${seen.strips} of them strips`);
+    check(`${label}, the stage of the postcards is gone`, seen.stages === 1, seen.stages + " WebGL canvases");
+    check(`${label}, no strip is there that nobody used for ${longest} frames`, seen.old === 0, seen.old + " old strips");
+  };
+  await look("before the tap");
+  await click(id("rocket"), "the rocket"); await sleep(12000);
+  await look("in Seoul"); await sleep(12000);
+  await look("at the calendar"); await sleep(16000);
+  await look("after the end");
 } else {
   await send("Page.navigate", { url: card }); await rocket(); await sleep(2500);
   await run(`window.frames_ = []; let last = performance.now(); const f = () => { const now = performance.now(); window.frames_.push([now, now - last]); last = now; requestAnimationFrame(f); }; requestAnimationFrame(f);`);

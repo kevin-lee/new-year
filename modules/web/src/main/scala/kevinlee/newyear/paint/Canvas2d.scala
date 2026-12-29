@@ -138,6 +138,12 @@ private[paint] object Canvas2d {
   extension (c: Canvas2d) {
     def turn(direction: TextDirection): Unit = c.direction = direction.code
 
+    /** Gives the memory of the pixels back at once. With no use of the canvas, the browser does this only at some later time. */
+    def release(): Unit = {
+      c.canvas.width = 0
+      c.canvas.height = 0
+    }
+
     /** Adds a box with round corners to the path. Safari has `roundRect` only since version 16, so this does not use it. */
     def roundBox(x: Double, y: Double, w: Double, h: Double, r: Double): Unit = {
       val corner = math.max(0.0, math.min(r, math.min(w, h) / 2.0))

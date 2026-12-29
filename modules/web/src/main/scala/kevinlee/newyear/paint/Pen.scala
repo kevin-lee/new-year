@@ -129,13 +129,15 @@ final private[paint] class Pen(stage: Stage, flag: Canvas2d) {
 
   /** Old pictures. The commands of this frame can still use them. */
   private var gone: List[Picture] = Nil
+
+  /** The canvases for the strips, by size. */
+  private var strips: Recent[(Int, Int), Canvas2d] = Recent.empty[(Int, Int), Canvas2d]
   // scalafix:on DisableSyntax.var
 
-  private val pictures: mutable.Map[String, Picture]    = mutable.Map.empty[String, Picture]
-  private val lastDraw: mutable.Map[String, Int]        = mutable.Map.empty[String, Int]
-  private val lastUse: mutable.Map[String, Int]         = mutable.Map.empty[String, Int]
-  private val strips: mutable.Map[(Int, Int), Canvas2d] = mutable.Map.empty[(Int, Int), Canvas2d]
-  private val paths: mutable.Map[String, Path]          = mutable.Map.empty[String, Path]
+  private val pictures: mutable.Map[String, Picture] = mutable.Map.empty[String, Picture]
+  private val lastDraw: mutable.Map[String, Int]     = mutable.Map.empty[String, Int]
+  private val lastUse: mutable.Map[String, Int]      = mutable.Map.empty[String, Int]
+  private val paths: mutable.Map[String, Path]       = mutable.Map.empty[String, Path]
 
   /** A sheet that gets a new picture, strip by strip. */
   final private class Work(
@@ -171,7 +173,16 @@ final private[paint] class Pen(stage: Stage, flag: Canvas2d) {
     (waiting ++ current.toList).foreach(work => stage.free(unfinished(work)))
     waiting = Nil
     current = none
-    strips.clear()
+    strips.all.foreach(_.release())
+    strips = Recent.empty[(Int, Int), Canvas2d]
+  }
+
+  /** Gives the memory of all canvases back. The pen cannot draw after this. */
+  def close(): Unit = {
+    forget()
+    desk.release()
+    flag.release()
+    stage.close()
   }
 
   private def unfinished(work: Work): Picture =
@@ -215,6 +226,9 @@ final private[paint] class Pen(stage: Stage, flag: Canvas2d) {
           val _ = lastUse.remove(key)
         } else ()
     }
+    val (old, kept) = strips.dropOld(frame, Pen.KeepFrames)
+    old.foreach(_.release())
+    strips = kept
     if (frame % Pen.KeepFrames === 0) stage.clean() else ()
   }
 
@@ -530,14 +544,16 @@ final private[paint] class Pen(stage: Stage, flag: Canvas2d) {
     current = current.filterNot(_.key === key)
   }
 
-  private def strip(w: Int, h: Int): Canvas2d = strips.getOrElseUpdate(
-    (w, h), {
+  private def strip(w: Int, h: Int): Canvas2d = {
+    val canvas = strips.find((w, h)).getOrElse {
       val made = Canvas2d.make()
       made.canvas.width = w
       made.canvas.height = h
       made
-    },
-  )
+    }
+    strips = strips.use((w, h), canvas, frame)
+    canvas
+  }
 
   /** Draws 1 strip of a sheet. It gives `true` when the picture is ready. */
   private def step(work: Work): Boolean = {
@@ -788,7 +804,7 @@ private[paint] object Pen {
   /** A sheet with fewer pixels is always drawn as a whole. */
   private val Small: Double = 400000.0
 
-  /** After this many frames, a picture that nobody used goes away. */
+  /** After this many frames, a picture or a strip that nobody used goes away. */
   private val KeepFrames: Int = 240
 
   /** After this many frames, nobody waits any more for a new picture of a sheet. */

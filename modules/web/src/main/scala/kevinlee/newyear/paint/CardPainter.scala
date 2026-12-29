@@ -136,15 +136,20 @@ object CardPainter {
 }
 
 /** The postcards on the wall of the calendar: a small picture of each place, 440 x 293, with its light. They have their own
-  * stage, which goes away after the last one.
+  * stage and pen, which go away after the last one.
   */
 final private[paint] class Postcards private (stage: Option[Stage]) {
 
-  private val desk: Option[(Stage, Pen, Journey)] = stage.map { made =>
+  // scalafix:off DisableSyntax.var
+  /** What draws the postcards, until the last one is there. */
+  private var desk: Option[(Stage, Pen, Journey)] = stage.map { made =>
     val pen = new Pen(made, KoreanFlag.picture(720.0))
     pen.resize(Postcards.Width, Postcards.Height, 1.5, 1)
     (made, pen, new Journey(pen))
   }
+
+  private var made: Vector[Canvas2d] = Vector.empty
+  // scalafix:on DisableSyntax.var
 
   private val scenes: Vector[Journey => Unit] = Vector(
     { journey =>
@@ -153,8 +158,6 @@ final private[paint] class Postcards private (stage: Option[Stage]) {
     _.seoul.draw(lerp(CardTime.Push, CardTime.Close, 0.357), 9),
     _.london.draw(CardTime.HandsStart + 0.6, 9),
   )
-
-  private var made: Vector[Canvas2d] = Vector.empty // scalafix:ok DisableSyntax.var
 
   /** Makes the next postcard. It gives `true` when all of them are there. */
   def next(): Boolean = desk.fold(true) {
@@ -168,7 +171,10 @@ final private[paint] class Postcards private (stage: Option[Stage]) {
         picture.canvas.height = stage.picture.height
         picture.drawImage(stage.picture, 0, 0, stage.picture.width.toDouble, stage.picture.height.toDouble)
         made = made :+ picture
-        if (made.length === scenes.length) stage.close() else ()
+        if (made.length === scenes.length) {
+          pen.close()
+          desk = none
+        } else ()
       }
       made.length === scenes.length
   }
