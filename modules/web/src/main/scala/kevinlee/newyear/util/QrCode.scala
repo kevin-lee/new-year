@@ -37,14 +37,21 @@ object QrCode {
   /** The start of the error of the library for a text that is too long. The library throws a string, not an `Error`. */
   private val TooLong: String = "code length overflow"
 
-  /** The code of a text, or nothing when the text is too long for a code. */
+  /** The most squares in a row of a code that a phone reads easily. In a test with an iPhone, a code with 141 squares was
+    * easy to scan from the page, and a code with 177 squares was hard, also in a larger picture.
+    */
+  private val MaxModules: Int = 141
+
+  /** The code of a text, or nothing when the text is too long for a code that a phone reads easily. At level M, 1,452
+    * characters fit.
+    */
   private[util] def codeOf(text: String): Option[Code] =
     try {
       // 0 takes the smallest code for the text, and M still reads when 15 % of the code is damaged.
       val code = Generator(0, "M")
       code.addData(text)
       code.make()
-      code.some
+      Option.when(code.getModuleCount() <= MaxModules)(code)
     } catch {
       case js.JavaScriptException(error: String) if error.startsWith(TooLong) => none[Code]
     }

@@ -3,7 +3,7 @@
 A site to send a Happy New Year card with a link: https://new-year.kevinly.dev
 
 1. The sender types the names (From and To), selects the language of the message, and selects how the message starts. For a card with no name, the sender selects `Send without a name`.
-2. The site shows a link and its QR code. A link with more than 2,331 characters, for example with 40 family emoji in each name, does not fit in a QR code, and the page tells the sender. The sender can look at the card first.
+2. The site shows a link and its QR code. A link with more than 1,452 characters, for example with 21 family emoji in each name, needs a QR code that is hard to scan, so the page shows no code and tells the sender. The sender can look at the card first.
 3. The link opens the card. The receiver taps the rocket, and a 34-second animation starts with sound: the fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar that turns to 1 January 2027, and the first sunrise with the message.
 4. `Skip` goes to the sunrise. At the end there are `Watch again` and `Send your own`.
 

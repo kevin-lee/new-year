@@ -230,7 +230,7 @@ if (what === "flow") {
   check("a screen reader hears that the copy failed", (await said()).startsWith(S.selected), await said());
   await shot("refused");
 } else if (what === "long") {
-  const family = "👨‍👩‍👧‍👦".repeat(40), clear = x => run(`const e = ${id(x)}; e.focus(); e.select()`);
+  const family = "👨‍👩‍👧‍👦".repeat(21), clear = x => run(`const e = ${id(x)}; e.focus(); e.select()`);
   const texts = lang === "ko"
     ? { lead: "QR 코드는 만들 수 없어요", save: "QR 코드 저장", change: "이름 바꾸기" }
     : { lead: "too long for a QR code", save: "Save QR code", change: "Change the names" };
@@ -241,7 +241,7 @@ if (what === "flow") {
   await run(`${id("make-card")}.scrollIntoView()`);
   await click(id("make-card"), "the button of the form");
   const long = await wait(`return document.getElementById("share-url")?.value`, "the link"); await sleep(300);
-  check("the link has more than 2,331 characters", long.length > 2331, long.length);
+  check("the link has more than 1,452 characters", long.length > 1452, long.length);
   check("the page tells that the link is too long", (await lead()).includes(texts.lead), await lead());
   check("the page has no box for the code", await run(`return !document.querySelector(".qr")`));
   check("the page has no button that saves the code", await run(`return !(${button(texts.save)})`));
