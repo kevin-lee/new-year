@@ -9,7 +9,8 @@ import scala.scalajs.js
 object Canvas2dSpec extends Properties {
 
   override def tests: List[Test] = List(
-    property("a box with round corners goes once around its 4 corners, also with a radius that is too large", roundBox)
+    property("a box with round corners goes once around its 4 corners, also with a radius that is too large", roundBox),
+    example("a canvas that nobody needs any more has no pixels", release),
   )
 
   /** The calls of the path, on a canvas that has only the functions of old browsers. */
@@ -51,4 +52,15 @@ object Canvas2dSpec extends Properties {
         "closePath" -> Nil,
       )
     }
+
+  def release: Result = {
+    val canvas = js.Dynamic.literal(width = 780, height = 256)
+    js.Dynamic.literal(canvas = canvas).asInstanceOf[Canvas2d].release() // scalafix:ok DisableSyntax.asInstanceOf
+    Result.all(
+      List(
+        canvas.width.asInstanceOf[Int] ==== 0, // scalafix:ok DisableSyntax.asInstanceOf
+        canvas.height.asInstanceOf[Int] ==== 0, // scalafix:ok DisableSyntax.asInstanceOf
+      )
+    )
+  }
 }
