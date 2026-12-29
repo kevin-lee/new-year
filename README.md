@@ -113,7 +113,7 @@ Apps keep a preview that they already loaded. To make them load a new picture, g
 
 ## Deploy
 
-A pull request starts `.github/workflows/ci.yml`, which checks the format, runs the tests and builds the site. A push to `main` starts `.github/workflows/deploy.yml`, which publishes the site to the `gh-pages` branch. `static/public/CNAME` has the address of the site.
+A pull request starts `.github/workflows/ci.yml`, which checks the format, runs the tests and builds the site. A push to `main` starts `.github/workflows/deploy.yml`, which runs the same checks again and publishes the site to the `gh-pages` branch only when they pass. `static/public/CNAME` has the address of the site.
 
 ### Google Analytics
 

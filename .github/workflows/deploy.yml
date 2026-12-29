@@ -18,7 +18,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A direct push to main, or a merge of a branch that is older than main, has code that no pull request tested.
+  # So the checks of a pull request run here again, on the commit that this workflow publishes.
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  # Runs only when all the checks pass.
   deploy:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
