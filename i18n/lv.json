@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "code": "lv",
+  "englishName": "Latvian",
+  "nativeName": "Latviešu valoda",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "Kam: {name}",
+        "use": "General dedication with the name as a label"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Laimīgu Jauno gadu!",
+    "newYearTall": "Laimīgu|Jauno gadu!",
+    "wish": "Lai šodienas veselība ved uz laimīgu rītdienu,|un lai katra diena jaunajā gadā|ir siltas cerības pilna.",
+    "wishTall": "Lai šodienas veselība|ved uz laimīgu rītdienu,|un lai katra diena|jaunajā gadā|ir siltas cerības pilna.",
+    "signature": "Ar vislabākajiem novēlējumiem, {sender}"
+  },
+  "places": {
+    "sydney": "Sidneja, Austrālija",
+    "seoul": "Seula, Dienvidkoreja",
+    "london": "Londona, Apvienotā Karaliste"
+  },
+  "calendar": {
+    "december": "{year}. gada decembris",
+    "january": "{year}. gada janvāris",
+    "sunday": "Svētdiena",
+    "monday": "Pirmdiena",
+    "tuesday": "Otrdiena",
+    "wednesday": "Trešdiena",
+    "thursday": "Ceturtdiena",
+    "friday": "Piektdiena",
+    "saturday": "Sestdiena",
+    "redSheepYear": "{year}. gads – Sarkanās aitas gads"
+  },
+  "buttons": {
+    "tap": "Pieskarieties raķetei",
+    "skip": "Izlaist",
+    "again": "Skatīties vēlreiz",
+    "sendYourOwn": "Nosūtīt savu kartīti"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's health lead to a happy tomorrow, and may every day in the new year be full of warm hope.",
+    "signature": "With the best wishes, {sender}",
+    "redSheepYear": "{year} – Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own card"
+  },
+  "confidence": "medium",
+  "notes": "`Kam:` keeps the name in its basic form. A direct address needs another form of the name."
+}

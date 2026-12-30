@@ -45,18 +45,14 @@ object FontService {
   /** Waits until the browser has the fonts of the signs. A canvas does not draw a text again when its font comes late. */
   val loadSigns: IO[Unit] = Signs.parTraverse_ { case (font, text) => ready(font, text) }
 
-  /** Loads the fonts for the texts of a card. */
+  /** Loads the fonts for the texts of a card: the message, the calendar, the places and the buttons. */
   def loadFor(language: Language, card: Option[NewYearCard]): IO[Unit] = {
     val names = card.toList.flatMap(found => found.from :: found.to.toList.map(_.name))
-    val font  = MessageFont.of(language, names)
-    val texts = names.map(_.value) ++ card.toList.flatMap(MessageLayout.textOf) ++ calendarTexts(language)
+    val fonts = List(MessageFont.of(language), MessageFont.of(language, names))
+    val texts = names.map(_.value) ++ card.toList.flatMap(MessageLayout.textOf) ++
+      language.calendar.all ++ language.places.all ++ language.buttons.all
     val all   = texts.mkString(" ")
-    load(font) *> font.familiesFor(all).parTraverse_(family => ready(s"400 40px '$family'", all))
-  }
-
-  private def calendarTexts(language: Language): List[String] = {
-    val texts = language.calendar
-    List(texts.december, texts.january).map(_.value) ++
-      List(texts.sunday, texts.monday, texts.tuesday, texts.wednesday, texts.thursday, texts.friday, texts.saturday)
+    fonts.traverse_(load) *>
+      fonts.flatMap(_.familiesFor(all)).distinct.parTraverse_(family => ready(s"400 40px '$family'", all))
   }
 }

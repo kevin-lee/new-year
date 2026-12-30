@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "id",
+  "englishName": "Indonesian",
+  "nativeName": "Bahasa Indonesia",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "Untuk {name},",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "Yth. {name},",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Selamat Tahun Baru!",
+    "newYearTall": "Selamat|Tahun Baru!",
+    "wish": "Semoga sehat hari ini berbuah bahagia esok,|dan setiap hari di tahun baru ini|dipenuhi harapan yang menghangatkan hati.",
+    "wishTall": "Semoga sehat hari ini|berbuah bahagia esok,|dan setiap hari di tahun baru ini|dipenuhi harapan|yang menghangatkan hati.",
+    "signature": "Dari {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australia",
+    "seoul": "Seoul, Korea Selatan",
+    "london": "London, Britania Raya"
+  },
+  "calendar": {
+    "december": "Desember {year}",
+    "january": "Januari {year}",
+    "sunday": "Minggu",
+    "monday": "Senin",
+    "tuesday": "Selasa",
+    "wednesday": "Rabu",
+    "thursday": "Kamis",
+    "friday": "Jumat",
+    "saturday": "Sabtu",
+    "redSheepYear": "{year}, Tahun Domba Merah"
+  },
+  "buttons": {
+    "tap": "Ketuk roketnya",
+    "skip": "Lewati",
+    "again": "Tonton lagi",
+    "sendYourOwn": "Kirim kartu juga"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May being healthy today bear fruit as happiness tomorrow, and may every day in this new year be filled with hope that warms the heart.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a card too"
+  },
+  "confidence": "high",
+  "notes": "The zodiac animal is often a goat (`kambing`) in Indonesia. The picture shows a sheep, so the text has `domba`."
+}

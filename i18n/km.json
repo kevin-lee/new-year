@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "km",
+  "englishName": "Khmer",
+  "nativeName": "ភាសាខ្មែរ",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "ជូនចំពោះ {name}",
+        "use": "General and respectful"
+      },
+      {
+        "id": "dear",
+        "text": "ជូន {name}",
+        "use": "Warm gift dedication"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "សួស្ដីឆ្នាំថ្មី!",
+    "newYearTall": "សួស្ដី|ឆ្នាំថ្មី!",
+    "wish": "សូមឱ្យសុខភាពល្អថ្ងៃនេះ នាំមកនូវសុភមង្គលថ្ងៃស្អែក។ |សូមឱ្យរាល់ថ្ងៃក្នុងឆ្នាំថ្មី |ពោរពេញដោយក្ដីសង្ឃឹមដ៏កក់ក្ដៅ។",
+    "wishTall": "សូមឱ្យសុខភាពល្អថ្ងៃនេះ |នាំមកនូវសុភមង្គលថ្ងៃស្អែក។ |សូមឱ្យរាល់ថ្ងៃក្នុងឆ្នាំថ្មី |ពោរពេញដោយក្ដីសង្ឃឹម|ដ៏កក់ក្ដៅ។",
+    "signature": "ពី {sender}"
+  },
+  "places": {
+    "sydney": "ស៊ីដនី, អូស្ត្រាលី",
+    "seoul": "សេអ៊ូល, កូរ៉េខាងត្បូង",
+    "london": "ឡុងដ៍, ចក្រភពអង់គ្លេស"
+  },
+  "calendar": {
+    "december": "ខែធ្នូ ឆ្នាំ{year}",
+    "january": "ខែមករា ឆ្នាំ{year}",
+    "sunday": "ថ្ងៃអាទិត្យ",
+    "monday": "ថ្ងៃចន្ទ",
+    "tuesday": "ថ្ងៃអង្គារ",
+    "wednesday": "ថ្ងៃពុធ",
+    "thursday": "ថ្ងៃព្រហស្បតិ៍",
+    "friday": "ថ្ងៃសុក្រ",
+    "saturday": "ថ្ងៃសៅរ៍",
+    "redSheepYear": "{year} ឆ្នាំមមែធាតុភ្លើង"
+  },
+  "buttons": {
+    "tap": "ចុចលើរ៉ុក្កែត",
+    "skip": "រំលង",
+    "again": "មើលម្ដងទៀត",
+    "sendYourOwn": "ផ្ញើកាតជូនពរ"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's good health bring tomorrow's happiness. May every day in the new year be full of warm hope.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, the fire year of the Momae zodiac sign",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a card with good wishes"
+  },
+  "confidence": "medium",
+  "notes": "`ឆ្នាំមមែ` is the Khmer name of this year of the zodiac, and `ធាតុភ្លើង` is its element, fire."
+}

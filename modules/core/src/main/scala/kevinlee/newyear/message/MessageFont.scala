@@ -76,8 +76,10 @@ object MessageFont {
   /** The letters after the basic Latin ones that the marker font has too. */
   private val AlsoInMarker: String = "ıŒœ"
 
-  /** The parts of Unicode with the letters that only [[AlphabetFont.Playful]] has: Latin, Greek and Cyrillic. */
-  private val PlayfulRanges: List[Range] = List(0x0100 to 0x02ff, 0x0370 to 0x052f, 0x1e00 to 0x1fff)
+  /** The parts of Unicode with the letters that only [[AlphabetFont.Playful]] has: Latin, Greek and Cyrillic. The marker font
+    * has the Icelandic `ð` (U+00F0), but it looks like an `a` there.
+    */
+  private val PlayfulRanges: List[Range] = List(0x00f0 to 0x00f0, 0x0100 to 0x02ff, 0x0370 to 0x052f, 0x1e00 to 0x1fff)
 
   /** The Japanese letters that are not Chinese characters. */
   private val KanaRanges: List[Range] = List(0x3040 to 0x30ff, 0x31f0 to 0x31ff, 0xff66 to 0xff9f)
@@ -109,13 +111,22 @@ object MessageFont {
     )
   }
 
-  /** The fonts for a message in `language` with these names. */
-  def of(language: Language, names: List[PersonName]): MessageFont = {
-    val texts     = language.message
-    val greetings = texts.greetings.toList.map(_.text.value)
-    val message   = List(texts.newYear, texts.wish).map(_.plain)
-    of(language, (greetings ++ message ++ (texts.signature.value :: names.map(_.value))).mkString)
+  /** All texts of a card in this language, with no names. */
+  private def textsOf(language: Language): List[String] = {
+    val texts = language.message
+    texts.greetings.toList.map(_.text.value) ++
+      List(texts.newYear.plain, texts.wish.plain, texts.signature.value) ++
+      language.places.all ++ language.calendar.all ++ language.buttons.all
   }
+
+  /** The fonts for the texts of a card in `language` that have no name: the places, the calendar and the buttons. A special
+    * letter in one of the texts of the card changes the font of all of them, so that the whole card looks the same.
+    */
+  def of(language: Language): MessageFont = of(language, textsOf(language).mkString)
+
+  /** The fonts for a message in `language` with these names. */
+  def of(language: Language, names: List[PersonName]): MessageFont =
+    of(language, (textsOf(language) ++ names.map(_.value)).mkString)
 
   extension (font: MessageFont) {
 

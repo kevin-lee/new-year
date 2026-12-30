@@ -39,6 +39,12 @@
     "saturday": "Saturday",
     "redSheepYear": "{year}, Year of the Red Sheep"
   },
+  "buttons": {
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own"
+  },
   "site": {
     "page": {
       "loadingTitle": "Please wait",
@@ -89,11 +95,7 @@
       "heading": "{name}, a New Year card is here for you",
       "headingForAnyone": "A New Year card is here for you",
       "picture": "A New Year journey in paper cut style: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar that turns to 1 January, and the first sunrise",
-      "tap": "Tap the rocket",
-      "skip": "Skip",
-      "again": "Watch again",
-      "backToLink": "Back to the link",
-      "sendYourOwn": "Send your own"
+      "backToLink": "Back to the link"
     },
     "builtWith": {
       "name": "Built with Scala",

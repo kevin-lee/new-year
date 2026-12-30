@@ -9,19 +9,33 @@
   height: 100%;
 }
 
+/* The name of the place is on the left, and the button in the corner is on the right. In some languages both are long. Then the
+ * name gets a second line, and the button never covers it.
+ */
+.card-page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: max(4vh, env(safe-area-inset-top)) max(3vw, env(safe-area-inset-right)) 0 max(4vw, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+/* The fonts come from the language of the card, see `PageView.writtenIn`. */
 .card-page button {
-  font: 400 20px / 1 var(--font-hand);
+  font: 400 20px / 1.2 var(--font-hand);
+  pointer-events: auto;
 }
 
 .place {
-  position: fixed;
-  left: max(4vw, env(safe-area-inset-left));
-  top: max(4vh, env(safe-area-inset-top));
+  min-width: 0;
   color: #fff;
   font: 400 clamp(17px, 2.6vw, 25px) / 1.15 var(--font-hand);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  text-wrap: balance;
   transition: opacity 0.5s;
-  pointer-events: none;
 }
 
 .place.away {
@@ -76,10 +90,13 @@
 .rocket span {
   position: absolute;
   left: 50%;
-  top: calc(100% + 18px);
+  top: calc(100% + 15.3px);
+  width: max-content;
+  max-width: 88vw;
   transform: translateX(-50%);
-  white-space: nowrap;
   font-size: 27px;
+  line-height: 1.2;
+  text-wrap: balance;
   text-shadow:
     0 1px 6px rgba(0, 0, 0, 0.9),
     0 0 16px rgba(255, 160, 70, 0.8);
@@ -106,9 +123,8 @@
 }
 
 .corner {
-  position: fixed;
-  right: max(3vw, env(safe-area-inset-right));
-  top: max(4vh, env(safe-area-inset-top));
+  flex: none;
+  margin-left: auto;
   min-height: 44px;
   padding: 8px 18px;
   border: 1px solid rgba(255, 255, 255, 0.5);
@@ -130,7 +146,7 @@
 
 .end button {
   min-height: 44px;
-  padding: 11px 20px;
+  padding: 9px 20px;
   border: 1.5px solid #5b1722;
   border-radius: 99px;
   background: rgba(255, 243, 220, 0.85);

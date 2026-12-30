@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "nl",
+  "englishName": "Dutch",
+  "nativeName": "Nederlands",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "Beste {name},",
+        "use": "General and gender-neutral"
+      },
+      {
+        "id": "warm",
+        "text": "Lieve {name},",
+        "use": "Warm and familiar"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Gelukkig nieuwjaar!",
+    "newYearTall": "Gelukkig|nieuwjaar!",
+    "wish": "Moge gezondheid vandaag geluk voor morgen brengen|en elke dag van het nieuwe jaar|vol warmte en hoop zijn.",
+    "wishTall": "Moge gezondheid vandaag|geluk voor morgen brengen|en elke dag|van het nieuwe jaar|vol warmte en hoop zijn.",
+    "signature": "Hartelijke groeten, {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australië",
+    "seoul": "Seoel, Zuid-Korea",
+    "london": "Londen, Verenigd Koninkrijk"
+  },
+  "calendar": {
+    "december": "December {year}",
+    "january": "Januari {year}",
+    "sunday": "Zondag",
+    "monday": "Maandag",
+    "tuesday": "Dinsdag",
+    "wednesday": "Woensdag",
+    "thursday": "Donderdag",
+    "friday": "Vrijdag",
+    "saturday": "Zaterdag",
+    "redSheepYear": "{year}, het jaar van het rode schaap"
+  },
+  "buttons": {
+    "tap": "Tik op de raket",
+    "skip": "Overslaan",
+    "again": "Opnieuw bekijken",
+    "sendYourOwn": "Stuur zelf een kaart"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May health today bring happiness for tomorrow, and may every day of the new year be full of warmth and hope.",
+    "signature": "Warm regards, {sender}",
+    "redSheepYear": "{year}, the year of the red sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a card yourself"
+  },
+  "confidence": "high",
+  "notes": ""
+}

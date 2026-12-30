@@ -3,16 +3,18 @@ package kevinlee.newyear.message
 import cats.syntax.all.*
 import hedgehog.*
 import hedgehog.runner.*
-import kevinlee.newyear.i18n.{Language, Languages}
+import kevinlee.newyear.i18n.{Language, Languages, Template}
 import kevinlee.newyear.model.PersonName
 
 object MessageFontSpec extends Properties {
 
   override def tests: List[Test] = List(
     example("the marker font stays for the letters that it has, and for scripts with their own font", marker),
-    example("one letter that the marker font does not have changes the font", playful),
+    example("one letter that the marker font does not have, or that looks wrong there, changes the font", playful),
     example("a message in English or Korean keeps the marker font and loads no large font", keeps),
     example("a name can change the font of the whole message", names),
+    example("a letter in the calendar, a place or a button changes the font of the whole card", wholeCard),
+    example("the languages with such letters get the other font", ofLanguages),
     example("Japanese, China, and Taiwan and Hong Kong each have their font for Chinese characters", han),
     example("a Japanese or Chinese name in another language gets a font too", hanNames),
     example("the scripts with joined letters and from right to left have their fonts", joined),
@@ -26,11 +28,9 @@ object MessageFontSpec extends Properties {
   private def alphabets(texts: String*): List[AlphabetFont] =
     texts.toList.map(MessageFont.of(english, _).alphabet)
 
-  /** The font of a message with these names. A code of a language that has no file yet gets the English texts. */
+  /** The font of a message with these names. */
   private def fontOf(code: String, names: String*): Option[MessageFont] =
-    MessageFont
-      .of(Language.parse(code).getOrElse(english.copy(code = code)), names.toList.map(PersonName.unsafeFrom))
-      .some
+    Language.parse(code).map(MessageFont.of(_, names.toList.map(PersonName.unsafeFrom)))
 
   def marker: Result =
     alphabets(
@@ -47,10 +47,37 @@ object MessageFontSpec extends Properties {
     ) ====
       List.fill(10)(AlphabetFont.Marker)
 
-  def playful: Result = alphabets("Łukasz", "Győző", "Иван", "Ελένη", "Nguyễn", "Yoʻldosh", "Emma Š") ====
-    List.fill(7)(AlphabetFont.Playful)
+  /** The marker font has the `ð` of Guðrún, but it looks like an `a` there. */
+  def playful: Result = alphabets("Łukasz", "Győző", "Иван", "Ελένη", "Nguyễn", "Yoʻldosh", "Emma Š", "Guðrún") ====
+    List.fill(8)(AlphabetFont.Playful)
 
-  def keeps: Result = List("en", "ko").map(fontOf(_, "Zoë 지우")) ==== List.fill(2)(MessageFont.Default.some)
+  def keeps: Result = Result.all(
+    List(
+      List("en", "ko").map(fontOf(_, "Zoë 지우")) ==== List.fill(2)(MessageFont.Default.some),
+      List("en", "ko").map(Language.parse(_).map(MessageFont.of)) ==== List.fill(2)(MessageFont.Default.some),
+    )
+  )
+
+  /** A name changes only the font of the message, because the other texts have no name. */
+  def wholeCard: Result = Result.all(
+    List(
+      english.copy(calendar = english.calendar.copy(friday = "Piątek")),
+      english.copy(calendar = english.calendar.copy(january = Template("Şubat {year}"))),
+      english.copy(places = english.places.copy(seoul = "Séoul, Košice")),
+      english.copy(buttons = english.buttons.copy(skip = "Přeskočit")),
+    ).map(language =>
+      List(MessageFont.of(language), MessageFont.of(language, Nil)) ====
+        List.fill(2)(MessageFont(AlphabetFont.Playful, none))
+    ) ++ List(
+      MessageFont.of(english) ==== MessageFont.Default,
+      MessageFont.of(english, List(PersonName.unsafeFrom("Łukasz"))).alphabet ==== AlphabetFont.Playful,
+    )
+  )
+
+  /** The languages are in the order of their English names. */
+  def ofLanguages: Result =
+    Languages.all.filter(MessageFont.of(_).alphabet === AlphabetFont.Playful).map(_.code) ====
+      "az bg hr cs el hu is kk lv lt mk mn-Cyrl pl ro ru sr-Cyrl sk sl tr uk uz-Latn vi".split(' ').toList
 
   def names: Result = Result.all(
     List(

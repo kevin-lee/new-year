@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "zh-Hant-TW",
+  "englishName": "Chinese (Traditional, Taiwan)",
+  "nativeName": "繁體中文（臺灣）",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "親愛的{name}：",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "敬愛的{name}：",
+        "use": "Respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name}：",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "新年快樂！",
+    "newYearTall": "新年快樂！",
+    "wish": "願健康的今天帶來幸福的明天，|願新的一年裡，每一天|都充滿溫暖的希望。",
+    "wishTall": "願健康的今天|帶來幸福的明天，|願新的一年裡，每一天|都充滿溫暖的希望。",
+    "signature": "來自{sender}的祝福"
+  },
+  "places": {
+    "sydney": "澳洲雪梨",
+    "seoul": "韓國首爾",
+    "london": "英國倫敦"
+  },
+  "calendar": {
+    "december": "{year}年12月",
+    "january": "{year}年1月",
+    "sunday": "星期日",
+    "monday": "星期一",
+    "tuesday": "星期二",
+    "wednesday": "星期三",
+    "thursday": "星期四",
+    "friday": "星期五",
+    "saturday": "星期六",
+    "redSheepYear": "{year} 丁未羊年"
+  },
+  "buttons": {
+    "tap": "點一下火箭",
+    "skip": "略過",
+    "again": "再看一次",
+    "sendYourOwn": "我也要送卡片"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May a healthy today bring a happy tomorrow, and in the new year, may every day be filled with warm hope.",
+    "signature": "Good wishes from {sender}",
+    "redSheepYear": "{year}, Dingwei Year of the Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "I want to send a card too"
+  },
+  "confidence": "high",
+  "notes": "`丁未羊年` is the traditional name of the year. The text does not say `紅羊`, because `紅羊劫` is an old word for a disaster."
+}

@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "code": "ca",
+  "englishName": "Catalan",
+  "nativeName": "Català",
+  "message": {
+    "greetings": [
+      {
+        "id": "hello",
+        "text": "Hola, {name}!",
+        "use": "General, warm and gender-neutral"
+      },
+      {
+        "id": "dear-f",
+        "text": "Estimada {name},",
+        "use": "Warm, feminine"
+      },
+      {
+        "id": "dear-m",
+        "text": "Estimat {name},",
+        "use": "Warm, masculine"
+      },
+      {
+        "id": "respectful-f",
+        "text": "Benvolguda {name},",
+        "use": "Polite, feminine"
+      },
+      {
+        "id": "respectful-m",
+        "text": "Benvolgut {name},",
+        "use": "Polite, masculine"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Bon any nou!",
+    "newYearTall": "Bon|any nou!",
+    "wish": "Que la salut d’avui porti a un demà feliç,|i que cada nou dia de l’any que comença|s’ompli de càlida esperança.",
+    "wishTall": "Que la salut d’avui|porti a un demà feliç,|i que cada nou dia|de l’any que comença|s’ompli de càlida esperança.",
+    "signature": "Amb els millors desitjos, {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Austràlia",
+    "seoul": "Seül, Corea del Sud",
+    "london": "Londres, Regne Unit"
+  },
+  "calendar": {
+    "december": "Desembre {year}",
+    "january": "Gener {year}",
+    "sunday": "Diumenge",
+    "monday": "Dilluns",
+    "tuesday": "Dimarts",
+    "wednesday": "Dimecres",
+    "thursday": "Dijous",
+    "friday": "Divendres",
+    "saturday": "Dissabte",
+    "redSheepYear": "{year}, any de l’ovella vermella"
+  },
+  "buttons": {
+    "tap": "Toca el coet",
+    "skip": "Omet",
+    "again": "Torna-ho a veure",
+    "sendYourOwn": "Envia la teva postal"
+  },
+  "backTranslation": {
+    "newYear": "Good new year!",
+    "wish": "May today's health lead to a happy tomorrow, and may every new day of the year that is beginning be filled with warm hope.",
+    "signature": "With the best wishes, {sender}",
+    "redSheepYear": "{year}, year of the red sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch it again",
+    "sendYourOwn": "Send your postcard"
+  },
+  "confidence": "high",
+  "notes": ""
+}

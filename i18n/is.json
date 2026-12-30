@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "code": "is",
+  "englishName": "Icelandic",
+  "nativeName": "Íslenska",
+  "message": {
+    "greetings": [
+      {
+        "id": "hello",
+        "text": "Halló, {name}!",
+        "use": "General, gender-neutral"
+      },
+      {
+        "id": "dear-f",
+        "text": "Kæra {name},",
+        "use": "Warm, feminine"
+      },
+      {
+        "id": "dear-m",
+        "text": "Kæri {name},",
+        "use": "Warm, masculine"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Gleðilegt nýtt ár!",
+    "newYearTall": "Gleðilegt|nýtt ár!",
+    "wish": "Megi góð heilsa í dag leiða til hamingju á morgun|og megi hlýja og von|fylla hvern dag á nýju ári.",
+    "wishTall": "Megi góð heilsa í dag|leiða til hamingju á morgun|og megi hlýja og von|fylla hvern dag|á nýju ári.",
+    "signature": "Kveðja, {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Ástralía",
+    "seoul": "Seúl, Suður-Kórea",
+    "london": "London, Bretland"
+  },
+  "calendar": {
+    "december": "Desember {year}",
+    "january": "Janúar {year}",
+    "sunday": "Sunnudagur",
+    "monday": "Mánudagur",
+    "tuesday": "Þriðjudagur",
+    "wednesday": "Miðvikudagur",
+    "thursday": "Fimmtudagur",
+    "friday": "Föstudagur",
+    "saturday": "Laugardagur",
+    "redSheepYear": "{year}, ár rauðu kindarinnar"
+  },
+  "buttons": {
+    "tap": "Ýttu á eldflaugina",
+    "skip": "Sleppa",
+    "again": "Horfa aftur",
+    "sendYourOwn": "Sendu þitt eigið kort"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May good health today lead to happiness tomorrow and may warmth and hope fill every day in the new year.",
+    "signature": "Regards, {sender}",
+    "redSheepYear": "{year}, year of the red sheep",
+    "tap": "Press the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own card"
+  },
+  "confidence": "medium",
+  "notes": ""
+}

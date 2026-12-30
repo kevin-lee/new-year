@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "sv",
+  "englishName": "Swedish",
+  "nativeName": "Svenska",
+  "message": {
+    "greetings": [
+      {
+        "id": "hello",
+        "text": "Hej {name}!",
+        "use": "General and gender-neutral"
+      },
+      {
+        "id": "dear",
+        "text": "Kära {name}!",
+        "use": "Warm and affectionate"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Gott nytt år!",
+    "newYearTall": "Gott|nytt år!",
+    "wish": "Må god hälsa i dag leda till en lycklig morgondag,|och må varje dag i det nya året|fyllas av värme och hopp.",
+    "wishTall": "Må god hälsa i dag leda|till en lycklig morgondag,|och må varje dag|i det nya året|fyllas av värme och hopp.",
+    "signature": "Hälsningar från {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australien",
+    "seoul": "Seoul, Sydkorea",
+    "london": "London, Storbritannien"
+  },
+  "calendar": {
+    "december": "December {year}",
+    "january": "Januari {year}",
+    "sunday": "Söndag",
+    "monday": "Måndag",
+    "tuesday": "Tisdag",
+    "wednesday": "Onsdag",
+    "thursday": "Torsdag",
+    "friday": "Fredag",
+    "saturday": "Lördag",
+    "redSheepYear": "{year}, det röda fårets år"
+  },
+  "buttons": {
+    "tap": "Tryck på raketen",
+    "skip": "Hoppa över",
+    "again": "Se igen",
+    "sendYourOwn": "Skicka ett eget kort"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May good health today lead to a happy tomorrow, and may every day in the new year be filled with warmth and hope.",
+    "signature": "Greetings from {sender}",
+    "redSheepYear": "{year}, the year of the red sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own card"
+  },
+  "confidence": "high",
+  "notes": "A greeting such as `Kära {name}!` has no comma at its end in Swedish."
+}

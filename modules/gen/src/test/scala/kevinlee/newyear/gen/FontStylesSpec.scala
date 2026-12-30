@@ -3,7 +3,7 @@ package kevinlee.newyear.gen
 import cats.syntax.all.*
 import hedgehog.{Range as _, *}
 import hedgehog.runner.*
-import kevinlee.newyear.i18n.Languages
+import kevinlee.newyear.i18n.{Language, Languages}
 import kevinlee.newyear.message.{AlphabetFont, MessageFont}
 import kevinlee.newyear.model.Graphemes
 
@@ -21,6 +21,7 @@ object FontStylesSpec extends Properties {
     example("a letter is in only one of the files of Playpen Sans", oneFile),
     example("a name loads only the files of Playpen Sans with its letters", playful),
     example("a name in a script with its own font loads only that font", scripts),
+    example("each letter on the card of each language is in a font that the page loads", allLanguages),
   )
 
   /** One `@font-face` rule. */
@@ -159,4 +160,36 @@ object FontStylesSpec extends Properties {
     "محمد"  -> List("playpen-sans-arabic-arabic"),
     "דנה"   -> List("playpen-sans-hebrew-hebrew"),
   )
+
+  /** The letters of Gochi Hand after the basic Latin ones. Its style sheet does not tell them. */
+  private val InGochiHand: Set[Int] = (0xa0 to 0xff).toSet ++ "ıŒœ‘’“”„–—…".map(_.toInt)
+
+  /** The parts of Unicode of the Japanese and Chinese fonts: the marks, the Japanese letters, the Chinese characters and the
+    * wide forms.
+    */
+  private val InHanFonts: List[Range] = List(0x3000 to 0x30ff, 0x4e00 to 0x9fff, 0xff00 to 0xff60)
+
+  private def allTextsOf(language: Language): List[String] = {
+    val message = language.message
+    message.greetings.toList.map(_.text.value) ++ List(
+      message.newYear.plain,
+      message.wish.plain,
+      message.signature.value
+    ) ++
+      language.places.all ++ language.calendar.all ++ language.buttons.all
+  }
+
+  def allLanguages: Result = Result.all(Languages.all.map { language =>
+    val font                        = MessageFont.of(language)
+    val ranges                      = MessageFont.ScriptFonts.flatMap { case (_, parts) => parts } ++
+      font.han.toList.flatMap(_ => InHanFonts) ++
+      faces.filter(face => font.families.contains(face.family)).flatMap(_.ranges)
+    def hasFont(code: Int): Boolean =
+      (font.alphabet === AlphabetFont.Marker && InGochiHand(code)) || ranges.exists(_.contains(code))
+    val missing                     = Graphemes
+      .codePoints(allTextsOf(language).mkString)
+      .distinct
+      .filter(code => code > 0x7f && !Shared(code) && !hasFont(code))
+    (language.code -> missing.map(Integer.toHexString)) ==== (language.code -> Nil)
+  })
 }

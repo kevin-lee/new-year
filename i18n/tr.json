@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "tr",
+  "englishName": "Turkish",
+  "nativeName": "Türkçe",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "Sevgili {name},",
+        "use": "General, warm and gender-neutral"
+      },
+      {
+        "id": "respectful",
+        "text": "Sayın {name},",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Mutlu yıllar!",
+    "newYearTall": "Mutlu|yıllar!",
+    "wish": "Sağlıklı bugünler mutlu yarınlara uzansın,|yeni yılın her günü|sıcacık umutlarla dolsun.",
+    "wishTall": "Sağlıklı bugünler|mutlu yarınlara uzansın,|yeni yılın her günü|sıcacık umutlarla dolsun.",
+    "signature": "En iyi dileklerle, {sender}"
+  },
+  "places": {
+    "sydney": "Sidney, Avustralya",
+    "seoul": "Seul, Güney Kore",
+    "london": "Londra, Birleşik Krallık"
+  },
+  "calendar": {
+    "december": "Aralık {year}",
+    "january": "Ocak {year}",
+    "sunday": "Pazar",
+    "monday": "Pazartesi",
+    "tuesday": "Salı",
+    "wednesday": "Çarşamba",
+    "thursday": "Perşembe",
+    "friday": "Cuma",
+    "saturday": "Cumartesi",
+    "redSheepYear": "{year}, Kırmızı Koyun Yılı"
+  },
+  "buttons": {
+    "tap": "Rokete dokunun",
+    "skip": "Atla",
+    "again": "Tekrar izle",
+    "sendYourOwn": "Siz de gönderin"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year! (lit. Happy years!)",
+    "wish": "May healthy todays stretch into happy tomorrows, and may every day of the new year be filled with warm hopes.",
+    "signature": "With best wishes, {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send one too"
+  },
+  "confidence": "high",
+  "notes": ""
+}

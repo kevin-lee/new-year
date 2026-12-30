@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "bn",
+  "englishName": "Bengali",
+  "nativeName": "বাংলা",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "প্রিয় {name},",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "শ্রদ্ধেয় {name},",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "নতুন বছরের শুভেচ্ছা!",
+    "newYearTall": "নতুন বছরের|শুভেচ্ছা!",
+    "wish": "আজকের সুস্থতা বয়ে আনুক সুখের আগামী,|আর নতুন বছরের প্রতিটি দিন|ভরে উঠুক আশার উষ্ণতায়।",
+    "wishTall": "আজকের সুস্থতা|বয়ে আনুক সুখের আগামী,|আর নতুন বছরের প্রতিটি দিন|ভরে উঠুক আশার উষ্ণতায়।",
+    "signature": "শুভেচ্ছান্তে, {sender}"
+  },
+  "places": {
+    "sydney": "সিডনি, অস্ট্রেলিয়া",
+    "seoul": "সিউল, দক্ষিণ কোরিয়া",
+    "london": "লন্ডন, যুক্তরাজ্য"
+  },
+  "calendar": {
+    "december": "ডিসেম্বর {year}",
+    "january": "জানুয়ারি {year}",
+    "sunday": "রবিবার",
+    "monday": "সোমবার",
+    "tuesday": "মঙ্গলবার",
+    "wednesday": "বুধবার",
+    "thursday": "বৃহস্পতিবার",
+    "friday": "শুক্রবার",
+    "saturday": "শনিবার",
+    "redSheepYear": "{year}, লাল ভেড়ার বছর"
+  },
+  "buttons": {
+    "tap": "রকেটে ট্যাপ করুন",
+    "skip": "এড়িয়ে যান",
+    "again": "আবার দেখুন",
+    "sendYourOwn": "আপনিও পাঠান"
+  },
+  "backTranslation": {
+    "newYear": "Greetings for the new year!",
+    "wish": "May today's health bring a happy tomorrow, and may every day of the new year fill with the warmth of hope.",
+    "signature": "With best wishes, {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap on the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "You send too"
+  },
+  "confidence": "high",
+  "notes": ""
+}

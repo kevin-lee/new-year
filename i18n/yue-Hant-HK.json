@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "yue-Hant-HK",
+  "englishName": "Cantonese (Hong Kong)",
+  "nativeName": "廣東話（香港）",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "親愛嘅{name}：",
+        "use": "Warm and familiar"
+      },
+      {
+        "id": "hello",
+        "text": "{name}，你好！",
+        "use": "Polite general greeting"
+      },
+      {
+        "id": "name",
+        "text": "{name}：",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "新年快樂！",
+    "newYearTall": "新年快樂！",
+    "wish": "願今日健健康康，聽日就開開心心。|願新一年日日都有希望，|個心都暖笠笠。",
+    "wishTall": "願今日健健康康，|聽日就開開心心。|願新一年日日都有希望，|個心都暖笠笠。",
+    "signature": "來自{sender}嘅祝福"
+  },
+  "places": {
+    "sydney": "澳洲悉尼",
+    "seoul": "韓國首爾",
+    "london": "英國倫敦"
+  },
+  "calendar": {
+    "december": "{year}年12月",
+    "january": "{year}年1月",
+    "sunday": "星期日",
+    "monday": "星期一",
+    "tuesday": "星期二",
+    "wednesday": "星期三",
+    "thursday": "星期四",
+    "friday": "星期五",
+    "saturday": "星期六",
+    "redSheepYear": "{year} 丁未羊年"
+  },
+  "buttons": {
+    "tap": "撳一下火箭",
+    "skip": "跳過",
+    "again": "睇多次",
+    "sendYourOwn": "我都送張卡"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today be healthy and tomorrow be happy as a result. May there be hope every day in the new year and may it feel all warm in the heart.",
+    "signature": "Good wishes from {sender}",
+    "redSheepYear": "{year}, Dingwei Year of the Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch once more",
+    "sendYourOwn": "I'll send a card too"
+  },
+  "confidence": "medium",
+  "notes": "Spoken Cantonese. `丁未羊年` is the traditional name of the year. The text does not say `紅羊`, because `紅羊劫` is an old word for a disaster."
+}

@@ -215,6 +215,13 @@ button {
   transform: rotate(45deg);
 }
 
+/* A piece of a text in a language with no spaces between the words, for example Japanese. A new line starts between 2 pieces, and
+ * in a piece only when it is wider than its place.
+ */
+.piece {
+  display: inline-block;
+}
+
 /* 2 greetings in a row. The greetings often differ only at the end, so a greeting that needs more than half of the row has
  * its own row, and no part of it is hidden.
  */
@@ -242,7 +249,7 @@ button {
   opacity: 0;
 }
 
-.greet span {
+.greet label span {
   display: block;
   padding: 7px 10px;
   border: 2px solid var(--line);

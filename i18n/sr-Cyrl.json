@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "code": "sr-Cyrl",
+  "englishName": "Serbian (Cyrillic)",
+  "nativeName": "Српски",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "За: {name}",
+        "use": "General dedication with the name as a label"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Срећна Нова година!",
+    "newYearTall": "Срећна|Нова година!",
+    "wish": "Нека здравље данас донесе срећу сутра,|а сваки нови дан ове године|нека испуни топла нада.",
+    "wishTall": "Нека здравље данас|донесе срећу сутра,|а сваки нови дан ове године|нека испуни топла нада.",
+    "signature": "Уз најлепше жеље, {sender}"
+  },
+  "places": {
+    "sydney": "Сиднеј, Аустралија",
+    "seoul": "Сеул, Јужна Кореја",
+    "london": "Лондон, Уједињено Краљевство"
+  },
+  "calendar": {
+    "december": "Децембар {year}.",
+    "january": "Јануар {year}.",
+    "sunday": "Недеља",
+    "monday": "Понедељак",
+    "tuesday": "Уторак",
+    "wednesday": "Среда",
+    "thursday": "Четвртак",
+    "friday": "Петак",
+    "saturday": "Субота",
+    "redSheepYear": "{year}. – година црвене овце"
+  },
+  "buttons": {
+    "tap": "Додирните ракету",
+    "skip": "Прескочи",
+    "again": "Погледај поново",
+    "sendYourOwn": "Пошаљи честитку"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May health today bring happiness tomorrow, and may warm hope fill every new day of this year.",
+    "signature": "With the best wishes, {sender}",
+    "redSheepYear": "{year} – Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a greeting card"
+  },
+  "confidence": "high",
+  "notes": "`За:` keeps the name in its basic form. A direct address needs another form of the name."
+}

@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "code": "lt",
+  "englishName": "Lithuanian",
+  "nativeName": "Lietuvių kalba",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "Kam: {name}",
+        "use": "General dedication with the name as a label"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Su Naujaisiais metais!",
+    "newYearTall": "Su Naujaisiais|metais!",
+    "wish": "Tegul šiandienos sveikata veda į laimingą rytojų,|o kiekviena nauja metų diena|būna kupina šiltos vilties.",
+    "wishTall": "Tegul šiandienos sveikata|veda į laimingą rytojų,|o kiekviena nauja metų diena|būna kupina šiltos vilties.",
+    "signature": "Su geriausiais linkėjimais, {sender}"
+  },
+  "places": {
+    "sydney": "Sidnėjus, Australija",
+    "seoul": "Seulas, Pietų Korėja",
+    "london": "Londonas, Jungtinė Karalystė"
+  },
+  "calendar": {
+    "december": "{year} m. gruodis",
+    "january": "{year} m. sausis",
+    "sunday": "Sekmadienis",
+    "monday": "Pirmadienis",
+    "tuesday": "Antradienis",
+    "wednesday": "Trečiadienis",
+    "thursday": "Ketvirtadienis",
+    "friday": "Penktadienis",
+    "saturday": "Šeštadienis",
+    "redSheepYear": "{year} m. – Raudonosios avies metai"
+  },
+  "buttons": {
+    "tap": "Palieskite raketą",
+    "skip": "Praleisti",
+    "again": "Žiūrėti dar kartą",
+    "sendYourOwn": "Siųsti savo atviruką"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's health lead to a happy tomorrow, and may every new day of the year be full of warm hope.",
+    "signature": "With the best wishes, {sender}",
+    "redSheepYear": "{year} – Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own card"
+  },
+  "confidence": "medium",
+  "notes": "`Kam:` keeps the name in its basic form. A direct address needs another form of the name."
+}

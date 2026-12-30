@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "fa",
+  "englishName": "Persian",
+  "nativeName": "فارسی",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "{name} عزیز،",
+        "use": "General, warm and gender-neutral"
+      },
+      {
+        "id": "respectful",
+        "text": "{name} گرامی،",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name}،",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "سال نو میلادی مبارک!",
+    "newYearTall": "سال نو میلادی|مبارک!",
+    "wish": "تندرستی امروز به فردایی شاد بینجامد|و هر روز سال نو|سرشار از گرمای امید باشد.",
+    "wishTall": "تندرستی امروز|به فردایی شاد بینجامد|و هر روز سال نو|سرشار از گرمای امید باشد.",
+    "signature": "از طرف {sender}"
+  },
+  "places": {
+    "sydney": "سیدنی، استرالیا",
+    "seoul": "سئول، کره جنوبی",
+    "london": "لندن، بریتانیا"
+  },
+  "calendar": {
+    "december": "دسامبر {year}",
+    "january": "ژانویه {year}",
+    "sunday": "یکشنبه",
+    "monday": "دوشنبه",
+    "tuesday": "سه‌شنبه",
+    "wednesday": "چهارشنبه",
+    "thursday": "پنجشنبه",
+    "friday": "جمعه",
+    "saturday": "شنبه",
+    "redSheepYear": "{year}، سال گوسفند سرخ"
+  },
+  "buttons": {
+    "tap": "روی سفینه بزنید",
+    "skip": "رد کردن",
+    "again": "تماشای دوباره",
+    "sendYourOwn": "شما هم بفرستید"
+  },
+  "backTranslation": {
+    "newYear": "Happy Gregorian New Year!",
+    "wish": "May today's health lead to a happy tomorrow, and may every day of the new year be full of the warmth of hope.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap on the spaceship",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "You send too"
+  },
+  "confidence": "high",
+  "notes": "`میلادی` says that it is the New Year of 1 January and not Nowruz. The text below the rocket says `سفینه` (spaceship), because `موشک` is also a missile."
+}

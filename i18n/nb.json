@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "nb",
+  "englishName": "Norwegian Bokmål",
+  "nativeName": "Norsk bokmål",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "Kjære {name}",
+        "use": "General, warm and gender-neutral"
+      },
+      {
+        "id": "hello",
+        "text": "Hei, {name}!",
+        "use": "Friendly and neutral"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Godt nytt år!",
+    "newYearTall": "Godt|nytt år!",
+    "wish": "Måtte god helse i dag gi en lykkelig morgendag,|og måtte hver dag i det nye året|fylles med varme og håp.",
+    "wishTall": "Måtte god helse i dag|gi en lykkelig morgendag,|og måtte hver dag|i det nye året|fylles med varme og håp.",
+    "signature": "Hilsen {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australia",
+    "seoul": "Seoul, Sør-Korea",
+    "london": "London, Storbritannia"
+  },
+  "calendar": {
+    "december": "Desember {year}",
+    "january": "Januar {year}",
+    "sunday": "Søndag",
+    "monday": "Mandag",
+    "tuesday": "Tirsdag",
+    "wednesday": "Onsdag",
+    "thursday": "Torsdag",
+    "friday": "Fredag",
+    "saturday": "Lørdag",
+    "redSheepYear": "{year}, den røde sauens år"
+  },
+  "buttons": {
+    "tap": "Trykk på raketten",
+    "skip": "Hopp over",
+    "again": "Se på nytt",
+    "sendYourOwn": "Send ditt eget kort"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May good health today give a happy tomorrow, and may every day in the new year be filled with warmth and hope.",
+    "signature": "Greetings {sender}",
+    "redSheepYear": "{year}, the year of the red sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own card"
+  },
+  "confidence": "high",
+  "notes": "A greeting such as `Kjære {name}` has no comma at its end in Norwegian."
+}

@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "lo",
+  "englishName": "Lao",
+  "nativeName": "ພາສາລາວ",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "ເຖິງ {name}",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "ຮຽນ {name}",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "ສະບາຍດີປີໃໝ່!",
+    "newYearTall": "ສະບາຍດີ|ປີໃໝ່!",
+    "wish": "ຂໍໃຫ້ສຸຂະພາບດີໃນມື້ນີ້ນຳຄວາມສຸກມາສູ່ມື້ອື່ນ |ແລະຂໍໃຫ້ທຸກມື້ໃນປີໃໝ່|ເຕັມປ່ຽມດ້ວຍຄວາມຫວັງອັນອົບອຸ່ນ",
+    "wishTall": "ຂໍໃຫ້ສຸຂະພາບດີໃນມື້ນີ້|ນຳຄວາມສຸກມາສູ່ມື້ອື່ນ |ແລະຂໍໃຫ້ທຸກມື້ໃນປີໃໝ່|ເຕັມປ່ຽມດ້ວຍຄວາມຫວັງ|ອັນອົບອຸ່ນ",
+    "signature": "ຈາກ {sender}"
+  },
+  "places": {
+    "sydney": "ຊິດນີ, ອົດສະຕຣາລີ",
+    "seoul": "ໂຊລ, ເກົາຫຼີໃຕ້",
+    "london": "ລອນດອນ, ສະຫະລາຊະອານາຈັກ"
+  },
+  "calendar": {
+    "december": "ທັນວາ {year}",
+    "january": "ມັງກອນ {year}",
+    "sunday": "ວັນອາທິດ",
+    "monday": "ວັນຈັນ",
+    "tuesday": "ວັນອັງຄານ",
+    "wednesday": "ວັນພຸດ",
+    "thursday": "ວັນພະຫັດ",
+    "friday": "ວັນສຸກ",
+    "saturday": "ວັນເສົາ",
+    "redSheepYear": "{year} ປີມະແມທາດໄຟ"
+  },
+  "buttons": {
+    "tap": "ແຕະທີ່ຈະຫຼວດ",
+    "skip": "ຂ້າມ",
+    "again": "ເບິ່ງອີກຄັ້ງ",
+    "sendYourOwn": "ສົ່ງບັດອວຍພອນ"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May good health today bring happiness to tomorrow, and may every day in the new year be brimming with warm hope.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, the fire year of the Mamae zodiac sign",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a greeting card"
+  },
+  "confidence": "low",
+  "notes": "`ປີມະແມ` is the Lao name of this year of the zodiac, and `ທາດໄຟ` is its element, fire."
+}

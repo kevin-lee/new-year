@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "code": "it",
+  "englishName": "Italian",
+  "nativeName": "Italiano",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "A {name},",
+        "use": "General, gender-neutral dedication"
+      },
+      {
+        "id": "dear-f",
+        "text": "Cara {name},",
+        "use": "Warm, feminine"
+      },
+      {
+        "id": "dear-m",
+        "text": "Caro {name},",
+        "use": "Warm, masculine"
+      },
+      {
+        "id": "respectful",
+        "text": "Gentile {name},",
+        "use": "Formal and gender-neutral"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Buon anno!",
+    "newYearTall": "Buon|anno!",
+    "wish": "Che la salute di oggi sia l’inizio|di un domani felice e che la speranza|scaldi ogni giorno del nuovo anno.",
+    "wishTall": "Che la salute di oggi|sia l’inizio di un domani felice|e che la speranza scaldi|ogni giorno del nuovo anno.",
+    "signature": "Da {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australia",
+    "seoul": "Seul, Corea del Sud",
+    "london": "Londra, Regno Unito"
+  },
+  "calendar": {
+    "december": "Dicembre {year}",
+    "january": "Gennaio {year}",
+    "sunday": "Domenica",
+    "monday": "Lunedì",
+    "tuesday": "Martedì",
+    "wednesday": "Mercoledì",
+    "thursday": "Giovedì",
+    "friday": "Venerdì",
+    "saturday": "Sabato",
+    "redSheepYear": "{year}, anno della pecora rossa"
+  },
+  "buttons": {
+    "tap": "Tocca il razzo",
+    "skip": "Salta",
+    "again": "Guarda di nuovo",
+    "sendYourOwn": "Invia il tuo biglietto"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today’s health be the beginning of a happy tomorrow, and may hope warm every day of the new year.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, year of the red sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your card"
+  },
+  "confidence": "high",
+  "notes": ""
+}

@@ -259,8 +259,9 @@ object Model {
     /** The link of the card on the page, when the sender looks at their own card. */
     def preview: Option[SharedLink] = model.card.flatMap(card => model.sent.filter(_.card === card))
 
-    /** The language of the buttons and the titles of a card. It is the language of the card, because the sender chose it for
-      * the receiver. When the site has no texts in this language, it is the language of the site.
+    /** The language of the titles of a card. It is the language of the card, because the sender chose it for the receiver.
+      * When the site has no texts in this language, it is the language of the site. The buttons on a card have their texts in
+      * each language.
       */
     def siteOf(card: NewYearCard): SiteLanguage = SiteLanguage.parse(card.language.code).getOrElse(model.site)
 

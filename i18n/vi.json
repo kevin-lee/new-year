@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "vi",
+  "englishName": "Vietnamese",
+  "nativeName": "Tiếng Việt",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "Gửi {name},",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "Kính gửi {name},",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Chúc mừng năm mới!",
+    "newYearTall": "Chúc mừng|năm mới!",
+    "wish": "Mong sức khỏe hôm nay đem lại hạnh phúc ngày mai.|Mong niềm hy vọng sưởi ấm|từng ngày trong năm mới.",
+    "wishTall": "Mong sức khỏe hôm nay|đem lại hạnh phúc ngày mai.|Mong niềm hy vọng sưởi ấm|từng ngày trong năm mới.",
+    "signature": "Lời chúc từ {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Úc",
+    "seoul": "Seoul, Hàn Quốc",
+    "london": "London, Vương quốc Anh"
+  },
+  "calendar": {
+    "december": "Tháng 12 năm {year}",
+    "january": "Tháng 1 năm {year}",
+    "sunday": "Chủ Nhật",
+    "monday": "Thứ Hai",
+    "tuesday": "Thứ Ba",
+    "wednesday": "Thứ Tư",
+    "thursday": "Thứ Năm",
+    "friday": "Thứ Sáu",
+    "saturday": "Thứ Bảy",
+    "redSheepYear": "{year}, năm Đinh Mùi"
+  },
+  "buttons": {
+    "tap": "Chạm vào tên lửa",
+    "skip": "Bỏ qua",
+    "again": "Xem lại",
+    "sendYourOwn": "Gửi thiệp"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's good health bring tomorrow's happiness. May hope warm every day of the new year.",
+    "signature": "Good wishes from {sender}",
+    "redSheepYear": "{year}, year Dinh Mui (the Fire Goat year)",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a card"
+  },
+  "confidence": "high",
+  "notes": "The zodiac animal is a goat in Vietnam. `Đinh Mùi` is the traditional name of the year, so it does not contradict the sheep in the picture."
+}

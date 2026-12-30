@@ -14,19 +14,38 @@ object MessageLayoutSpec extends Properties {
     example("the English message is the approved one", english),
     example("the Korean message is the approved one", korean),
     example("a wide and a tall picture have the same words", sameWords),
+    example("a text of a language with no spaces between the words has the pieces of the lines for a phone", pieces),
+    property("the text for a screen reader has the same words as the picture", sameText),
     example("a card with no name has no greeting", noName),
+    example("the lines of the English and the Korean message have the approved places and sizes", approvedLines),
     property("no line is wider than its share of the picture, also with long names in any script", inside),
     property("each letter has its own place in the order of reading", order),
     property("the message fits above the sea", height),
+    example("the message of each language fits above the sea in each picture", eachLanguageFits),
     example("a name from right to left keeps its order", rightToLeft),
     example("a Korean line that fits has wide spaces and letters of the full size", wideSpaces),
     example("an English line that fits has normal spaces and letters of the full size", normalSpaces),
     example("a Korean line with many spaces that is too long fills its share of the picture", manySpaces),
     example("a line that is too long fills its share also when its letters are narrower together", narrowTogether),
+    property("the lines of the same kind have letters of the same size", sameSize),
+    property("the letters of a line do not touch the letters above them, also in a script with high letters", noTouch),
+    property("the lines of a wish have the same distance", sameDistance),
+    example("high letters make the message smaller and not higher, when there is no more place", keepsHeight),
+    example("a high letter with nothing above it does not move its line", freePlace),
   )
 
-  /** A font whose letters are all half as wide as they are high. */
-  private def measure(text: String, size: Double): Double = text.length.toDouble * size * 0.5
+  /** The box of a text in a font whose letters are all half as wide as they are high. A space has no height. */
+  private def boxOf(above: Double, below: Double)(text: String, size: Double): TextBox =
+    if (text === " ") TextBox(size * 0.5, 0.0, 0.0)
+    else TextBox(text.length.toDouble * size * 0.5, size * above, size * below)
+
+  /** The letters are about as high as the English ones. */
+  private def measure(text: String, size: Double): TextBox = boxOf(0.62, 0.22)(text, size)
+
+  /** The letters are as high as the ones of Hindi. */
+  private def measureHigh(text: String, size: Double): TextBox = boxOf(1.23, 0.39)(text, size)
+
+  private def widthOf(letter: PlacedLetter): Double = measure(letter.text, letter.size).width
 
   private def cardOf(language: Language, from: String, to: Option[String]): NewYearCard = NewYearCard(
     PersonName.unsafeFrom(from),
@@ -56,17 +75,88 @@ object MessageLayoutSpec extends Properties {
       )
   }
 
+  /** In some languages, a new line is not in the place of a space, so this compares only the letters. */
   def sameWords: Result = Result.all(Languages.all.map { language =>
-    val card = cardOf(language, "Noah", "Emma".some)
-    linesOf(card, CardShape.Wide).mkString(" ") ==== linesOf(card, CardShape.Tall).mkString(" ")
+    val card                                = cardOf(language, "Noah", "Emma".some)
+    def lettersOf(shape: CardShape): String = linesOf(card, shape).mkString.filterNot(_ === ' ')
+    lettersOf(CardShape.Wide) ==== lettersOf(CardShape.Tall)
   })
+
+  /** The pieces of each text of a card, for a page with no picture. */
+  private def piecesOf(code: String): Option[List[(LineRole, List[String])]] =
+    Language.parse(code).map(language => MessageLayout.partsOf(cardOf(language, "Noah", "Emma".some)))
+
+  def pieces: Result = {
+    val whole =
+      List("en", "ko", "ar").map(code => code -> piecesOf(code).map(_.map { case (_, texts) => texts.length }))
+    Result.all(
+      List(
+        piecesOf("ja") ==== Some(
+          List(
+            LineRole.Greeting  -> List("Emmaさんへ"),
+            LineRole.NewYear   -> List("あけまして", "おめでとう", "ございます"),
+            LineRole.Wish      -> List("健やかな今日が", "幸せな明日につながり、", "新しい年の一日一日が", "あたたかな希望に", "満ちますように。"),
+            LineRole.Signature -> List("Noahより"),
+          )
+        ),
+        whole ==== List("en", "ko", "ar").map(_ -> Some(List(1, 1, 1, 1))),
+      )
+    )
+  }
+
+  /** The words of a text, with 1 space between the lines. A language with no spaces between the words has none there. */
+  def sameText: Property =
+    for {
+      language <- Gen.elementUnsafe(Languages.all).forAll
+    } yield {
+      val card  = cardOf(language, "Noah", "Emma".some)
+      val texts = language.message
+      Result.all(
+        List(
+          MessageLayout.textOf(card) ==== List(
+            language.defaultGreeting.text.fill("Emma"),
+            texts.newYear.plain,
+            texts.wish.plain,
+            texts.signature.fill("Noah"),
+          ),
+          MessageLayout.partsOf(card).map { case (role, _) => role } ==== LineRole.values.toList,
+        )
+      )
+    }
 
   def noName: Result =
     MessageLayout.linesOf(cardOf(Languages.English.language, "Noah", none), CardShape.Wide).map(_.role).distinct ====
       List(LineRole.NewYear, LineRole.Wish, LineRole.Signature)
 
-  private val genSize: Gen[(Double, Double)] =
-    Gen.elementUnsafe(List((1280.0, 720.0), (390.0, 844.0), (320.0, 568.0), (844.0, 390.0), (1024.0, 1366.0)))
+  /** The base line and the size of the letters of each line, in parts of the largest letters. */
+  private def linesIn(language: Language, width: Double, height: Double, unit: Double): List[(Double, Double)] = {
+    def rounded(x: Double): Double = math.rint(x / unit * 1000.0) / 1000.0
+    MessageLayout
+      .of(cardOf(language, "Noah", "Emma".some), width, height)(measure)
+      .letters
+      .map(letter => (rounded(letter.y), rounded(letter.size)))
+      .distinct
+  }
+
+  def approvedLines: Result = Language.parse("ko").fold(Result.failure) { korean =>
+    val wide = List((0.5, 0.42), (1.42, 1.0), (2.04, 0.4), (2.47, 0.4), (2.9, 0.4), (3.5, 0.38))
+    val tall = List((0.5, 0.42), (1.42, 1.0), (2.34, 1.0)) ++
+      List((2.96, 0.37), (3.39, 0.37), (3.82, 0.37), (4.25, 0.37), (4.68, 0.37), (5.28, 0.38))
+    Result.all(
+      List(Languages.English.language, korean).flatMap(language =>
+        List(
+          linesIn(language, 1280.0, 720.0, 720.0 * 0.145) ==== wide,
+          linesIn(language, 390.0, 844.0, 390.0 * 0.172) ==== tall,
+        ).map(_.log(language.code))
+      )
+    )
+  }
+
+  /** A wide window, a phone, a small phone, a phone on its side and a tablet. */
+  private val sizes: List[(Double, Double)] =
+    List((1280.0, 720.0), (390.0, 844.0), (320.0, 568.0), (844.0, 390.0), (1024.0, 1366.0))
+
+  private val genSize: Gen[(Double, Double)] = Gen.elementUnsafe(sizes)
 
   def inside: Property =
     for {
@@ -78,7 +168,7 @@ object MessageLayoutSpec extends Properties {
       limit           = width * MessageLayout.WidthShare / 2.0 + 1.0e-6
     } yield Result.assert(
       layout.letters.nonEmpty &&
-        layout.letters.forall(letter => math.abs(letter.x) + measure(letter.text, letter.size) / 2.0 <= limit)
+        layout.letters.forall(letter => math.abs(letter.x) + widthOf(letter) / 2.0 <= limit)
     )
 
   def order: Property =
@@ -94,6 +184,18 @@ object MessageLayoutSpec extends Properties {
       (width, height) = size
       layout          = MessageLayout.of(card, width, height)(measure)
     } yield Result.assert(layout.height <= height * 0.7).log(s"${layout.height} of $height")
+
+  /** The Japanese message has the most lines. */
+  def eachLanguageFits: Result = Result.all(
+    for {
+      language          <- Languages.all
+      (width, height)   <- sizes
+      (letters, method) <- List("normal letters" -> measure, "high letters" -> measureHigh)
+      layout = MessageLayout.of(cardOf(language, "Noah", "Emma".some), width, height)(method)
+    } yield Result
+      .assert(layout.height <= height * 0.7)
+      .log(s"${language.code} with $letters: ${layout.height / height} of the height of $width x $height")
+  )
 
   def rightToLeft: Result = {
     val layout  = MessageLayout.of(cardOf(Languages.English.language, "Noah", "דנה".some), 1280.0, 720.0)(measure)
@@ -137,11 +239,11 @@ object MessageLayoutSpec extends Properties {
   }
 
   /** The greeting of a card on a phone goes from one end of its share of the width to the other. */
-  private def fillsShare(card: NewYearCard)(measure: (String, Double) => Double): Result = {
+  private def fillsShare(card: NewYearCard)(measure: (String, Double) => TextBox): Result = {
     val width   = 390.0
     val letters = MessageLayout.of(card, width, 844.0)(measure).letters.filter(_.role === LineRole.Greeting)
-    val lefts   = letters.map(letter => letter.x - measure(letter.text, letter.size) / 2.0)
-    val rights  = letters.map(letter => letter.x + measure(letter.text, letter.size) / 2.0)
+    val lefts   = letters.map(letter => letter.x - measure(letter.text, letter.size).width / 2.0)
+    val rights  = letters.map(letter => letter.x + measure(letter.text, letter.size).width / 2.0)
     val share   = rights.maxOption.getOrElse(0.0) - lefts.minOption.getOrElse(0.0)
     Result
       .assert(math.abs(share / width - MessageLayout.WidthShare) < 1.0e-9)
@@ -158,6 +260,99 @@ object MessageLayoutSpec extends Properties {
   /** In some fonts, 2 letters are closer together than their widths say. The card draws each letter alone. */
   def narrowTogether: Result =
     fillsShare(cardOf(Languages.English.language, "Noah", List.fill(10)("AVA").mkString(" ").some)) { (text, size) =>
-      measure(text, size) * (if (text.length > 1) 0.9 else 1.0)
+      val box = measure(text, size)
+      box.copy(width = box.width * (if (text.length > 1) 0.9 else 1.0))
     }
+
+  /** The letters are so wide that some lines of each message are too long. */
+  private def measureWide(text: String, size: Double): TextBox = {
+    val box = measure(text, size)
+    box.copy(width = box.width * 2.0)
+  }
+
+  def sameSize: Property =
+    for {
+      card <- NewYearGens.genCard.forAll
+      size <- genSize.forAll
+      (width, height) = size
+      letters         = MessageLayout.of(card, width, height)(measureWide).letters
+    } yield Result.all(
+      List(LineRole.NewYear, LineRole.Wish).map(role =>
+        letters.filter(_.role === role).map(_.size).distinct.length ==== 1
+      )
+    )
+
+  /** The base lines of the lines, from the top, with the letters of each one. */
+  private def rowsOf(layout: MessageLayout): List[(Double, List[PlacedLetter])] =
+    layout.letters.groupBy(_.y).toList.sortBy { case (y, _) => y }
+
+  def noTouch: Property =
+    for {
+      card <- NewYearGens.genCard.forAll
+      size <- genSize.forAll
+      (width, height) = size
+      rows            = rowsOf(MessageLayout.of(card, width, height)(measureHigh))
+    } yield Result.all(
+      rows.zip(rows.drop(1)).map {
+        case ((upperLine, upper), (lowerLine, lower)) =>
+          val sizes   = List(upper, lower).map(_.map(_.size).maxOption.getOrElse(0.0))
+          val between = lowerLine - upperLine - sizes.zip(List(0.39, 1.23)).map { case (size, high) => size * high }.sum
+          Result
+            .assert(between >= sizes.minOption.getOrElse(0.0) * 0.05 - 1.0e-6)
+            .log(s"$between between the lines at $upperLine and $lowerLine")
+      }
+    )
+
+  /** Only the last line of the English and the Korean wish has a high letter. */
+  private def measureLast(text: String, size: Double): TextBox =
+    (if (List("b", "바").contains(text)) measureHigh else measure) (text, size)
+
+  def sameDistance: Property =
+    for {
+      card <- NewYearGens.genCard.forAll
+      size <- genSize.forAll
+      font <- Gen.elementUnsafe(List(measure, measureHigh, measureLast)).forAllWithLog(_ => "a font")
+      (width, height) = size
+      layout          = MessageLayout.of(card, width, height)(font)
+      lines           = layout.letters.filter(_.role === LineRole.Wish).map(_.y).distinct.sorted
+      distances       = lines.zip(lines.drop(1)).map { case (one, other) => other - one }
+    } yield Result
+      .assert(distances.zip(distances.drop(1)).forall { case (one, other) => math.abs(one - other) < 1.0e-6 })
+      .log(distances.show)
+
+  def keepsHeight: Result = {
+    val card                                                                =
+      cardOf(Languages.English.language, "Noah", "Emma".some)
+    def both(width: Double, height: Double): (MessageLayout, MessageLayout) =
+      (MessageLayout.of(card, width, height)(measure), MessageLayout.of(card, width, height)(measureHigh))
+    def largest(layout: MessageLayout): Double                              =
+      layout.letters.map(_.size).maxOption.getOrElse(0.0)
+    val (wide, wideHigh)                                                    = both(1280.0, 720.0)
+    val (tall, tallHigh)                                                    = both(390.0, 844.0)
+    Result.all(
+      List(
+        // The normal message fills the place between the sun and the sea.
+        Result.assert(math.abs(wideHigh.height - wide.height) < 1.0e-6).log(s"${wideHigh.height} and ${wide.height}"),
+        Result.assert(largest(wideHigh) < largest(wide)),
+        // A phone has more place, so the message can be higher, up to half of the picture.
+        Result.assert(tallHigh.height > tall.height && tallHigh.height <= 422.0 + 1.0e-6).log(s"${tallHigh.height}"),
+      )
+    )
+  }
+
+  def freePlace: Result = {
+    val card                                              = cardOf(Languages.English.language, "Noah", "Emma".some)
+    def layout(high: Set[String]): List[(Double, Double)] =
+      MessageLayout
+        .of(card, 1280.0, 720.0)((text, size) => (if (high(text)) boxOf(1.23, 0.22) else measure) (text, size))
+        .letters
+        .map(letter => (letter.y, letter.size))
+    Result.all(
+      List(
+        // `H` and `!` are the ends of the large line, and the short greeting is only above its middle.
+        layout(Set("H", "!")) ==== layout(Set.empty),
+        Result.assert(layout(Set("w")) =!= layout(Set.empty)),
+      )
+    )
+  }
 }

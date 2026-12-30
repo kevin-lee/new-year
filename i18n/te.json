@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "te",
+  "englishName": "Telugu",
+  "nativeName": "తెలుగు",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "ప్రియమైన {name},",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "గౌరవనీయులైన {name} గారికి,",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "నూతన సంవత్సర శుభాకాంక్షలు!",
+    "newYearTall": "నూతన సంవత్సర|శుభాకాంక్షలు!",
+    "wish": "నేటి ఆరోగ్యం ఆనందమైన రేపటికి బాట వేయాలి,|కొత్త ఏడాదిలో ప్రతి రోజూ|ఆశల వెచ్చదనంతో నిండాలి.",
+    "wishTall": "నేటి ఆరోగ్యం|ఆనందమైన రేపటికి|బాట వేయాలి,|కొత్త ఏడాదిలో ప్రతి రోజూ|ఆశల వెచ్చదనంతో నిండాలి.",
+    "signature": "ఇట్లు, {sender}"
+  },
+  "places": {
+    "sydney": "సిడ్నీ, ఆస్ట్రేలియా",
+    "seoul": "సియోల్, దక్షిణ కొరియా",
+    "london": "లండన్, యునైటెడ్ కింగ్‌డమ్"
+  },
+  "calendar": {
+    "december": "డిసెంబర్ {year}",
+    "january": "జనవరి {year}",
+    "sunday": "ఆదివారం",
+    "monday": "సోమవారం",
+    "tuesday": "మంగళవారం",
+    "wednesday": "బుధవారం",
+    "thursday": "గురువారం",
+    "friday": "శుక్రవారం",
+    "saturday": "శనివారం",
+    "redSheepYear": "{year}, ఎర్ర గొర్రె సంవత్సరం"
+  },
+  "buttons": {
+    "tap": "రాకెట్‌ను తాకండి",
+    "skip": "దాటవేయండి",
+    "again": "మళ్లీ చూడండి",
+    "sendYourOwn": "మీరూ పంపండి"
+  },
+  "backTranslation": {
+    "newYear": "New Year wishes!",
+    "wish": "May today's health pave the way to a happy tomorrow, and may every day in the new year be filled with the warmth of hopes.",
+    "signature": "Yours, {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Touch the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "You send too"
+  },
+  "confidence": "medium",
+  "notes": ""
+}

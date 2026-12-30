@@ -62,18 +62,16 @@ object SiteTexts {
     previewNote: String,
   )
 
-  /** `picture` tells a screen reader what the animation shows. */
+  /** `picture` tells a screen reader what the animation shows. Only the sender sees `backToLink`. The other buttons are in the
+    * language of the card, see [[ButtonsTexts]].
+    */
   final case class Card(
     tabTitle: Template,
     tabTitleForAnyone: String,
     heading: Template,
     headingForAnyone: String,
     picture: String,
-    tap: String,
-    skip: String,
-    again: String,
     backToLink: String,
-    sendYourOwn: String,
   )
 
   /** The badge and the pop-up with the libraries, and the names of their groups. */

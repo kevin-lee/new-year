@@ -22,8 +22,8 @@ object LanguageSearchSpec extends Properties {
     example("the mark moves in the results, and from the last one to the first one", moves),
   )
 
-  /** Languages for the search. The site has only 2 so far, and the search must be ready for more. Each one is its code, its
-    * English name, its own name and its Korean name.
+  /** Languages for the search, with names in different scripts. Each one is its code, its English name, its own name and its
+    * Korean name.
     */
   private val samples: List[(Language, String)] = List(
     ("az", "Azerbaijani", "Azərbaycan", "아제르바이잔어"),

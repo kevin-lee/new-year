@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "th",
+  "englishName": "Thai",
+  "nativeName": "ภาษาไทย",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "ถึง {name}",
+        "use": "General and polite"
+      },
+      {
+        "id": "respectful",
+        "text": "เรียน {name}",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "สวัสดีปีใหม่",
+    "newYearTall": "สวัสดีปีใหม่",
+    "wish": "ขอให้สุขภาพที่ดีในวันนี้นำพาความสุขสู่วันพรุ่งนี้ |และขอให้ทุกวันในปีใหม่|เปี่ยมด้วยความหวังอันอบอุ่น",
+    "wishTall": "ขอให้สุขภาพที่ดีในวันนี้|นำพาความสุขสู่วันพรุ่งนี้ |และขอให้ทุกวันในปีใหม่|เปี่ยมด้วยความหวังอันอบอุ่น",
+    "signature": "จาก {sender}"
+  },
+  "places": {
+    "sydney": "ซิดนีย์ ออสเตรเลีย",
+    "seoul": "โซล เกาหลีใต้",
+    "london": "ลอนดอน สหราชอาณาจักร"
+  },
+  "calendar": {
+    "december": "ธันวาคม {year}",
+    "january": "มกราคม {year}",
+    "sunday": "วันอาทิตย์",
+    "monday": "วันจันทร์",
+    "tuesday": "วันอังคาร",
+    "wednesday": "วันพุธ",
+    "thursday": "วันพฤหัสบดี",
+    "friday": "วันศุกร์",
+    "saturday": "วันเสาร์",
+    "redSheepYear": "{year} ปีมะแมธาตุไฟ"
+  },
+  "buttons": {
+    "tap": "แตะที่จรวด",
+    "skip": "ข้าม",
+    "again": "ดูอีกครั้ง",
+    "sendYourOwn": "ส่งการ์ดของคุณ"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year",
+    "wish": "May good health today bring happiness to tomorrow, and may every day in the new year brim with warm hope.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, Fire Mame zodiac year",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your card"
+  },
+  "confidence": "high",
+  "notes": "`ปีมะแม` is the Thai name of this year of the zodiac, and `ธาตุไฟ` is its element, fire. The year is the year of the international calendar."
+}

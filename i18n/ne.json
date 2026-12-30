@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "ne",
+  "englishName": "Nepali",
+  "nativeName": "नेपाली",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "प्रिय {name},",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "आदरणीय {name},",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "नयाँ वर्षको शुभकामना!",
+    "newYearTall": "नयाँ वर्षको|शुभकामना!",
+    "wish": "आजको सुस्वास्थ्यले सुखद भोलि ल्याओस्,|र नयाँ वर्षको हरेक दिन|आशाको न्यानोपनले भरियोस्।",
+    "wishTall": "आजको सुस्वास्थ्यले|सुखद भोलि ल्याओस्,|र नयाँ वर्षको हरेक दिन|आशाको न्यानोपनले भरियोस्।",
+    "signature": "शुभकामनासहित, {sender}"
+  },
+  "places": {
+    "sydney": "सिड्नी, अस्ट्रेलिया",
+    "seoul": "सियोल, दक्षिण कोरिया",
+    "london": "लन्डन, बेलायत"
+  },
+  "calendar": {
+    "december": "डिसेम्बर {year}",
+    "january": "जनवरी {year}",
+    "sunday": "आइतबार",
+    "monday": "सोमबार",
+    "tuesday": "मङ्गलबार",
+    "wednesday": "बुधबार",
+    "thursday": "बिहीबार",
+    "friday": "शुक्रबार",
+    "saturday": "शनिबार",
+    "redSheepYear": "{year}, रातो भेडाको वर्ष"
+  },
+  "buttons": {
+    "tap": "रकेटमा ट्याप गर्नुहोस्",
+    "skip": "छोड्नुहोस्",
+    "again": "फेरि हेर्नुहोस्",
+    "sendYourOwn": "तपाईं पनि पठाउनुहोस्"
+  },
+  "backTranslation": {
+    "newYear": "Best wishes of the New Year!",
+    "wish": "May today's good health bring a happy tomorrow, and may every day of the new year fill with the warmth of hope.",
+    "signature": "With good wishes, {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap on the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "You send too"
+  },
+  "confidence": "high",
+  "notes": ""
+}

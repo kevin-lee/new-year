@@ -166,20 +166,36 @@ object PageView {
     )
   }
 
-  /** The language, the direction and the font of a text of a message. */
-  private def written(language: Language, names: List[PersonName]): List[tyrian.Attr[Msg]] =
+  private def writtenWith(language: Language, font: MessageFont): List[tyrian.Attr[Msg]] =
     List(
       attribute("lang", language.code),
       attribute("dir", language.direction.code),
-      styles("font-family" -> MessageFont.of(language, names).stack),
+      styles("font-family" -> font.stack),
     )
+
+  /** The language, the direction and the font of a text of a message. */
+  private def written(language: Language, names: List[PersonName]): List[tyrian.Attr[Msg]] =
+    writtenWith(language, MessageFont.of(language, names))
+
+  /** [[written]] for a text of a card that has no name, for example a button. */
+  private def writtenIn(language: Language): List[tyrian.Attr[Msg]] = writtenWith(language, MessageFont.of(language))
+
+  /** A text of the message in its pieces, see `Language.piecesOf`. The styles keep each piece on 1 line when it fits. A browser
+    * shows no space at the end of a box, so the space at the end of a piece is after its box.
+    */
+  private def textOf(pieces: List[String]): List[Elem[Msg]] = pieces match {
+    case whole :: Nil => List(text(whole))
+    case _ =>
+      pieces
+        .flatMap(piece => span(cls := "piece")(text(piece.trim)) :: Option.when(piece.endsWith(" "))(text(" ")).toList)
+  }
 
   /** The ways to start the message in its language, each with the real name. With no name there is no choice. */
   private def greetings(texts: SiteTexts.Form, form: CardForm): Html[Msg] = {
     val attributes = written(form.language, form.sender.toList ++ form.receiver.toList)
     val choices    = form
       .receiver
-      .fold(List(p(attributes)(text(form.language.message.newYear.plain))))(name =>
+      .fold(List(p(attributes)(textOf(form.language.piecesOf(form.language.message.newYearTall)))))(name =>
         form.language.message.greetings.toList.map { greeting =>
           val radio = List[tyrian.Attr[Msg]](
             id := Ids.greeting(greeting),
@@ -288,13 +304,17 @@ object PageView {
 
   // --- the card ----------------------------------------------------------------------------------------
 
+  /** A button on a card, in the language of the card. The site can have no texts in this language. */
+  private def cardButton(card: NewYearCard, attributes: tyrian.Attr[Msg]*)(content: Elem[Msg]): Html[Msg] =
+    button((attribute("type", "button") :: attributes.toList) ++ writtenIn(card.language))(content)
+
   /** The way back to the link for the sender, and to the form for everybody else. */
-  private def nextStep(model: Model, card: NewYearCard): Html[Msg] = {
-    val texts = model.siteOf(card).texts.card
+  private def nextStep(model: Model, card: NewYearCard): Html[Msg] =
     if (model.preview.isDefined)
-      button(cls := "own", attribute("type", "button"), onClick(Msg.BackToLink))(text(texts.backToLink))
-    else button(cls := "own", attribute("type", "button"), onClick(Msg.SendYourOwn))(text(texts.sendYourOwn))
-  }
+      button(cls := "own", attribute("type", "button"), onClick(Msg.BackToLink))(
+        text(model.siteOf(card).texts.card.backToLink)
+      )
+    else cardButton(card, cls := "own", onClick(Msg.SendYourOwn))(text(card.language.buttons.sendYourOwn))
 
   /** The name of the place and its clock, in the language of the card. */
   private def placeLabel(card: NewYearCard, moment: CardMoment): Html[Msg] = {
@@ -307,38 +327,38 @@ object PageView {
       }
       List[Elem[Msg]](span(cls := "place-name")(text(name)), span(cls := "place-clock")(text(label.clock)))
     }
-    div(cls := (if (words.isEmpty) "place away" else "place"), attribute("lang", card.language.code))(words)
+    div((cls := (if (words.isEmpty) "place away" else "place")) :: writtenIn(card.language))(words)
   }
 
   private def cardPage(model: Model, card: NewYearCard, moment: CardMoment): Html[Msg] = {
     val site                      = model.siteOf(card)
-    val texts                     = site.texts.card
+    val buttons                   = card.language.buttons
     val controls: List[Elem[Msg]] = moment.stage match {
       case CardStage.Waiting =>
         List(
-          button(
+          cardButton(
+            card,
             id := Ids.Rocket,
             cls := "rocket",
-            attribute("type", "button"),
             attribute(CardPlayer.StartAttribute, ""),
             onClick(Msg.RocketTapped),
-          )(span(text(texts.tap))).setKey("rocket")
+          )(span(text(buttons.tap))).setKey("rocket")
         ) ++ Option
           .when(model.preview.isDefined)(
-            button(cls := "corner", attribute("type", "button"), onClick(Msg.BackToLink))(text(texts.backToLink))
-              .setKey("back")
+            button(cls := "corner", attribute("type", "button"), onClick(Msg.BackToLink))(
+              text(site.texts.card.backToLink)
+            ).setKey("back")
           )
           .toList
       case CardStage.Journey =>
         List(
-          button(id := Ids.Skip, cls := "corner", attribute("type", "button"), onClick(Msg.SkipCard))(text(texts.skip))
-            .setKey("skip")
+          cardButton(card, id := Ids.Skip, cls := "corner", onClick(Msg.SkipCard))(text(buttons.skip)).setKey("skip")
         )
       case CardStage.Sunrise => Nil
       case CardStage.Ended =>
         List(
           div(cls := "end")(
-            button(id := Ids.Again, attribute("type", "button"), onClick(Msg.WatchAgain))(text(texts.again)),
+            cardButton(card, id := Ids.Again, onClick(Msg.WatchAgain))(text(buttons.again)),
             nextStep(model, card),
           ).setKey("end")
         )
@@ -372,7 +392,7 @@ object PageView {
     val attributes = written(card.language, card.from :: card.to.toList.map(_.name))
     val year       = p((cls := "letter-year") :: attributes)(text(card.language.calendar.titleOf(card.year)))
     val message    = MessageLayout.partsOf(card).map {
-      case (role, line) => p((cls := letterClass(role)) :: attributes)(text(line))
+      case (role, pieces) => p((cls := letterClass(role)) :: attributes)(textOf(pieces))
     }
     tag("main")(cls := "letter", attribute("lang", site.language.code))(
       h1(id := Ids.LetterTitle, cls := "sr", attribute("tabindex", "-1"))(text(Texts.headingFor(site.texts, card))),

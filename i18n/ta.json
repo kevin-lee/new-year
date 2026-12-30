@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "ta",
+  "englishName": "Tamil",
+  "nativeName": "தமிழ்",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "அன்புள்ள {name},",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "மதிப்பிற்குரிய {name},",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "புத்தாண்டு வாழ்த்துகள்!",
+    "newYearTall": "புத்தாண்டு|வாழ்த்துகள்!",
+    "wish": "இன்றைய நலம் நாளை மகிழ்ச்சி தரட்டும்,|புத்தாண்டின் ஒவ்வொரு நாளும்|இதமான நம்பிக்கையால் நிறையட்டும்.",
+    "wishTall": "இன்றைய நலம்|நாளை மகிழ்ச்சி தரட்டும்,|புத்தாண்டின் ஒவ்வொரு நாளும்|இதமான நம்பிக்கையால்|நிறையட்டும்.",
+    "signature": "நல்வாழ்த்துகளுடன், {sender}"
+  },
+  "places": {
+    "sydney": "சிட்னி, ஆஸ்திரேலியா",
+    "seoul": "சியோல், தென் கொரியா",
+    "london": "லண்டன், ஐக்கிய இராச்சியம்"
+  },
+  "calendar": {
+    "december": "டிசம்பர் {year}",
+    "january": "ஜனவரி {year}",
+    "sunday": "ஞாயிற்றுக்கிழமை",
+    "monday": "திங்கட்கிழமை",
+    "tuesday": "செவ்வாய்க்கிழமை",
+    "wednesday": "புதன்கிழமை",
+    "thursday": "வியாழக்கிழமை",
+    "friday": "வெள்ளிக்கிழமை",
+    "saturday": "சனிக்கிழமை",
+    "redSheepYear": "{year}, சிவப்புச் செம்மறியாட்டின் ஆண்டு"
+  },
+  "buttons": {
+    "tap": "ராக்கெட்டைத் தட்டுங்கள்",
+    "skip": "தவிர்க்கவும்",
+    "again": "மீண்டும் பாருங்கள்",
+    "sendYourOwn": "நீங்களும் அனுப்புங்கள்"
+  },
+  "backTranslation": {
+    "newYear": "New Year wishes!",
+    "wish": "May today's well-being give happiness tomorrow, and may every day of the new year be filled with warm, comforting hope.",
+    "signature": "With good wishes, {sender}",
+    "redSheepYear": "{year}, year of the red sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "You send too"
+  },
+  "confidence": "high",
+  "notes": ""
+}

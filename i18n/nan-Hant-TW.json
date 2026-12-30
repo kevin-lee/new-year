@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "code": "nan-Hant-TW",
+  "englishName": "Taiwanese Hokkien (Traditional Chinese)",
+  "nativeName": "臺灣台語",
+  "message": {
+    "greetings": [
+      {
+        "id": "hello",
+        "text": "{name}，你好！",
+        "use": "General greeting"
+      },
+      {
+        "id": "dear",
+        "text": "親愛的{name}：",
+        "use": "Warm and affectionate"
+      },
+      {
+        "id": "respectful",
+        "text": "敬愛的{name}：",
+        "use": "Respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name}：",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "新年快樂！",
+    "newYearTall": "新年快樂！",
+    "wish": "願今仔日身體勇健，明仔載就會歡喜。|願新年逐工攏有溫暖的向望。",
+    "wishTall": "願今仔日身體勇健，|明仔載就會歡喜。|願新年逐工攏有|溫暖的向望。",
+    "signature": "{sender}"
+  },
+  "places": {
+    "sydney": "澳洲雪梨",
+    "seoul": "韓國首爾",
+    "london": "英國倫敦"
+  },
+  "calendar": {
+    "december": "{year}年12月",
+    "january": "{year}年1月",
+    "sunday": "禮拜日",
+    "monday": "禮拜一",
+    "tuesday": "禮拜二",
+    "wednesday": "禮拜三",
+    "thursday": "禮拜四",
+    "friday": "禮拜五",
+    "saturday": "禮拜六",
+    "redSheepYear": "{year} 丁未羊年"
+  },
+  "buttons": {
+    "tap": "揤一下火箭",
+    "skip": "跳過",
+    "again": "閣看一擺",
+    "sendYourOwn": "我嘛欲寄一張"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May the body be healthy today, and tomorrow will be joyful. May every day of the new year have warm hope.",
+    "signature": "{sender}",
+    "redSheepYear": "{year}, Dingwei Year of the Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "I also want to send one"
+  },
+  "confidence": "low",
+  "notes": "Written Taiwanese with the characters of the Ministry of Education. `丁未羊年` is the traditional name of the year. The text does not say `紅羊`, because `赤馬紅羊劫` is an old word for a disaster."
+}

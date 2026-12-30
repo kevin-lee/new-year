@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "code": "fr",
+  "englishName": "French",
+  "nativeName": "Français",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "À {name},",
+        "use": "General, gender-neutral dedication"
+      },
+      {
+        "id": "dear-f",
+        "text": "Chère {name},",
+        "use": "Warm, feminine"
+      },
+      {
+        "id": "dear-m",
+        "text": "Cher {name},",
+        "use": "Warm, masculine"
+      },
+      {
+        "id": "hello",
+        "text": "Bonjour {name},",
+        "use": "Polite, gender-neutral"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Bonne année !",
+    "newYearTall": "Bonne|année !",
+    "wish": "Que la santé d’aujourd’hui mène au bonheur de demain,|et que chaque nouveau jour de l’année à venir|s’emplisse d’un doux espoir.",
+    "wishTall": "Que la santé d’aujourd’hui|mène au bonheur de demain,|et que chaque nouveau jour|de l’année à venir|s’emplisse d’un doux espoir.",
+    "signature": "Meilleurs vœux, {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australie",
+    "seoul": "Séoul, Corée du Sud",
+    "london": "Londres, Royaume-Uni"
+  },
+  "calendar": {
+    "december": "Décembre {year}",
+    "january": "Janvier {year}",
+    "sunday": "Dimanche",
+    "monday": "Lundi",
+    "tuesday": "Mardi",
+    "wednesday": "Mercredi",
+    "thursday": "Jeudi",
+    "friday": "Vendredi",
+    "saturday": "Samedi",
+    "redSheepYear": "{year}, année du mouton rouge"
+  },
+  "buttons": {
+    "tap": "Touchez la fusée",
+    "skip": "Passer",
+    "again": "Revoir",
+    "sendYourOwn": "Envoyer ma propre carte"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's health lead to tomorrow's happiness, and may every new day of the coming year be filled with gentle/warm hope.",
+    "signature": "Best wishes, {sender}",
+    "redSheepYear": "{year}, year of the red sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send my own card"
+  },
+  "confidence": "high",
+  "notes": "The space before the `!` is a no-break space."
+}

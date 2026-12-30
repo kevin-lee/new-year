@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "hy",
+  "englishName": "Armenian",
+  "nativeName": "Հայերեն",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "Սիրելի՛ {name},",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "Հարգելի՛ {name},",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Շնորհավո՛ր Նոր տարի",
+    "newYearTall": "Շնորհավո՛ր|Նոր տարի",
+    "wish": "Թող այսօրվա առողջությունը|երջանիկ վաղվա օր բերի,|իսկ տարվա ամեն նոր օրը լցվի ջերմ հույսով։",
+    "wishTall": "Թող այսօրվա առողջությունը|երջանիկ վաղվա օր բերի,|իսկ տարվա ամեն նոր օրը|լցվի ջերմ հույսով։",
+    "signature": "{sender}"
+  },
+  "places": {
+    "sydney": "Սիդնեյ, Ավստրալիա",
+    "seoul": "Սեուլ, Հարավային Կորեա",
+    "london": "Լոնդոն, Մեծ Բրիտանիա"
+  },
+  "calendar": {
+    "december": "Դեկտեմբեր {year}",
+    "january": "Հունվար {year}",
+    "sunday": "Կիրակի",
+    "monday": "Երկուշաբթի",
+    "tuesday": "Երեքշաբթի",
+    "wednesday": "Չորեքշաբթի",
+    "thursday": "Հինգշաբթի",
+    "friday": "Ուրբաթ",
+    "saturday": "Շաբաթ",
+    "redSheepYear": "{year}, Կարմիր ոչխարի տարի"
+  },
+  "buttons": {
+    "tap": "Հպվեք հրթիռին",
+    "skip": "Բաց թողնել",
+    "again": "Կրկին դիտել",
+    "sendYourOwn": "Ուղարկել բացիկ"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's health bring a happy tomorrow, and may every new day of the year be filled with warm hope.",
+    "signature": "{sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Touch the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a greeting card"
+  },
+  "confidence": "medium",
+  "notes": "Eastern Armenian."
+}

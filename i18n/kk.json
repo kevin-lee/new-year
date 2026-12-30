@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "kk",
+  "englishName": "Kazakh",
+  "nativeName": "Қазақ тілі",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "Құрметті {name}!",
+        "use": "General and respectful"
+      },
+      {
+        "id": "hello",
+        "text": "Сәлеметсіз бе, {name}!",
+        "use": "Polite general greeting"
+      },
+      {
+        "id": "name",
+        "text": "{name}!",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Жаңа жыл құтты болсын!",
+    "newYearTall": "Жаңа жыл|құтты болсын!",
+    "wish": "Бүгінгі денсаулық ертеңгі бақытқа ұлассын,|жаңа жылдың әр күні|жүрекке жылу берер үмітке толсын.",
+    "wishTall": "Бүгінгі денсаулық|ертеңгі бақытқа ұлассын,|жаңа жылдың әр күні|жүрекке жылу берер|үмітке толсын.",
+    "signature": "Ізгі тілекпен, {sender}"
+  },
+  "places": {
+    "sydney": "Сидней, Аустралия",
+    "seoul": "Сеул, Оңтүстік Корея",
+    "london": "Лондон, Ұлыбритания"
+  },
+  "calendar": {
+    "december": "Желтоқсан {year}",
+    "january": "Қаңтар {year}",
+    "sunday": "Жексенбі",
+    "monday": "Дүйсенбі",
+    "tuesday": "Сейсенбі",
+    "wednesday": "Сәрсенбі",
+    "thursday": "Бейсенбі",
+    "friday": "Жұма",
+    "saturday": "Сенбі",
+    "redSheepYear": "{year}, қызыл қой жылы"
+  },
+  "buttons": {
+    "tap": "Зымыранды түртіңіз",
+    "skip": "Өткізіп жіберу",
+    "again": "Қайта көру",
+    "sendYourOwn": "Сіз де жіберіңіз"
+  },
+  "backTranslation": {
+    "newYear": "May the new year be blessed!",
+    "wish": "May today's health lead into tomorrow's happiness, and may each day of the new year fill with hope that gives warmth to the heart.",
+    "signature": "With kind wishes, {sender}",
+    "redSheepYear": "{year}, year of the red sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "You send one too"
+  },
+  "confidence": "medium",
+  "notes": ""
+}

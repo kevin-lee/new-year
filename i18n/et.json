@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "et",
+  "englishName": "Estonian",
+  "nativeName": "Eesti keel",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "Kallis {name}!",
+        "use": "General, warm and gender-neutral"
+      },
+      {
+        "id": "respectful",
+        "text": "Lugupeetud {name}!",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name}!",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Head uut aastat!",
+    "newYearTall": "Head|uut aastat!",
+    "wish": "Toogu tänane tervis homset õnne|ja olgu uue aasta iga päev|täis sooja lootust.",
+    "wishTall": "Toogu tänane tervis|homset õnne|ja olgu uue aasta iga päev|täis sooja lootust.",
+    "signature": "Tervitades {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Austraalia",
+    "seoul": "Soul, Lõuna-Korea",
+    "london": "London, Ühendkuningriik"
+  },
+  "calendar": {
+    "december": "Detsember {year}",
+    "january": "Jaanuar {year}",
+    "sunday": "Pühapäev",
+    "monday": "Esmaspäev",
+    "tuesday": "Teisipäev",
+    "wednesday": "Kolmapäev",
+    "thursday": "Neljapäev",
+    "friday": "Reede",
+    "saturday": "Laupäev",
+    "redSheepYear": "{year}, punase lamba aasta"
+  },
+  "buttons": {
+    "tap": "Puuduta raketti",
+    "skip": "Jäta vahele",
+    "again": "Vaata uuesti",
+    "sendYourOwn": "Saada oma kaart"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's health bring tomorrow's happiness, and may every day of the new year be full of warm hope.",
+    "signature": "With greetings {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own card"
+  },
+  "confidence": "high",
+  "notes": ""
+}

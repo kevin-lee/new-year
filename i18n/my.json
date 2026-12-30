@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "my",
+  "englishName": "Burmese",
+  "nativeName": "မြန်မာဘာသာ",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "{name} သို့",
+        "use": "General and polite"
+      },
+      {
+        "id": "dear",
+        "text": "ချစ်ခင်ရသော {name}",
+        "use": "Warm and familiar"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "ပျော်ရွှင်ဖွယ် နှစ်သစ်ဖြစ်ပါစေ။",
+    "newYearTall": "ပျော်ရွှင်ဖွယ် |နှစ်သစ်ဖြစ်ပါစေ။",
+    "wish": "ယနေ့၏ ကျန်းမာခြင်းသည် နက်ဖြန်၏ ပျော်ရွှင်ခြင်းကို ဆောင်ကြဉ်းပါစေ။ |နှစ်သစ်၏ နေ့ရက်တိုင်း |နွေးထွေးသော မျှော်လင့်ချက်များဖြင့် ပြည့်နှက်နေပါစေ။",
+    "wishTall": "ယနေ့၏ ကျန်းမာခြင်းသည် |နက်ဖြန်၏ ပျော်ရွှင်ခြင်းကို ဆောင်ကြဉ်းပါစေ။ |နှစ်သစ်၏ နေ့ရက်တိုင်း |နွေးထွေးသော မျှော်လင့်ချက်များဖြင့် |ပြည့်နှက်နေပါစေ။",
+    "signature": "{sender} မှ"
+  },
+  "places": {
+    "sydney": "ဆစ်ဒနီ၊ ဩစတြေးလျ",
+    "seoul": "ဆိုးလ်၊ တောင်ကိုရီးယား",
+    "london": "လန်ဒန်၊ ဗြိတိန်"
+  },
+  "calendar": {
+    "december": "ဒီဇင်ဘာ {year}",
+    "january": "ဇန်နဝါရီ {year}",
+    "sunday": "တနင်္ဂနွေ",
+    "monday": "တနင်္လာ",
+    "tuesday": "အင်္ဂါ",
+    "wednesday": "ဗုဒ္ဓဟူး",
+    "thursday": "ကြာသပတေး",
+    "friday": "သောကြာ",
+    "saturday": "စနေ",
+    "redSheepYear": "{year}၊ အနီရောင်သိုးနှစ်"
+  },
+  "buttons": {
+    "tap": "ဒုံးပျံကို နှိပ်ပါ",
+    "skip": "ကျော်ရန်",
+    "again": "ပြန်ကြည့်ရန်",
+    "sendYourOwn": "ကတ်ပို့ရန်"
+  },
+  "backTranslation": {
+    "newYear": "May the new year be joyful.",
+    "wish": "May today's good health bring tomorrow's happiness. May every day of the new year be filled with warm hopes.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "To send a card"
+  },
+  "confidence": "medium",
+  "notes": ""
+}

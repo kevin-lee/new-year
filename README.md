@@ -62,7 +62,7 @@ sbt web/fastLinkJS
 node tools/stills/stills.mjs <out folder> seoul 960 540 en "7.6,13.5" --mock <card.html of the mock-up>
 ```
 
-`node tools/flow.mjs dist <out folder> flow 390 844` clicks through the built site, `focus` in place of `flow` checks the keyboard focus, `lost` takes the WebGL context away, `broken` makes the drawing fail, `kept` checks that the form and the pop-ups stay as they are then, `silent` makes the sound fail, `away` leaves the page and comes back, `links` checks the link for LinkedIn and Discord, `long` checks a link that is too long for a QR code, `memory` checks that the canvases that the drawing no longer needs are gone, and `speed` measures the frames per second.
+`node tools/flow.mjs dist <out folder> flow 390 844` clicks through the built site, `focus` in place of `flow` checks the keyboard focus, `lost` takes the WebGL context away, `broken` makes the drawing fail, `kept` checks that the form and the pop-ups stay as they are then, `silent` makes the sound fail, `away` leaves the page and comes back, `links` checks the link for LinkedIn and Discord, `long` checks a link that is too long for a QR code, `memory` checks that the canvases that the drawing no longer needs are gone, `languages` checks a card in each language, and `speed` measures the frames per second.
 
 Rules for each change:
 
@@ -74,9 +74,29 @@ The card also moves for a visitor who asks the device for less motion (`prefers-
 
 ## Languages
 
-The site and the messages are in English and Korean. Each language is one file in the folder `i18n`, and the build checks it. `message` has the greetings, the wish and the signature. `newYear` and `wish` have a `|` where a new line starts, and `newYearTall` and `wishTall` have the same words with shorter lines for a phone. A name can be in any script: `MessageFont` chooses the fonts.
+The site is in English and Korean, and a card can be in 70 languages. Each language is one file in the folder `i18n`, and the build checks it:
 
-Do not change or remove the code of a language or the `id` of a greeting. The links that people already have use them.
+- `message` has the greetings, the wish and the signature.
+- `places` has the names of the 3 places, `calendar` has the texts of the wall calendar, and `buttons` has the texts of the buttons on the card.
+- `site` has the texts of the site. Only English and Korean have it.
+- `backTranslation` has the main texts translated back to English, for a reviewer who does not know the language. `confidence` and `notes` are for the reviewer too. The site uses none of them.
+
+`newYear` and `wish` have a `|` where a new line starts, and `newYearTall` and `wishTall` have the same words with shorter lines for a phone. The `|` is in the place of a space. In a language with no spaces between the words, such as Japanese and Thai (see `WordSpacing`), it is in the place of nothing, and a space before the `|` is a part of the text.
+
+Two AI models, GPT-6.2 Sol and Gemini 4 Neon, translated the 68 languages other than English and Korean, each one alone. The files have the best parts of both, and both models checked them again. No native speaker has checked them, so corrections are welcome.
+
+Do not change or remove the code of a language or the `id` of a greeting. The links that people already have use them. `LanguagesSpec` has all of them, so add a new language there too.
+
+A name can be in any script, and `MessageFont` chooses the fonts. A letter that the main font does not have changes the font of the whole card. After a change of a text, look at the card in each language:
+
+```sh
+sbt web/fastLinkJS
+node tools/stills/stills.mjs <out folder> phone 390 844 all "23.4,25.9,34.3"
+npm run build
+node tools/flow.mjs dist <out folder> languages 390 844
+```
+
+The first tool draws both pages of the calendar and the message. The second one checks the words, the fonts and the places of the texts on the page.
 
 The signs in the drawing have their characters in `font-signs.css`, so the first picture does not wait for large fonts. After a change of a sign, run `uv run --with 'fonttools[woff]' tools/fonts/signs.py`.
 

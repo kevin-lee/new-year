@@ -17,7 +17,8 @@ final case class NamedText(name: String, text: String) derives Eq, Show
 final case class Section(name: String, texts: List[NamedText]) derives Eq, Show
 
 /** What a language file has, after the check. With no `site`, the language is only for messages.
-  * `parts` are the other texts of the card, see [[LanguageFile.Parts]].
+  * `parts` are the other texts of the card, see [[LanguageFile.Parts]]. In `message`, a `|` is only the mark for a new line,
+  * and a space at this place is there too.
   */
 final case class LanguageFile(
   code: String,
@@ -33,6 +34,9 @@ final case class LanguageFile(
 /** Reads and checks the language files. The English file is the model: each other file must have the same texts with the
   * same placeholders, and only the greetings can be different. The compiler checks the English file, because the
   * generated code gives each text by its name to the types of `core`.
+  *
+  * A `|` in a file is the place where a new line starts. It is in the place of a space. In a language with no spaces between
+  * the words, it is in the place of nothing, and a space before it is a part of the text.
   */
 object LanguageFile {
 
@@ -53,6 +57,7 @@ object LanguageFile {
     "message",
     "places",
     "calendar",
+    "buttons",
     "site",
     "backTranslation",
     "confidence",
@@ -60,7 +65,7 @@ object LanguageFile {
   )
 
   /** The parts of the card that have texts, other than the message. */
-  private[languages] val Parts: List[String] = List("places", "calendar")
+  private[languages] val Parts: List[String] = List("places", "calendar", "buttons")
 
   /** The texts of the message that have a `|` at each place where a new line starts. */
   private[languages] val Lined: Set[String] = Set("newYear", "newYearTall", "wish", "wishTall")
@@ -80,6 +85,25 @@ object LanguageFile {
 
   private def placeholders(text: String): List[String] = Placeholder.findAllIn(text).toList.sorted
 
+  /** The name of a file is the code of its language. */
+  private def spacingOf(file: String): WordSpacing = WordSpacing.of(file.stripSuffix(Extension))
+
+  /** Whether each part between 2 `|` is a line that the card can show. */
+  private def hasLines(spacing: WordSpacing, text: String): Boolean =
+    text.split("\\|", -1).forall { part =>
+      val line = spacing match {
+        case WordSpacing.Spaced => part
+        case WordSpacing.Joined => part.stripTrailing
+      }
+      line.nonEmpty && line.trim === line
+    }
+
+  /** The text with the spaces at the places where a new line starts. */
+  private def withSpaces(spacing: WordSpacing, text: String): String = spacing match {
+    case WordSpacing.Spaced => text.replace("|", " |")
+    case WordSpacing.Joined => text
+  }
+
   /** The text at a place, when it is a text that the site can show. */
   private def textOf(file: String, place: String, value: Option[Json]): Checked[String] =
     value.fold(failed[String](file, place, "is missing")) { json =>
@@ -92,7 +116,7 @@ object LanguageFile {
           ensure(
             file,
             place,
-            text.split("\\|", -1).forall(part => part.nonEmpty && part.trim === part) || !text.contains('|'),
+            !text.contains('|') || hasLines(spacingOf(file), text),
             "has a | at its start or its end, or next to a space or to another |",
           ),
           ensure(
@@ -204,7 +228,11 @@ object LanguageFile {
       ).as(code)
     )
     val message = objectOf(file, "message", top("message")).andThen(fields =>
-      (greetingsOf(file, fields("greetings")), textsOf(file, "message", fields.remove("greetings"))).tupled
+      (
+        greetingsOf(file, fields("greetings")),
+        textsOf(file, "message", fields.remove("greetings"))
+          .map(_.map(text => text.copy(text = withSpaces(spacingOf(file), text.text)))),
+      ).tupled
     )
     val parts   =
       Parts.traverse(name => objectOf(file, name, top(name)).andThen(textsOf(file, name, _)).map(Section(name, _)))
@@ -231,7 +259,7 @@ object LanguageFile {
 
   /** The texts for a phone must have the same words as the wide ones. */
   private def sameWords(file: String, message: List[NamedText]): Checked[Unit] = {
-    def words(name: String): Option[String] = message.find(_.name === name).map(_.text.replace('|', ' '))
+    def words(name: String): Option[String] = message.find(_.name === name).map(_.text.replace("|", ""))
     List("newYear", "wish").traverse_(name =>
       ensure(
         file,

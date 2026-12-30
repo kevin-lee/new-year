@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "uz-Latn",
+  "englishName": "Uzbek (Latin)",
+  "nativeName": "Oʻzbek tili",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "Hurmatli {name}!",
+        "use": "General and respectful"
+      },
+      {
+        "id": "warm",
+        "text": "Aziz {name}!",
+        "use": "Warm and familiar"
+      },
+      {
+        "id": "name",
+        "text": "{name}!",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Yangi yilingiz muborak!",
+    "newYearTall": "Yangi yilingiz|muborak!",
+    "wish": "Bugungi sogʻliq ertangi baxtga yoʻl ochsin,|yangi yilning har bir kuni|iliq umidlarga toʻlsin.",
+    "wishTall": "Bugungi sogʻliq|ertangi baxtga yoʻl ochsin,|yangi yilning har bir kuni|iliq umidlarga toʻlsin.",
+    "signature": "Ezgu tilaklar bilan, {sender}"
+  },
+  "places": {
+    "sydney": "Sidney, Avstraliya",
+    "seoul": "Seul, Janubiy Koreya",
+    "london": "London, Buyuk Britaniya"
+  },
+  "calendar": {
+    "december": "Dekabr {year}",
+    "january": "Yanvar {year}",
+    "sunday": "Yakshanba",
+    "monday": "Dushanba",
+    "tuesday": "Seshanba",
+    "wednesday": "Chorshanba",
+    "thursday": "Payshanba",
+    "friday": "Juma",
+    "saturday": "Shanba",
+    "redSheepYear": "{year}, qizil qoʻy yili"
+  },
+  "buttons": {
+    "tap": "Raketani bosing",
+    "skip": "Oʻtkazib yuborish",
+    "again": "Qayta koʻrish",
+    "sendYourOwn": "Siz ham yuboring"
+  },
+  "backTranslation": {
+    "newYear": "May your new year be blessed!",
+    "wish": "May today's health open the way to tomorrow's happiness, and may every single day of the new year be filled with warm hopes.",
+    "signature": "With good wishes, {sender}",
+    "redSheepYear": "{year}, year of the red sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send one too"
+  },
+  "confidence": "medium",
+  "notes": ""
+}

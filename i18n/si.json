@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "si",
+  "englishName": "Sinhala",
+  "nativeName": "සිංහල",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "ආදරණීය {name},",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "ගරු {name},",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "සුබ නව වසරක් වේවා!",
+    "newYearTall": "සුබ නව වසරක්|වේවා!",
+    "wish": "අද ලබන නිරෝගී සුවයෙන් හෙට සතුට උදා වේවා,|නව වසරේ සෑම දිනක්ම|උණුසුම් බලාපොරොත්තුවලින් පිරේවා.",
+    "wishTall": "අද ලබන නිරෝගී සුවයෙන්|හෙට සතුට උදා වේවා,|නව වසරේ සෑම දිනක්ම|උණුසුම් බලාපොරොත්තුවලින්|පිරේවා.",
+    "signature": "සුබ පැතුම් සමඟ, {sender}"
+  },
+  "places": {
+    "sydney": "සිඩ්නි, ඕස්ට්‍රේලියාව",
+    "seoul": "සෝල්, දකුණු කොරියාව",
+    "london": "ලන්ඩන්, එක්සත් රාජධානිය"
+  },
+  "calendar": {
+    "december": "දෙසැම්බර් {year}",
+    "january": "ජනවාරි {year}",
+    "sunday": "ඉරිදා",
+    "monday": "සඳුදා",
+    "tuesday": "අඟහරුවාදා",
+    "wednesday": "බදාදා",
+    "thursday": "බ්‍රහස්පතින්දා",
+    "friday": "සිකුරාදා",
+    "saturday": "සෙනසුරාදා",
+    "redSheepYear": "{year}, රතු බැටළුවාගේ වසර"
+  },
+  "buttons": {
+    "tap": "රොකට්ටුව මත තට්ටු කරන්න",
+    "skip": "මඟ හරින්න",
+    "again": "නැවත නරඹන්න",
+    "sendYourOwn": "ඔබත් යවන්න"
+  },
+  "backTranslation": {
+    "newYear": "May it be a happy New Year!",
+    "wish": "May the good health of today bring joy tomorrow, and may every day of the new year be filled with warm hopes.",
+    "signature": "With best wishes, {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap on the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "You send too"
+  },
+  "confidence": "medium",
+  "notes": ""
+}

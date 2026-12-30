@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "ms",
+  "englishName": "Malay",
+  "nativeName": "Bahasa Melayu",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "Buat {name},",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "Kepada {name},",
+        "use": "Neutral and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Selamat Tahun Baharu!",
+    "newYearTall": "Selamat|Tahun Baharu!",
+    "wish": "Semoga kesihatan hari ini membawa bahagia esok,|dan setiap hari dalam tahun baharu|dipenuhi kehangatan harapan.",
+    "wishTall": "Semoga kesihatan hari ini|membawa bahagia esok,|dan setiap hari|dalam tahun baharu|dipenuhi kehangatan harapan.",
+    "signature": "Daripada {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australia",
+    "seoul": "Seoul, Korea Selatan",
+    "london": "London, United Kingdom"
+  },
+  "calendar": {
+    "december": "Disember {year}",
+    "january": "Januari {year}",
+    "sunday": "Ahad",
+    "monday": "Isnin",
+    "tuesday": "Selasa",
+    "wednesday": "Rabu",
+    "thursday": "Khamis",
+    "friday": "Jumaat",
+    "saturday": "Sabtu",
+    "redSheepYear": "{year}, Tahun Biri-biri Merah"
+  },
+  "buttons": {
+    "tap": "Sentuh roket",
+    "skip": "Langkau",
+    "again": "Tonton semula",
+    "sendYourOwn": "Hantar kad juga"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's health bring happiness tomorrow, and may every day in the new year be filled with the warmth of hope.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Touch the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a card too"
+  },
+  "confidence": "high",
+  "notes": "The zodiac animal is often a goat (`kambing`) in Malaysia. The picture shows a sheep, so the text has `biri-biri`."
+}

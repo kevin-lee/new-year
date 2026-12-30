@@ -15,6 +15,9 @@ object LanguageFileSpec extends Properties {
     example("the English file must be there with the texts of the site", needsEnglish),
     example("the parts of the card have the same texts as in English", parts),
     example("the lines for a phone have the same words", sameWords),
+    example("a new line is in the place of a space, but not in a language with no spaces between the words", newLines),
+    example("a language with no spaces between the words can have a space before a new line, and not after it", spaces),
+    example("each language needs its texts for the buttons", buttons),
   )
 
   private val greetings: String =
@@ -24,7 +27,7 @@ object LanguageFileSpec extends Properties {
     s"""{ "greetings": $greetings, "wish": "Be|warm.", "wishTall": "Be|warm.", "signature": "{sender}" }"""
 
   private val rest: String =
-    """"places": { "seoul": "Seoul" }, "calendar": { "january": "January {year}" }"""
+    """"places": { "seoul": "Seoul" }, "calendar": { "january": "January {year}" }, "buttons": { "skip": "Skip" }"""
 
   private val site: String = """{ "form": { "title": "Send", "ready": "For {name}" } }"""
 
@@ -162,4 +165,59 @@ object LanguageFileSpec extends Properties {
   def sameWords: Result =
     korean(content("ko", message.replace("\"wishTall\": \"Be|warm.\"", "\"wishTall\": \"Be|cold.\""), rest, "")) ====
       List("ko.json: message.wishTall does not have the same words as message.wish")
+
+  /** A language file with this wish. */
+  private def withWish(code: String, wish: String, wishTall: String): (String, String) = {
+    val texts =
+      s"""{ "greetings": $greetings, "wish": "$wish", "wishTall": "$wishTall", "signature": "{sender}" }"""
+    s"$code.json" -> content(code, texts, rest, "")
+  }
+
+  /** The wish in the result, or the errors. */
+  private def wishOf(code: String, wish: String, wishTall: String): Either[List[String], List[String]] =
+    LanguageFile
+      .readAll(List(english, withWish(code, wish, wishTall)))
+      .toEither
+      .bimap(
+        _.toList.map(LanguageError.message),
+        _.toList.filter(_.code === code).flatMap(_.message).filter(_.name.startsWith("wish")).map(_.text),
+      )
+
+  def newLines: Result = Result.all(
+    List(
+      wishOf("ko", "a|b c", "a|b|c") ==== Right(List("a |b c", "a |b |c")),
+      wishOf("ja", "今日が|明日へ", "今|日が|明日へ") ==== Right(List("今日が|明日へ", "今|日が|明日へ")),
+      wishOf("ko", "今日が|明日へ", "今|日が|明日へ") ====
+        Left(List("ko.json: message.wishTall does not have the same words as message.wish")),
+      // The first part of the code tells the language.
+      Result.all(
+        List("zh-Hans", "zh-Hant-TW", "yue-Hant-HK", "nan-Hant-TW", "th", "lo", "km", "my").map(code =>
+          (wishOf(code, "a|b", "ab") ==== Right(List("a|b", "ab"))).log(code)
+        )
+      ),
+    )
+  )
+
+  def spaces: Result = {
+    val problem = "has a | at its start or its end, or next to a space or to another |"
+    Result.all(
+      List(
+        wishOf("th", "วันนี้ |และ", "วัน|นี้ |และ") ==== Right(List("วันนี้ |และ", "วัน|นี้ |และ")),
+        // The space is a part of the text, so both texts need it.
+        wishOf("th", "วันนี้ |และ", "วันนี้|และ") ====
+          Left(List("th.json: message.wishTall does not have the same words as message.wish")),
+      ) ++ List("a| b", "a | b", "|a", "a|", "a||b", "a| |b").map(wish =>
+        wishOf("th", wish, "ab") ==== Left(List("th.json: message.wish " + problem))
+      )
+    )
+  }
+
+  def buttons: Result = Result.all(
+    List(
+      korean(content("ko", message, rest.replace("skip", "tap"), "")) ====
+        List("ko.json: buttons.skip is missing", "ko.json: buttons.tap is not a text of en.json"),
+      korean(content("ko", message, rest.replace("\"buttons\"", "\"button\""), "")) ====
+        List("ko.json: button is not a field of the format", "ko.json: buttons is missing"),
+    )
+  )
 }

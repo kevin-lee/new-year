@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "code": "hr",
+  "englishName": "Croatian",
+  "nativeName": "Hrvatski",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "Za: {name}",
+        "use": "General dedication with the name as a label"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Sretna nova godina!",
+    "newYearTall": "Sretna|nova godina!",
+    "wish": "Neka zdravlje danas vodi u sretno sutra,|a svaki dan nove godine|neka ispuni topla nada.",
+    "wishTall": "Neka zdravlje danas|vodi u sretno sutra,|a svaki dan nove godine|neka ispuni topla nada.",
+    "signature": "Uz najbolje želje, {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australija",
+    "seoul": "Seul, Južna Koreja",
+    "london": "London, Ujedinjeno Kraljevstvo"
+  },
+  "calendar": {
+    "december": "Prosinac {year}.",
+    "january": "Siječanj {year}.",
+    "sunday": "Nedjelja",
+    "monday": "Ponedjeljak",
+    "tuesday": "Utorak",
+    "wednesday": "Srijeda",
+    "thursday": "Četvrtak",
+    "friday": "Petak",
+    "saturday": "Subota",
+    "redSheepYear": "{year}. – godina crvene ovce"
+  },
+  "buttons": {
+    "tap": "Dodirnite raketu",
+    "skip": "Preskoči",
+    "again": "Pogledaj ponovno",
+    "sendYourOwn": "Pošalji čestitku"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May health today lead into a happy tomorrow, and may warm hope fill every day of the new year.",
+    "signature": "With the best wishes, {sender}",
+    "redSheepYear": "{year} – Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a greeting card"
+  },
+  "confidence": "high",
+  "notes": "`Za:` keeps the name in its basic form. A direct address needs another form of the name."
+}

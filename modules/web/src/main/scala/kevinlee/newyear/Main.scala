@@ -97,7 +97,7 @@ object Main extends TyrianIOApp[Msg, Model] {
       // The picture shows at once. When the fonts are there, it measures the letters again.
       val year = card.fold(CardYear.Latest)(_.year)
       quiet(
-        CardPlayer.show(CardContent(language, year, card)) *>
+        CardPlayer.show(CardContent.of(language, year, card)) *>
           FontService.loadFor(language, card) *>
           CardPlayer.fontsReady
       )

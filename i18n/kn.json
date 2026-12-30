@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "kn",
+  "englishName": "Kannada",
+  "nativeName": "ಕನ್ನಡ",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "ಪ್ರಿಯ {name},",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "ಗೌರವಾನ್ವಿತ {name},",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "ಹೊಸ ವರ್ಷದ ಶುಭಾಶಯಗಳು!",
+    "newYearTall": "ಹೊಸ ವರ್ಷದ|ಶುಭಾಶಯಗಳು!",
+    "wish": "ಇಂದಿನ ಆರೋಗ್ಯ ನಾಳಿನ ಸಂತಸಕ್ಕೆ ದಾರಿಯಾಗಲಿ,|ಹೊಸ ವರ್ಷದ ಪ್ರತಿ ದಿನವೂ|ಬೆಚ್ಚನೆಯ ಭರವಸೆಯಿಂದ ತುಂಬಿರಲಿ.",
+    "wishTall": "ಇಂದಿನ ಆರೋಗ್ಯ|ನಾಳಿನ ಸಂತಸಕ್ಕೆ ದಾರಿಯಾಗಲಿ,|ಹೊಸ ವರ್ಷದ ಪ್ರತಿ ದಿನವೂ|ಬೆಚ್ಚನೆಯ ಭರವಸೆಯಿಂದ|ತುಂಬಿರಲಿ.",
+    "signature": "ಇಂತಿ, {sender}"
+  },
+  "places": {
+    "sydney": "ಸಿಡ್ನಿ, ಆಸ್ಟ್ರೇಲಿಯಾ",
+    "seoul": "ಸಿಯೋಲ್, ದಕ್ಷಿಣ ಕೊರಿಯಾ",
+    "london": "ಲಂಡನ್, ಯುನೈಟೆಡ್ ಕಿಂಗ್‌ಡಮ್"
+  },
+  "calendar": {
+    "december": "ಡಿಸೆಂಬರ್ {year}",
+    "january": "ಜನವರಿ {year}",
+    "sunday": "ಭಾನುವಾರ",
+    "monday": "ಸೋಮವಾರ",
+    "tuesday": "ಮಂಗಳವಾರ",
+    "wednesday": "ಬುಧವಾರ",
+    "thursday": "ಗುರುವಾರ",
+    "friday": "ಶುಕ್ರವಾರ",
+    "saturday": "ಶನಿವಾರ",
+    "redSheepYear": "{year}, ಕೆಂಪು ಕುರಿಯ ವರ್ಷ"
+  },
+  "buttons": {
+    "tap": "ರಾಕೆಟ್ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ",
+    "skip": "ಬಿಟ್ಟುಬಿಡಿ",
+    "again": "ಮತ್ತೆ ನೋಡಿ",
+    "sendYourOwn": "ನೀವೂ ಕಳುಹಿಸಿ"
+  },
+  "backTranslation": {
+    "newYear": "Best wishes of the New Year!",
+    "wish": "May today's health be the path to tomorrow's joy, and may every day of the new year be filled with warm hope.",
+    "signature": "Yours, {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap on the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "You send too"
+  },
+  "confidence": "medium",
+  "notes": ""
+}

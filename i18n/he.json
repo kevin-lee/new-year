@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "code": "he",
+  "englishName": "Hebrew",
+  "nativeName": "עברית",
+  "message": {
+    "greetings": [
+      {
+        "id": "hello",
+        "text": "שלום {name},",
+        "use": "General and gender-neutral"
+      },
+      {
+        "id": "dear-f",
+        "text": "{name} היקרה,",
+        "use": "Warm, feminine"
+      },
+      {
+        "id": "dear-m",
+        "text": "{name} היקר,",
+        "use": "Warm, masculine"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "שנה אזרחית טובה!",
+    "newYearTall": "שנה אזרחית|טובה!",
+    "wish": "שהבריאות של היום תוביל למחר מאושר,|ושכל יום בשנה החדשה|יתמלא בחום ובתקווה.",
+    "wishTall": "שהבריאות של היום|תוביל למחר מאושר,|ושכל יום בשנה החדשה|יתמלא בחום ובתקווה.",
+    "signature": "מאת {sender}"
+  },
+  "places": {
+    "sydney": "סידני, אוסטרליה",
+    "seoul": "סיאול, דרום קוריאה",
+    "london": "לונדון, בריטניה"
+  },
+  "calendar": {
+    "december": "דצמבר {year}",
+    "january": "ינואר {year}",
+    "sunday": "יום ראשון",
+    "monday": "יום שני",
+    "tuesday": "יום שלישי",
+    "wednesday": "יום רביעי",
+    "thursday": "יום חמישי",
+    "friday": "יום שישי",
+    "saturday": "שבת",
+    "redSheepYear": "{year}, שנת הכבשה האדומה"
+  },
+  "buttons": {
+    "tap": "לחצו על החללית",
+    "skip": "דילוג",
+    "again": "צפייה חוזרת",
+    "sendYourOwn": "שלחו ברכה משלכם"
+  },
+  "backTranslation": {
+    "newYear": "Happy Civil New Year!",
+    "wish": "May the health of today lead to a happy tomorrow, and may every day in the new year be filled with warmth and hope.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Press the spaceship",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a greeting of your own"
+  },
+  "confidence": "high",
+  "notes": "`שנה אזרחית טובה` is the wish for 1 January and not for Rosh Hashanah. The text below the rocket says `חללית` (spaceship), because `טיל` is also a missile."
+}

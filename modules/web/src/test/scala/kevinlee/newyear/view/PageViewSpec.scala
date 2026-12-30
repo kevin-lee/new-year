@@ -5,7 +5,7 @@ import hedgehog.*
 import hedgehog.runner.*
 import kevinlee.newyear.app.*
 import kevinlee.newyear.card.{CardTime, CardYear}
-import kevinlee.newyear.i18n.{Language, Languages, SiteLanguage}
+import kevinlee.newyear.i18n.{ButtonsTexts, Language, Languages, PlacesTexts, SiteLanguage}
 import kevinlee.newyear.model.{NewYearCard, PersonName, Receiver, Route}
 import kevinlee.newyear.util.{CardPlayer, EnterKey, LinkCopier}
 import tyrian.Tag
@@ -18,6 +18,7 @@ object PageViewSpec extends Properties {
     example("the form has its own address with no names, also after a link that nobody can read", formAddress),
     example("Enter goes from From to To and then to the language", enterOrder),
     example("To is off while the checkbox for a card with no name is selected", withoutName),
+    example("with no name, the form shows the New Year greeting and keeps its words together", previewWithoutName),
     example("the form shows what is missing", missing),
     example("a broken link shows a notice", notice),
     example("the page with the link has the link, the QR code and the way to the card", share),
@@ -30,8 +31,12 @@ object PageViewSpec extends Properties {
     example("the buttons follow the stages of the card", stages),
     example("Watch again has the id that gets the focus", watchAgain),
     example("the place name stays in the language of the card", placeLanguage),
+    example("the English and the Korean card have the approved buttons", approvedButtons),
+    example("a card in a language with no texts of the site has its own buttons and places", ownButtons),
+    example("the sender goes back to the link with a button in the language of the site", backToLink),
     example("a screen reader gets the message at the end, and not before", message),
     example("a browser that cannot draw shows the message as a text", letter),
+    example("the letter keeps the words together in a language with no spaces between them", letterPieces),
     example("a screen reader gets the heading of the letter in the language of its button", letterHeading),
     example("the heading of the letter can get the focus, and Tab does not stop there", letterFocus),
     example("nobody sees the marks for the lines", noMarks),
@@ -92,6 +97,23 @@ object PageViewSpec extends Properties {
       "<input[^>]*>".r.findAllIn(html(home, Msg.WithoutNameSet(true))).toList.filter(_.contains(" disabled"))
     disabled.flatMap(attributeOf("id")) ==== List(Ids.To)
   }
+
+  def previewWithoutName: Result = {
+    def preview(code: String): Option[String] = Language.parse(code).flatMap { language =>
+      val page = html(home, Msg.MessageLanguageChosen(language), Msg.WithoutNameSet(true))
+      """<fieldset class="greet"[^>]*>.*?<p[^>]*>(.*?)</p>""".r.findFirstMatchIn(page).map(_.group(1))
+    }
+    Result.all(
+      List(
+        preview("en") ==== Some("Happy New Year!"),
+        preview("ko") ==== Some("새해 복 많이 받으세요!"),
+        preview("ja") ==== Some(piecesOf("あけまして", "おめでとう", "ございます")),
+      )
+    )
+  }
+
+  /** Pieces with no space between them. */
+  private def piecesOf(texts: String*): String = texts.map(text => s"""<span class="piece">$text</span>""").mkString
 
   def missing: Result = {
     val texts = Languages.English.texts.form
@@ -216,7 +238,7 @@ object PageViewSpec extends Properties {
   private def at(t: Double): String = html(opened, Msg.CardMoved(CardMoment.at(t)))
 
   def stages: Result = {
-    val texts                                               = Languages.English.texts.card
+    val texts                                               = Languages.English.language.buttons
     def shows(page: String, expected: List[String]): Result =
       List(texts.tap, texts.skip, texts.again, texts.sendYourOwn).filter(text => page.contains(">" + text + "<")) ====
         expected
@@ -231,8 +253,9 @@ object PageViewSpec extends Properties {
   }
 
   def watchAgain: Result = {
-    val again = s"""<button id="${Ids.Again}" type="button">${Languages.English.texts.card.again}</button>"""
-    Result.all(List(has(at(CardTime.End), again), hasNot(at(CardTime.Dawn), again)))
+    def buttonOf(page: String): List[String] =
+      s"""<button[^>]* id="${Ids.Again}"[^>]*>([^<]*)</button>""".r.findAllMatchIn(page).map(_.group(1)).toList
+    Result.all(List(buttonOf(at(CardTime.End)) ==== List("Watch again"), buttonOf(at(CardTime.Dawn)) ==== Nil))
   }
 
   /** The words of the card and its buttons are in the language of the card, not in the one of the site. */
@@ -245,11 +268,94 @@ object PageViewSpec extends Properties {
       List(
         has(seoul, "Seoul, South Korea"),
         has(seoul, "00:00"),
-        has(seoul, Languages.English.texts.card.skip),
-        has(html(ready(Route.Card(koreanCard))), korean.texts.card.tap),
-        has(page(1.0), korean.texts.card.skip),
-        has(page(CardTime.End), korean.texts.card.again),
-        has(page(CardTime.End), korean.texts.card.sendYourOwn),
+        has(seoul, Languages.English.language.buttons.skip),
+        has(html(ready(Route.Card(koreanCard))), korean.language.buttons.tap),
+        has(page(1.0), korean.language.buttons.skip),
+        has(page(CardTime.End), korean.language.buttons.again),
+        has(page(CardTime.End), korean.language.buttons.sendYourOwn),
+      )
+    )
+  }
+
+  /** The texts of the buttons on a card at each stage. */
+  private def buttonsOf(shown: NewYearCard, t: Double): List[String] = {
+    val page = html(ready(Route.Card(shown)), Msg.CardMoved(if (t < 0.0) CardMoment.Start else CardMoment.at(t)))
+    "<button[^>]*>(?:<span[^>]*>)?([^<]*)<".r.findAllMatchIn(page).map(_.group(1)).toList.filter(_.nonEmpty)
+  }
+
+  def approvedButtons: Result = Language.parse("ko").fold(Result.failure) { korean =>
+    def all(shown: NewYearCard): List[List[String]] =
+      List(-1.0, 1.0, CardTime.Dawn, CardTime.End).map(buttonsOf(shown, _))
+    Result.all(
+      List(
+        all(card) ==== List(List("Tap the rocket"), List("Skip"), Nil, List("Watch again", "Send your own")),
+        all(card.copy(language = korean)) ====
+          List(List("로켓을 눌러 보세요"), List("건너뛰기"), Nil, List("다시 보기", "나도 보내기")),
+      )
+    )
+  }
+
+  /** A language that has only the texts of a card, as most languages, and goes from right to left. */
+  private val arabic: Language = Languages
+    .English
+    .language
+    .copy(
+      code = "ar",
+      nativeName = "العربية",
+      places = PlacesTexts("سيدني، أستراليا", "سيول، كوريا الجنوبية", "لندن، المملكة المتحدة"),
+      buttons = ButtonsTexts("انقر على الصاروخ", "تخطي", "شاهد مرة أخرى", "أرسل بطاقتك"),
+    )
+
+  /** The elements with this text, with their attributes. */
+  private def elementsWith(page: String, name: String, text: String): List[String] =
+    s"<$name[^>]*>(?:<span[^>]*>)?${java.util.regex.Pattern.quote(text)}<".r.findAllIn(page).toList
+
+  def ownButtons: Result = {
+    val shown                   = card.copy(language = arabic)
+    def page(t: Double): String = html(ready(Route.Card(shown)), Msg.CardMoved(CardMoment.at(t)))
+    def inArabic(page: String, name: String, text: String): Result = {
+      val found = elementsWith(page, name, text)
+      Result.all(
+        List(
+          found.length ==== 1,
+          found.flatMap(attributeOf("lang")) ==== List("ar"),
+          found.flatMap(attributeOf("dir")) ==== List("rtl"),
+          Result.assert(found.flatMap(attributeOf("style")).exists(_.contains("Playpen Sans Arabic"))).log(found.show),
+        )
+      )
+    }
+    val buttons                                                    = arabic.buttons
+    val letter = html(ready(Route.Card(shown)).copy(picture = PictureState.Missing))
+    Result.all(
+      List(
+        inArabic(html(ready(Route.Card(shown))), "button", buttons.tap),
+        inArabic(page(1.0), "button", buttons.skip),
+        inArabic(page(CardTime.End), "button", buttons.again),
+        inArabic(page(CardTime.End), "button", buttons.sendYourOwn),
+        inArabic(letter, "button", buttons.sendYourOwn),
+        inArabic(page(1.0), "div", arabic.places.sydney),
+        // The other texts for a screen reader stay in the language of the site.
+        headingOf(page(1.0)) ==== List(("en", "Emma, a New Year card is here for you")),
+      ) ++ List(html(ready(Route.Card(shown))), page(1.0), page(CardTime.End), letter).flatMap(shownPage =>
+        List("Tap the rocket", "Skip", "Watch again", "Send your own").map(text => hasNot(shownPage, ">" + text + "<"))
+      )
+    )
+  }
+
+  def backToLink: Result = {
+    val chosen    = List(Msg.FromTyped("Noah"), Msg.ToTyped("Emma"), Msg.MessageLanguageChosen(arabic), Msg.MakeCard)
+    val (sent, _) = Update.all(home, chosen :+ Msg.VisitCard)
+    val shown     = card.copy(language = arabic)
+    val preview   = sent.copy(page = Page.Card(shown, CardMoment.Start))
+    def buttonsIn(page: String): List[Option[String]] =
+      elementsWith(page, "button", "Back to the link").map(attributeOf("lang"))
+    Result.all(
+      List(
+        preview.preview.isDefined ==== true,
+        // With no `lang`, it has the language of the page, which is the language of the site.
+        buttonsIn(html(preview)) ==== List(none),
+        buttonsIn(html(preview, Msg.CardMoved(CardMoment.at(CardTime.End)))) ==== List(none),
+        hasNot(html(preview, Msg.CardMoved(CardMoment.at(CardTime.End))), arabic.buttons.sendYourOwn),
       )
     )
   }
@@ -274,6 +380,28 @@ object PageViewSpec extends Properties {
       )
     )
   }
+
+  /** The content of the paragraph of the letter with this class. */
+  private def letterText(code: String, name: String): Option[String] =
+    Language.parse(code).flatMap { language =>
+      val page = html(ready(Route.Card(card.copy(language = language))).copy(picture = PictureState.Missing))
+      s"""<p class="$name"[^>]*>(.*?)</p>""".r.findFirstMatchIn(page).map(_.group(1))
+    }
+
+  def letterPieces: Result = Result.all(
+    List(
+      letterText("ja", "letter-new-year") ==== Some(piecesOf("あけまして", "おめでとう", "ございます")),
+      // The space between the 2 parts of the sentence is between the pieces.
+      letterText("th", "letter-wish") ==== Some(
+        piecesOf("ขอให้สุขภาพที่ดีในวันนี้", "นำพาความสุขสู่วันพรุ่งนี้") + " " +
+          piecesOf("และขอให้ทุกวันในปีใหม่", "เปี่ยมด้วยความหวังอันอบอุ่น")
+      ),
+      letterText("zh-Hans", "letter-new-year") ==== Some("新年快乐！"),
+      // A browser finds the places for a new line at the spaces.
+      letterText("en", "letter-new-year") ==== Some("Happy New Year!"),
+      letterText("ko", "letter-new-year") ==== Some("새해 복 많이 받으세요!"),
+    )
+  )
 
   /** The language of `main` and the text of the hidden heading in it. */
   private def headingOf(page: String): List[(String, String)] =

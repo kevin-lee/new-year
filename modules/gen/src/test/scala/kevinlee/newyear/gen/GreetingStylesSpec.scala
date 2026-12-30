@@ -16,6 +16,7 @@ object GreetingStylesSpec extends Properties {
     example("nothing hides the end of a greeting", nothingHidden),
     example("a greeting that is wider than the card goes on in the next line", wraps),
     example("a greeting has half of a row, or its own row when its text needs more", ownRow),
+    example("a piece of a text with no spaces between the words stays on 1 line", pieces),
   )
 
   /** The tests run in the root folder of the repository. */
@@ -33,7 +34,7 @@ object GreetingStylesSpec extends Properties {
       .toMap
 
   def nothingHidden: Result = {
-    val text = rule(".greet span")
+    val text = rule(".greet label span")
     Result.all(
       List(
         // With a wrong selector, the other checks would pass.
@@ -46,7 +47,7 @@ object GreetingStylesSpec extends Properties {
   }
 
   /** A name can be 1 long word, so the line can break inside of a word too. */
-  def wraps: Result = rule(".greet span").get("overflow-wrap") ==== "anywhere".some
+  def wraps: Result = rule(".greet label span").get("overflow-wrap") ==== "anywhere".some
 
   def ownRow: Result = {
     val row    = rule(".greet")
@@ -62,4 +63,14 @@ object GreetingStylesSpec extends Properties {
       )
     )
   }
+
+  /** The form and the letter have such pieces, for example `あけまして` in Japanese. A piece that is wider than its place can still
+    * break, so `white-space: nowrap` is wrong here.
+    */
+  def pieces: Result = Result.all(
+    List(
+      rule(".piece").get("display") ==== "inline-block".some,
+      rule(".piece").get("white-space") ==== none[String],
+    )
+  )
 }
