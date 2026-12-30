@@ -10,13 +10,14 @@ import scala.util.Try
 
 /** Plays the sounds of the card.
   *
-  * This object is the imperative audio boundary. All sounds go through 1 `AudioContext`, and [[unlock]] starts it during the
-  * tap on the rocket. A browser then allows all the later sounds, also on an iPhone.
+  * This is the imperative audio boundary. All sounds go through 1 `AudioContext`, and [[unlock]] starts it during the tap on
+  * the rocket. A browser then allows all the later sounds, also on an iPhone. The site uses only the companion object, and
+  * each test makes its own service.
   *
   * The card also plays with no sound, for example in a browser that blocks Web Audio. So no function here fails: an error goes
   * to the console, and the sound is off until the next [[startAt]].
   */
-object SoundService {
+class SoundService private[util] () {
 
   /** The recordings. `static/public/assets/audio/sources.txt` tells where they come from. */
   private enum Recording(val file: String) {
@@ -24,7 +25,13 @@ object SoundService {
     case KoreanBell extends Recording("korean-bell.mp3")
     case BigBen extends Recording("big-ben.mp3")
     case Paper extends Recording("paper.mp3")
+
+    /** The first 44 seconds of the song. It goes on for some seconds after the card. */
+    case Music extends Recording("morning-hope.mp3")
   }
+
+  /** The background music while it plays. [[volume]] makes it silent at the end of the card, and [[output]] stops it at once. */
+  final private case class Music(source: dom.AudioBufferSourceNode, volume: dom.GainNode, output: dom.GainNode)
 
   /** The start and the length of each burst in the recording of the fireworks, in seconds. */
   private val BurstTakes: Vector[(Double, Double)] = Vector(
@@ -41,6 +48,7 @@ object SoundService {
   // scalafix:off DisableSyntax.var
   private var context: Option[dom.AudioContext]           = none
   private var output: Option[dom.GainNode]                = none
+  private var music: Option[Music]                        = none
   private var noise: Option[dom.AudioBuffer]              = none
   private var recordings: Map[Recording, dom.AudioBuffer] = Map.empty
   private var scheduled: Double                           = 0.0
@@ -56,12 +64,19 @@ object SoundService {
     */
   private val BigBenVolume: Double = 0.14
 
+  /** The song is as loud as the recordings of the bells. With this volume, the bells stay louder also on a phone. */
+  private val MusicVolume: Double = 0.18
+
+  /** How many seconds the music needs to get silent after the card. */
+  private val MusicFade: Double = 4.0
+
   /** Runs a part of the sound. When it fails, all sounds end, and there is no result. */
   private def attempt[A](sound: => A): Option[A] = Try(sound).fold(
     { error =>
       error.printStackTrace()
-      output.foreach(gain => Try(gain.disconnect()))
+      (output.toList ++ music.map(_.output)).foreach(gain => Try(gain.disconnect()))
       output = none
+      music = none
       none[A]
     },
     _.some,
@@ -110,9 +125,11 @@ object SoundService {
     val _ = attempt(started().foreach(_.resume()))
   }
 
-  /** Ends all sounds, and starts again at `t` seconds of the card. */
+  /** Ends all sounds but the music, and starts again at `t` seconds of the card. So the visitor hears no break in the music
+    * at Skip.
+    */
   def startAt(t: Double): Unit = {
-    stop()
+    stopSounds()
     val _ = attempt(context.foreach { ac =>
       val gain = ac.createGain()
       gain.gain.value = Volume
@@ -122,15 +139,22 @@ object SoundService {
     scheduled = t
   }
 
+  /** Ends all sounds and the music. */
   def stop(): Unit = {
-    val _ = attempt(for {
-      ac   <- context
-      gain <- output
-    } {
-      gain.gain.setTargetAtTime(0.0, ac.currentTime, 0.03)
-      val _ = dom.window.setTimeout(() => gain.disconnect(), 250)
-    })
+    stopSounds()
+    val _ = attempt(music.foreach(playing => silence(playing.output)))
+    music = none
+  }
+
+  private def stopSounds(): Unit = {
+    val _ = attempt(output.foreach(silence))
     output = none
+  }
+
+  /** Without the short fade, the end of a sound is a click. */
+  private def silence(gain: dom.GainNode): Unit = context.foreach { ac =>
+    gain.gain.setTargetAtTime(0.0, ac.currentTime, 0.03)
+    val _ = dom.window.setTimeout(() => gain.disconnect(), 250)
   }
 
   /** Gives the sounds that start soon to the audio thread. `t` is the time of the card now. */
@@ -140,11 +164,35 @@ object SoundService {
       out <- output
     } {
       val until = t + Ahead
-      SoundPlan.all.filter(cue => cue.at >= scheduled && cue.at < until).foreach { cue =>
+      if (music.isEmpty && until <= SoundPlan.FirstTune) startMusic(ac) else ()
+      SoundPlan.all.filter(cue => cue.at >= scheduled && cue.at < until && isHeard(cue.sound)).foreach { cue =>
         play(new Instrument(ac, out), cue.sound, ac.currentTime + math.max(0.0, cue.at - t))
       }
       scheduled = math.max(scheduled, until)
     })
+  }
+
+  /** The tune of the sunrise is in place of the music, for example with no network. */
+  private def isHeard(sound: CardSound): Boolean = music.isEmpty || !sound.isTune
+
+  /** Plays the song from its beginning, when it is there. With a slow network, a later frame starts it. */
+  private def startMusic(ac: dom.AudioContext): Unit = recordings.get(Recording.Music).foreach { buffer =>
+    val source = ac.createBufferSource()
+    val volume = ac.createGain()
+    val out    = ac.createGain()
+    source.buffer = buffer
+    volume.gain.setValueAtTime(MusicVolume, ac.currentTime)
+    source.connect(volume)
+    volume.connect(out)
+    out.connect(ac.destination)
+    source.start(ac.currentTime)
+    music = Music(source, volume, out).some
+  }
+
+  private def endMusic(at: Double): Unit = music.foreach { playing =>
+    playing.volume.gain.setValueAtTime(MusicVolume, at)
+    playing.volume.gain.linearRampToValueAtTime(0.0, at + MusicFade)
+    playing.source.stop(at + MusicFade)
   }
 
   /** The page is hidden, so the card waits. */
@@ -289,6 +337,7 @@ object SoundService {
         i.tone(at, f * 1.004, f * 1.004, 0.03, 1.5, 5.8, "sine")
       }
     case CardSound.Note(f) => i.tone(at, f, f, 0.065, 0.01, 2.6, "sine")
+    case CardSound.MusicEnd => endMusic(at)
   }
 
   private def generatedKoreanBell(i: Instrument, at: Double): Unit = {
@@ -320,3 +369,6 @@ object SoundService {
     }
   }
 }
+
+/** The sounds of the site. */
+object SoundService extends SoundService

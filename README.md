@@ -4,7 +4,7 @@ A site to send a Happy New Year card with a link: https://new-year.kevinly.dev
 
 1. The sender types the names (From and To), selects the language of the message, and selects how the message starts. For a card with no name, the sender selects `Send without a name`.
 2. The site shows a link and its QR code. A link with more than 1,452 characters, for example with 21 family emoji in each name, needs a QR code that is hard to scan, so the page shows no code and tells the sender. The sender can look at the card first.
-3. The link opens the card. The receiver taps the rocket, and a 34-second animation starts with sound: the fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar that turns to 1 January 2027, and the first sunrise with the message.
+3. The link opens the card. The receiver taps the rocket, and a 34-second animation starts with sound and background music: the fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar that turns to 1 January 2027, and the first sunrise with the message.
 4. `Skip` goes to the sunrise. At the end there are `Watch again` and `Send your own`.
 
 There is no backend. The names are in the link, so anyone who has the link can read them. In the normal link, they are after `#`, and the browser does not send that part to the web host (GitHub Pages). The link for LinkedIn and Discord sends them to the web host (see [The link for LinkedIn and Discord](#the-link-for-linkedin-and-discord)). The site can use Google Analytics, and it does not send the names there (see [Google Analytics](#google-analytics)).
@@ -121,6 +121,12 @@ With the normal link, the preview in LinkedIn and Discord opens the first page a
 
 One tap on the rocket starts one `AudioContext`, and all sounds go through it, because an iPhone allows the sound only then. `SoundPlan` has the time of each sound. `static/public/assets/audio/sources.txt` tells where the recordings come from. All other sounds are generated in the browser.
 
+The background music is the first 44 seconds of the song Morning Hope. It starts with the tap, `Skip` does not stop it, and it gets silent in the 4 seconds after the card. The generated chords and notes of the sunrise are in another key, so they play only when the music did not load. `MusicVolume` in `SoundService` is its volume. To make the file again from the whole song:
+
+```sh
+ffmpeg -ss 0.7 -t 44 -i <song> -map 0:a -map_metadata -1 -af "afade=t=out:st=41:d=3" -c:a libmp3lame -b:a 112k static/public/assets/audio/morning-hope.mp3
+```
+
 ## Preview of a shared link
 
 A message app shows `static/public/assets/link-preview.jpg` for each link. The build does not make it. To make it again:
@@ -152,7 +158,7 @@ In the GA4 data stream, turn off Enhanced measurement, Page views, "Page changes
 The code is under the [MIT License](LICENSE). These parts are not under it:
 
 - The logos in `static/public/assets/logos` and `static/public/assets/scala-logo.svg`. They belong to their owners, and the site uses them only to name the projects.
-- The recordings in `static/public/assets/audio`. The Korean bell is under the Korea Open Government License (KOGL) Type 1, and its source must be named. The others are Creative Commons Zero (CC0). `sources.txt` in the same folder has the sources.
+- The recordings in `static/public/assets/audio`. The Korean bell is under the Korea Open Government License (KOGL) Type 1, and its source must be named. The background music, `morning-hope.mp3`, is by kevinly, made with Google Flow Music, and it has no open license. The others are Creative Commons Zero (CC0). `sources.txt` in the same folder has the sources.
 - The fonts, which are under the SIL Open Font License. `static/public/assets/font-licenses.txt` has the notices.
 - The libraries that the script of the built site has, for example Cats, Scala.js and `qrcode-generator`. `static/public/assets/library-licenses.txt` has their notices.
 

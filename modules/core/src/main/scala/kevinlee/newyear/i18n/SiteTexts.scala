@@ -122,6 +122,7 @@ object SiteTexts {
     chilanka: String,
     bodoniModa: String,
     notoSerifKr: String,
+    backgroundMusic: String,
     fireworksSound: String,
     koreanBellSound: String,
     bigBenSound: String,

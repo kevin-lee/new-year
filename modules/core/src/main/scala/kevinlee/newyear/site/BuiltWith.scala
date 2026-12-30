@@ -312,6 +312,13 @@ object BuiltWith {
       _.notoSerifKr,
     ),
     StackItem(
+      "Morning Hope",
+      StackGroup.Sound,
+      "https://www.flowmusic.app/song/776ca488-c2fb-4ec2-8c87-3ebd575ae349",
+      StackLogo.Sound,
+      _.backgroundMusic,
+    ),
+    StackItem(
       "Fireworks",
       StackGroup.Sound,
       "https://freesound.org/people/waxsocks/sounds/254836/",

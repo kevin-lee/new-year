@@ -10,4 +10,8 @@ fireworks.mp3: 8 bursts of https://freesound.org/people/waxsocks/sounds/254836/ 
 big-ben.mp3: the first strike of https://freesound.org/people/SometimesJasmine/sounds/403131/ by SometimesJasmine, with less of the low traffic noise
 paper.mp3: a part of https://freesound.org/people/aldenroth2/sounds/272028/ by aldenroth2
 
+This is the background music. It is not under the MIT License of the code, and it is not CC0:
+
+morning-hope.mp3: the first 44 seconds of Morning Hope by kevinly, made with Google Flow Music, https://www.flowmusic.app/song/776ca488-c2fb-4ec2-8c87-3ebd575ae349
+
 All other sounds are generated in the browser, see `SoundService.scala`.
