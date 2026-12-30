@@ -101,7 +101,9 @@ object MessageLayout {
     ps.sortBy { case (fromLeft, _) => fromLeft }.flatMap { case (_, pieces) => pieces }
   }
 
-  /** The places of the letters in a picture. `measure` gives the width of a text with letters of a size in pixels. */
+  /** The places of the letters in a picture. `measure` gives the width of a text with letters of a size in pixels. The width
+    * must grow in step with the size.
+    */
   def of(card: NewYearCard, width: Double, height: Double)(measure: (String, Double) => Double): MessageLayout = {
     val shape     = CardShape.of(width, height)
     val tall      = shape === CardShape.Tall
@@ -113,12 +115,13 @@ object MessageLayout {
     val (_, bottom, letters) = linesOf(card, shape).foldLeft((0, 0.0, List.empty[PlacedLetter])) {
       case ((first, above, done), line) =>
         val wanted = unit * line.scale
-        val over   = measure(line.text, wanted) / (width * WidthShare)
-        val size   = if (over > 1.0) wanted / over else wanted
+        val pieces = piecesOf(line.text, direction, first)
+        val widths = pieces.map(piece => measure(piece.text, wanted) * (if (piece.index.isEmpty) space else 1.0))
+        // The sum has the wide spaces, and each letter has the width that it has alone, as in the picture.
+        val fit    = math.min(1.0, width * WidthShare / widths.sum)
+        val size   = wanted * fit
         val y      = above + unit * line.gap
-        val sized  = piecesOf(line.text, direction, first).map { piece =>
-          (piece, measure(piece.text, size) * (if (piece.index.isEmpty) space else 1.0))
-        }
+        val sized  = pieces.zip(widths.map(_ * fit))
         val start  = -sized.map { case (_, w) => w }.sum / 2.0
         val lefts  = sized.scanLeft(start) { case (x, (_, w)) => x + w }
         val placed = sized.zip(lefts).flatMap {

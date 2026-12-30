@@ -15,10 +15,14 @@ object MessageLayoutSpec extends Properties {
     example("the Korean message is the approved one", korean),
     example("a wide and a tall picture have the same words", sameWords),
     example("a card with no name has no greeting", noName),
-    property("no letter is outside the picture, also with long names in any script", inside),
+    property("no line is wider than its share of the picture, also with long names in any script", inside),
     property("each letter has its own place in the order of reading", order),
     property("the message fits above the sea", height),
     example("a name from right to left keeps its order", rightToLeft),
+    example("a Korean line that fits has wide spaces and letters of the full size", wideSpaces),
+    example("an English line that fits has normal spaces and letters of the full size", normalSpaces),
+    example("a Korean line with many spaces that is too long fills its share of the picture", manySpaces),
+    example("a line that is too long fills its share also when its letters are narrower together", narrowTogether),
   )
 
   /** A font whose letters are all half as wide as they are high. */
@@ -70,8 +74,8 @@ object MessageLayoutSpec extends Properties {
       size <- genSize.forAll
       (width, height) = size
       layout          = MessageLayout.of(card, width, height)(measure)
-      // The Korean spaces are wider than the measured ones, so a line can be a bit wider than its share.
-      limit           = width * 0.5
+      // The numbers are not exact, so the limit is a tiny bit larger.
+      limit           = width * MessageLayout.WidthShare / 2.0 + 1.0e-6
     } yield Result.assert(
       layout.letters.nonEmpty &&
         layout.letters.forall(letter => math.abs(letter.x) + measure(letter.text, letter.size) / 2.0 <= limit)
@@ -101,4 +105,59 @@ object MessageLayoutSpec extends Properties {
       )
     )
   }
+
+  /** The size of the greeting, and the distance between the middles of its first 2 letters, which have a space between them. */
+  private def firstGap(card: NewYearCard): Option[(Double, Double)] =
+    MessageLayout.of(card, 1280.0, 720.0)(measure).letters.filter(_.role === LineRole.Greeting).sortBy(_.index) match {
+      case one :: other :: _ => (one.size, other.x - one.x).some
+      case _ => none[(Double, Double)]
+    }
+
+  private def hasGap(card: NewYearCard, space: Double): Result =
+    firstGap(card).fold(Result.failure) {
+      case (size, gap) =>
+        // The height of the picture limits the letters here: 720 * 0.145 * 0.42.
+        val full = 720.0 * 0.145 * 0.42
+        // Half of each letter and the space. Each of the 3 is half as wide as it is high.
+        Result
+          .assert(math.abs(size - full) < 1.0e-9 && math.abs(gap - full * 0.5 * (1.0 + space)) < 1.0e-9)
+          .log(s"size $size, gap $gap")
+    }
+
+  def wideSpaces: Result = Language.parse("ko").fold(Result.failure) { language =>
+    hasGap(cardOf(language, "Noah", "가 나".some), 1.4)
+  }
+
+  def normalSpaces: Result = {
+    val english = Languages.English.language
+    val card    = cardOf(english, "Noah", "Emma".some)
+    english.message.greetings.toList.find(_.text.fill("i").startsWith("i")).fold(Result.failure) { nameFirst =>
+      hasGap(card.copy(to = Receiver(PersonName.unsafeFrom("i j"), nameFirst).some), 1.0)
+    }
+  }
+
+  /** The greeting of a card on a phone goes from one end of its share of the width to the other. */
+  private def fillsShare(card: NewYearCard)(measure: (String, Double) => Double): Result = {
+    val width   = 390.0
+    val letters = MessageLayout.of(card, width, 844.0)(measure).letters.filter(_.role === LineRole.Greeting)
+    val lefts   = letters.map(letter => letter.x - measure(letter.text, letter.size) / 2.0)
+    val rights  = letters.map(letter => letter.x + measure(letter.text, letter.size) / 2.0)
+    val share   = rights.maxOption.getOrElse(0.0) - lefts.minOption.getOrElse(0.0)
+    Result
+      .assert(math.abs(share / width - MessageLayout.WidthShare) < 1.0e-9)
+      .log(s"${card.to.map(_.name.value)} has ${share / width} of the width")
+  }
+
+  def manySpaces: Result = Language.parse("ko").fold(Result.failure) { language =>
+    Result.all(
+      List("사랑하는 우리 할머니 그리고 할아버지", List.fill(19)("가").mkString(" "), List.fill(20)("i").mkString(" "))
+        .map(name => fillsShare(cardOf(language, "Noah", name.some))(measure))
+    )
+  }
+
+  /** In some fonts, 2 letters are closer together than their widths say. The card draws each letter alone. */
+  def narrowTogether: Result =
+    fillsShare(cardOf(Languages.English.language, "Noah", List.fill(10)("AVA").mkString(" ").some)) { (text, size) =>
+      measure(text, size) * (if (text.length > 1) 0.9 else 1.0)
+    }
 }
