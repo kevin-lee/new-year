@@ -19,6 +19,17 @@ enum CardSound derives Eq, Show {
   case Wave
   case Chord(tones: List[Double])
   case Note(tone: Double)
+
+  /** The background music starts to get silent. */
+  case MusicEnd
+
+  /** Whether it is a part of the generated tune of the sunrise. The tune is in another key than the background music, so
+    * only one of them plays.
+    */
+  def isTune: Boolean = this match {
+    case Chord(_) | Note(_) => true
+    case Fuse | Rocket | Burst(_, _) | SeoulPad | KoreanBell | Tick(_) | BigBen | Tear | Pen | Wave | MusicEnd => false
+  }
 }
 
 /** A sound and its time in seconds after the tap. */
@@ -59,7 +70,11 @@ object SoundPlan {
         case (tone, i) => SoundCue(CardTime.Words + 0.1 + i * 0.25, CardSound.Note(tone))
       }
 
-  val all: List[SoundCue] = (sydney ++ seoul ++ london ++ calendar ++ sunrise).sortBy(_.at)
+  val all: List[SoundCue] =
+    (sydney ++ seoul ++ london ++ calendar ++ sunrise :+ SoundCue(CardTime.Duration, CardSound.MusicEnd)).sortBy(_.at)
+
+  /** The time of the first chord. Background music that is not there by then does not start. */
+  val FirstTune: Double = all.find(_.sound.isTune).fold(CardTime.Duration)(_.at)
 
   /** The sounds that start at `t` or later. */
   def from(t: Double): List[SoundCue] = all.filter(_.at >= t)

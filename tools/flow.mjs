@@ -64,7 +64,10 @@ await send("Page.addScriptToEvaluateOnNewDocument", { source: `
   window.awake = { now: 0, all: 0 };
   Object.defineProperty(navigator, "wakeLock", { value: { request: async () => { awake.now++; awake.all++; const lock = new EventTarget(); lock.release = async () => { awake.now--; lock.dispatchEvent(new Event("release")); }; return lock; } } });
   const Real = window.AudioContext; window.audio = [];
-  window.AudioContext = class extends Real { constructor(...a) { super(...a); window.audio.push(this); } decodeAudioData(...a) { return super.decodeAudioData(...a).then(b => { (window.decoded ??= []).push(b.duration); return b; }); } };` });
+  window.AudioContext = class extends Real { constructor(...a) { super(...a); window.audio.push(this); } decodeAudioData(...a) { return super.decodeAudioData(...a).then(b => { (window.decoded ??= []).push(b.duration); return b; }); }
+    // The background music is the only sound with more than 40 seconds. "now" is false after its end.
+    createBufferSource() { const source = super.createBufferSource(), start = source.start; source.start = (...a) => { if (source.buffer.duration > 40) { const song = { now: true }; (window.songs ??= []).push(song); source.addEventListener("ended", () => { song.now = false; }); } start.apply(source, a); }; return source; }
+    createOscillator() { window.tones = (window.tones ?? 0) + 1; return super.createOscillator(); } };` });
 const code = Buffer.from(JSON.stringify(["Noah", "Emma", lang === "ko" ? "to" : "dear", lang])).toString("base64url");
 const card = `${site}/#/2027/${code}`;
 const rocket = () => wait(`return document.getElementById("loading").classList.contains("gone") && ${id("rocket")} && true`, "the rocket waits");
@@ -91,7 +94,9 @@ if (what === "flow") {
   await shot("rocket");
   await click(id("rocket"), "the rocket"); await sleep(2600);
   check("1 audio context runs after the tap", (await run(`return window.audio.map(a => a.state).join()`)) === "running", await run(`return window.audio.map(a => a.state).join()`));
-  check("all 4 recordings are ready", (await run(`return (window.decoded ?? []).length`)) === 4);
+  check("all 5 recordings are ready", (await run(`return (window.decoded ?? []).length`)) === 5);
+  const songs = () => run(`return (window.songs ?? []).map(s => s.now ? "plays" : "over").join()`);
+  check("the music plays after the tap", (await songs()) === "plays", await songs());
   check("the screen stays on while the card plays", (await run(`return window.awake.now`)) === 1);
   check("Sydney shows its name and its clock", (await run(`return document.querySelector(".place").innerText`)).includes("00:00"));
   // The picture of the card must also move for a visitor who asked the device for less motion.
@@ -99,10 +104,16 @@ if (what === "flow") {
     for (let i = 0; i < 12; i++) { await new Promise(r => requestAnimationFrame(r)); g.drawImage(c, 0, 0, 97, 131); seen.add(small.toDataURL()); } return seen.size;`);
   check("the card moves in each frame", pictures >= 10, pictures + " different pictures in 12 frames");
   await shot("sydney");
-  await click(button(T.skip), "Skip"); await sleep(900);
+  await click(button(T.skip), "Skip"); await sleep(100);
+  const tones = await run(`return window.tones`);
+  await sleep(800);
   check("Skip goes away at the sunrise", await run(`return !(${button(T.skip)})`));
+  check("the same music plays after Skip", (await songs()) === "plays", await songs());
   await wait(`return !!(${button(T.again)})`, "the end");
-  await sleep(3000);
+  check("the music still plays at the end", (await songs()) === "plays", await songs());
+  check("the sunrise has no generated tune with the music", (await run(`return window.tones`)) === tones);
+  await sleep(6500);
+  check("the music is over some seconds after the end", (await songs()) === "over", await songs());
   check("the screen can go off after the end", (await run(`return window.awake.now`)) === 0);
   check("a screen reader gets the message", (await run(`return document.querySelector("main .sr[aria-live]").textContent`)).startsWith(T.dear));
   await shot("end");
