@@ -22,7 +22,8 @@ export const start = async (fileOf, limit) => {
 
   const profile = mkdtempSync(join(tmpdir(), "new-year-")), portFile = join(profile, "DevToolsActivePort");
   const chrome = spawn(process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    ["--headless=new", "--no-first-run", "--mute-audio", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"],
+    // Chrome also gives frames to a window behind another one.
+    ["--headless=new", "--no-first-run", "--mute-audio", "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"],
     { stdio: "ignore" });
   const end = code => { chrome.kill(); server.close(); process.exit(code); };
   setTimeout(() => { console.error("Time limit"); end(1); }, limit).unref();
@@ -31,10 +32,13 @@ export const start = async (fileOf, limit) => {
   await sleep(150);
   const port = readFileSync(portFile, "utf8").split("\n")[0];
 
-  // A new tab. `errors` has the errors of the page.
-  const open = async () => {
-    const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
-    const socket = new WebSocket(target.webSocketDebuggerUrl);
+  // A new tab, or a new window when another page opens it. Only the front tab of a window gets frames, so pages that work at the
+  // same time need their own windows. `errors` has the errors of the page.
+  const open = async opener => {
+    const address = opener
+      ? `ws://127.0.0.1:${port}/devtools/page/${(await opener.send("Target.createTarget", { url: "about:blank", newWindow: true })).result.targetId}`
+      : (await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json()).webSocketDebuggerUrl;
+    const socket = new WebSocket(address);
     await new Promise(done => (socket.onopen = done));
     let last = 0;
     const waiting = new Map(), errors = [];

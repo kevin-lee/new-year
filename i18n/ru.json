@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "code": "ru",
+  "englishName": "Russian",
+  "nativeName": "Русский",
+  "message": {
+    "greetings": [
+      {
+        "id": "hello",
+        "text": "Здравствуйте, {name}!",
+        "use": "General and polite"
+      },
+      {
+        "id": "dear-f",
+        "text": "Дорогая {name}!",
+        "use": "Warm, feminine"
+      },
+      {
+        "id": "dear-m",
+        "text": "Дорогой {name}!",
+        "use": "Warm, masculine"
+      },
+      {
+        "id": "respectful-f",
+        "text": "Уважаемая {name}!",
+        "use": "Formal, feminine"
+      },
+      {
+        "id": "respectful-m",
+        "text": "Уважаемый {name}!",
+        "use": "Formal, masculine"
+      },
+      {
+        "id": "name",
+        "text": "{name}!",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "С Новым годом!",
+    "newYearTall": "С Новым|годом!",
+    "wish": "Пусть здоровье сегодня|принесёт счастье завтра,|а каждый новый день года согревает надежда.",
+    "wishTall": "Пусть здоровье сегодня|принесёт счастье завтра,|а каждый новый день года|согревает надежда.",
+    "signature": "{sender}"
+  },
+  "places": {
+    "sydney": "Сидней, Австралия",
+    "seoul": "Сеул, Южная Корея",
+    "london": "Лондон, Великобритания"
+  },
+  "calendar": {
+    "december": "Декабрь {year}",
+    "january": "Январь {year}",
+    "sunday": "Воскресенье",
+    "monday": "Понедельник",
+    "tuesday": "Вторник",
+    "wednesday": "Среда",
+    "thursday": "Четверг",
+    "friday": "Пятница",
+    "saturday": "Суббота",
+    "redSheepYear": "{year}, год Красной Овцы"
+  },
+  "buttons": {
+    "tap": "Нажмите, чтобы начать",
+    "skip": "Пропустить",
+    "again": "Посмотреть ещё раз",
+    "sendYourOwn": "Отправить свою открытку"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May health today bring happiness tomorrow, and may hope warm every new day of the year.",
+    "signature": "{sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap to start",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own card"
+  },
+  "confidence": "high",
+  "notes": "The text below the rocket does not name it, because `ракета` is also a missile."
+}

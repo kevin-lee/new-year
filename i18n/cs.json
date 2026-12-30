@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "code": "cs",
+  "englishName": "Czech",
+  "nativeName": "Čeština",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "Pro: {name}",
+        "use": "General dedication with the name as a label"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Šťastný nový rok!",
+    "newYearTall": "Šťastný|nový rok!",
+    "wish": "Ať dnešní zdraví přinese zítřejší štěstí|a každý den nového roku|naplní hřejivá naděje.",
+    "wishTall": "Ať dnešní zdraví|přinese zítřejší štěstí|a každý den nového roku|naplní hřejivá naděje.",
+    "signature": "Zdraví {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Austrálie",
+    "seoul": "Soul, Jižní Korea",
+    "london": "Londýn, Velká Británie"
+  },
+  "calendar": {
+    "december": "Prosinec {year}",
+    "january": "Leden {year}",
+    "sunday": "Neděle",
+    "monday": "Pondělí",
+    "tuesday": "Úterý",
+    "wednesday": "Středa",
+    "thursday": "Čtvrtek",
+    "friday": "Pátek",
+    "saturday": "Sobota",
+    "redSheepYear": "{year}, rok červené ovce"
+  },
+  "buttons": {
+    "tap": "Klepněte na raketu",
+    "skip": "Přeskočit",
+    "again": "Přehrát znovu",
+    "sendYourOwn": "Poslat vlastní přání"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's health bring tomorrow's happiness, and may warm hope fill every day of the new year.",
+    "signature": "Greetings from {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Play again",
+    "sendYourOwn": "Send your own greeting"
+  },
+  "confidence": "high",
+  "notes": "`Pro:` and `Zdraví` keep the name in its basic form. A direct address needs another form of the name."
+}

@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "code": "ur",
+  "englishName": "Urdu",
+  "nativeName": "اردو",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "بنام {name}،",
+        "use": "General, gender-neutral dedication"
+      },
+      {
+        "id": "respectful-f",
+        "text": "محترمہ {name}،",
+        "use": "Formal, feminine"
+      },
+      {
+        "id": "respectful-m",
+        "text": "محترم {name}،",
+        "use": "Formal, masculine"
+      },
+      {
+        "id": "name",
+        "text": "{name}،",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "نیا سال مبارک!",
+    "newYearTall": "نیا سال|مبارک!",
+    "wish": "آج کی تندرستی کل کی خوشیاں لائے،|اور نئے سال کا ہر دن|امید کی گرماہٹ سے بھرا رہے۔",
+    "wishTall": "آج کی تندرستی|کل کی خوشیاں لائے،|اور نئے سال کا ہر دن|امید کی گرماہٹ سے|بھرا رہے۔",
+    "signature": "{sender} کی طرف سے"
+  },
+  "places": {
+    "sydney": "سڈنی، آسٹریلیا",
+    "seoul": "سیئول، جنوبی کوریا",
+    "london": "لندن، برطانیہ"
+  },
+  "calendar": {
+    "december": "دسمبر {year}",
+    "january": "جنوری {year}",
+    "sunday": "اتوار",
+    "monday": "پیر",
+    "tuesday": "منگل",
+    "wednesday": "بدھ",
+    "thursday": "جمعرات",
+    "friday": "جمعہ",
+    "saturday": "ہفتہ",
+    "redSheepYear": "{year}، سرخ بھیڑ کا سال"
+  },
+  "buttons": {
+    "tap": "راکٹ پر ٹیپ کریں",
+    "skip": "چھوڑیں",
+    "again": "دوبارہ دیکھیں",
+    "sendYourOwn": "آپ بھی بھیجیں"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's good health bring tomorrow's joys, and may every day of the new year remain filled with the warmth of hope.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap on the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "You send too"
+  },
+  "confidence": "high",
+  "notes": ""
+}

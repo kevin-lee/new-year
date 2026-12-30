@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "code": "sq",
+  "englishName": "Albanian",
+  "nativeName": "Shqip",
+  "message": {
+    "greetings": [
+      {
+        "id": "hello",
+        "text": "Përshëndetje, {name}!",
+        "use": "General, warm and gender-neutral"
+      },
+      {
+        "id": "dear-f",
+        "text": "E dashur {name},",
+        "use": "Warm, feminine"
+      },
+      {
+        "id": "dear-m",
+        "text": "I dashur {name},",
+        "use": "Warm, masculine"
+      },
+      {
+        "id": "respectful-f",
+        "text": "E nderuar {name},",
+        "use": "Respectful, feminine"
+      },
+      {
+        "id": "respectful-m",
+        "text": "I nderuar {name},",
+        "use": "Respectful, masculine"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Gëzuar Vitin e Ri!",
+    "newYearTall": "Gëzuar|Vitin e Ri!",
+    "wish": "Shëndeti i sotëm sjelltë një të nesërme të lumtur,|dhe çdo ditë e vitit të ri|qoftë plot ngrohtësi e shpresë.",
+    "wishTall": "Shëndeti i sotëm sjelltë|një të nesërme të lumtur,|dhe çdo ditë|e vitit të ri|qoftë plot ngrohtësi e shpresë.",
+    "signature": "Me urimet më të mira, {sender}"
+  },
+  "places": {
+    "sydney": "Sidnej, Australi",
+    "seoul": "Seul, Koreja e Jugut",
+    "london": "Londër, Mbretëria e Bashkuar"
+  },
+  "calendar": {
+    "december": "Dhjetor {year}",
+    "january": "Janar {year}",
+    "sunday": "E diel",
+    "monday": "E hënë",
+    "tuesday": "E martë",
+    "wednesday": "E mërkurë",
+    "thursday": "E enjte",
+    "friday": "E premte",
+    "saturday": "E shtunë",
+    "redSheepYear": "{year}, viti i deles së kuqe"
+  },
+  "buttons": {
+    "tap": "Prek raketën",
+    "skip": "Anashkalo",
+    "again": "Shiko përsëri",
+    "sendYourOwn": "Dërgo kartolinën tënde"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's health bring a happy tomorrow, and may every day of the new year be full of warmth and hope.",
+    "signature": "With the best wishes, {sender}",
+    "redSheepYear": "{year}, the year of the red sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your card"
+  },
+  "confidence": "medium",
+  "notes": ""
+}

@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "da",
+  "englishName": "Danish",
+  "nativeName": "Dansk",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "Kære {name}",
+        "use": "General, warm and gender-neutral"
+      },
+      {
+        "id": "hello",
+        "text": "Hej {name}",
+        "use": "Friendly and neutral"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Godt nytår!",
+    "newYearTall": "Godt|nytår!",
+    "wish": "Må godt helbred i dag føre til glæde i morgen,|og må hver dag i det nye år|være fuld af varme og håb.",
+    "wishTall": "Må godt helbred i dag|føre til glæde i morgen,|og må hver dag|i det nye år|være fuld af varme og håb.",
+    "signature": "Hilsen {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australien",
+    "seoul": "Seoul, Sydkorea",
+    "london": "London, Storbritannien"
+  },
+  "calendar": {
+    "december": "December {year}",
+    "january": "Januar {year}",
+    "sunday": "Søndag",
+    "monday": "Mandag",
+    "tuesday": "Tirsdag",
+    "wednesday": "Onsdag",
+    "thursday": "Torsdag",
+    "friday": "Fredag",
+    "saturday": "Lørdag",
+    "redSheepYear": "{year}, det røde fårs år"
+  },
+  "buttons": {
+    "tap": "Tryk på raketten",
+    "skip": "Spring over",
+    "again": "Se igen",
+    "sendYourOwn": "Send dit eget kort"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May good health today lead to joy tomorrow, and may every day in the new year be full of warmth and hope.",
+    "signature": "Greetings from {sender}",
+    "redSheepYear": "{year}, the year of the red sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own card"
+  },
+  "confidence": "high",
+  "notes": ""
+}

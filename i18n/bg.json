@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "code": "bg",
+  "englishName": "Bulgarian",
+  "nativeName": "Български",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "За {name}",
+        "use": "General, gender-neutral, for everyone"
+      },
+      {
+        "id": "dear-f",
+        "text": "Скъпа {name},",
+        "use": "Warm, to a woman"
+      },
+      {
+        "id": "dear-m",
+        "text": "Скъпи {name},",
+        "use": "Warm, to a man"
+      },
+      {
+        "id": "respectful-f",
+        "text": "Уважаема {name},",
+        "use": "Formal, to a woman"
+      },
+      {
+        "id": "respectful-m",
+        "text": "Уважаеми {name},",
+        "use": "Formal, to a man"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Честита Нова година!",
+    "newYearTall": "Честита|Нова година!",
+    "wish": "Нека здравето днес донесе щастие утре,|а всеки нов ден от годината|да е изпълнен с топла надежда.",
+    "wishTall": "Нека здравето днес|донесе щастие утре,|а всеки нов ден от годината|да е изпълнен|с топла надежда.",
+    "signature": "От {sender}"
+  },
+  "places": {
+    "sydney": "Сидни, Австралия",
+    "seoul": "Сеул, Южна Корея",
+    "london": "Лондон, Обединеното кралство"
+  },
+  "calendar": {
+    "december": "Декември {year}",
+    "january": "Януари {year}",
+    "sunday": "Неделя",
+    "monday": "Понеделник",
+    "tuesday": "Вторник",
+    "wednesday": "Сряда",
+    "thursday": "Четвъртък",
+    "friday": "Петък",
+    "saturday": "Събота",
+    "redSheepYear": "{year}, година на червената овца"
+  },
+  "buttons": {
+    "tap": "Докоснете ракетата",
+    "skip": "Пропускане",
+    "again": "Гледайте отново",
+    "sendYourOwn": "Изпратете картичка"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May health today bring happiness tomorrow, and may every new day of the year be filled with warm hope.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Touch the rocket",
+    "skip": "Skipping",
+    "again": "Watch again",
+    "sendYourOwn": "Send a card"
+  },
+  "confidence": "high",
+  "notes": "`За {name}` has no comma, because it is a dedication and not an address. For the other greetings, a sender can type the name in the form of an address, for example `Иване`."
+}

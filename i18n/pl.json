@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "code": "pl",
+  "englishName": "Polish",
+  "nativeName": "Polski",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "Dla: {name}",
+        "use": "General dedication with the name as a label"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Szczęśliwego Nowego Roku!",
+    "newYearTall": "Szczęśliwego|Nowego Roku!",
+    "wish": "Niech dzisiejsze zdrowie przyniesie szczęśliwe jutro,|a każdy dzień nowego roku|wypełni ciepła nadzieja.",
+    "wishTall": "Niech dzisiejsze zdrowie|przyniesie szczęśliwe jutro,|a każdy dzień nowego roku|wypełni ciepła nadzieja.",
+    "signature": "Z najlepszymi życzeniami, {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australia",
+    "seoul": "Seul, Korea Południowa",
+    "london": "Londyn, Wielka Brytania"
+  },
+  "calendar": {
+    "december": "Grudzień {year}",
+    "january": "Styczeń {year}",
+    "sunday": "Niedziela",
+    "monday": "Poniedziałek",
+    "tuesday": "Wtorek",
+    "wednesday": "Środa",
+    "thursday": "Czwartek",
+    "friday": "Piątek",
+    "saturday": "Sobota",
+    "redSheepYear": "{year}, rok czerwonej owcy"
+  },
+  "buttons": {
+    "tap": "Dotknij rakiety",
+    "skip": "Pomiń",
+    "again": "Obejrzyj ponownie",
+    "sendYourOwn": "Wyślij własną kartkę"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's health bring a happy tomorrow, and may warm hope fill every day of the new year.",
+    "signature": "With the best wishes, {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own card"
+  },
+  "confidence": "high",
+  "notes": "`Dla:` keeps the name in its basic form. A direct address needs another form of the name."
+}

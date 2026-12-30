@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "az",
+  "englishName": "Azerbaijani",
+  "nativeName": "Azərbaycan dili",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "Əziz {name}!",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "Hörmətli {name}!",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name}!",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Yeni iliniz mübarək!",
+    "newYearTall": "Yeni iliniz|mübarək!",
+    "wish": "Bu günün sağlamlığı xoşbəxt sabaha yol açsın,|yeni ilin hər günü|ürəyi isidən ümidlə dolsun.",
+    "wishTall": "Bu günün sağlamlığı|xoşbəxt sabaha yol açsın,|yeni ilin hər günü|ürəyi isidən ümidlə dolsun.",
+    "signature": "Xoş arzularla, {sender}"
+  },
+  "places": {
+    "sydney": "Sidney, Avstraliya",
+    "seoul": "Seul, Cənubi Koreya",
+    "london": "London, Böyük Britaniya"
+  },
+  "calendar": {
+    "december": "Dekabr {year}",
+    "january": "Yanvar {year}",
+    "sunday": "Bazar",
+    "monday": "Bazar ertəsi",
+    "tuesday": "Çərşənbə axşamı",
+    "wednesday": "Çərşənbə",
+    "thursday": "Cümə axşamı",
+    "friday": "Cümə",
+    "saturday": "Şənbə",
+    "redSheepYear": "{year}, qırmızı qoyun ili"
+  },
+  "buttons": {
+    "tap": "Raketə toxunun",
+    "skip": "Keç",
+    "again": "Yenidən baxın",
+    "sendYourOwn": "Siz də göndərin"
+  },
+  "backTranslation": {
+    "newYear": "May your New Year be blessed!",
+    "wish": "May today's health open the way to a happy tomorrow, and may every day of the new year be filled with hope that warms the heart.",
+    "signature": "With good wishes, {sender}",
+    "redSheepYear": "{year}, year of the red sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send one too"
+  },
+  "confidence": "medium",
+  "notes": ""
+}

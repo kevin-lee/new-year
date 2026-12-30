@@ -4,7 +4,7 @@ import cats.syntax.all.*
 import kevinlee.newyear.card.Color.{hex, mix, ramp}
 import kevinlee.newyear.card.Ease.*
 import kevinlee.newyear.card.{CardTime, Color}
-import kevinlee.newyear.message.{LineRole, MessageFont, MessageLayout, PlacedLetter}
+import kevinlee.newyear.message.{LineRole, MessageFont, MessageLayout, PlacedLetter, TextBox}
 import kevinlee.newyear.model.NewYearCard
 import kevinlee.newyear.paint.Canvas2d.*
 import kevinlee.newyear.sheet.*
@@ -160,9 +160,10 @@ final private[paint] class Sunrise(pen: Pen, light: Light) {
     c.fill()
   }
 
-  private def measured(family: String)(text: String, size: Double): Double = {
+  private def measured(family: String)(text: String, size: Double): TextBox = {
     c.font = s"400 ${size}px $family"
-    c.measureText(text).width
+    val found = c.measureText(text)
+    TextBox(found.width, found.actualBoundingBoxAscent, found.actualBoundingBoxDescent)
   }
 
   /** The fonts of a message. The names can have letters of any script. */

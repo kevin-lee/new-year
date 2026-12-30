@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "code": "ka",
+  "englishName": "Georgian",
+  "nativeName": "ქართული",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "ვის: {name}",
+        "use": "General dedication with the name as a label"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "გილოცავთ ახალ წელს!",
+    "newYearTall": "გილოცავთ|ახალ წელს!",
+    "wish": "დღევანდელმა ჯანმრთელობამ|ხვალ ბედნიერება მოგიტანოთ,|ყოველი ახალი დღე კი თბილი იმედით აივსოს.",
+    "wishTall": "დღევანდელმა ჯანმრთელობამ|ხვალ ბედნიერება მოგიტანოთ,|ყოველი ახალი დღე კი|თბილი იმედით აივსოს.",
+    "signature": "საუკეთესო სურვილებით, {sender}"
+  },
+  "places": {
+    "sydney": "სიდნეი, ავსტრალია",
+    "seoul": "სეული, სამხრეთ კორეა",
+    "london": "ლონდონი, დიდი ბრიტანეთი"
+  },
+  "calendar": {
+    "december": "დეკემბერი {year}",
+    "january": "იანვარი {year}",
+    "sunday": "კვირა",
+    "monday": "ორშაბათი",
+    "tuesday": "სამშაბათი",
+    "wednesday": "ოთხშაბათი",
+    "thursday": "ხუთშაბათი",
+    "friday": "პარასკევი",
+    "saturday": "შაბათი",
+    "redSheepYear": "{year}, წითელი ცხვრის წელი"
+  },
+  "buttons": {
+    "tap": "შეეხეთ რაკეტას",
+    "skip": "გამოტოვება",
+    "again": "ხელახლა ნახვა",
+    "sendYourOwn": "საკუთარი ბარათის გაგზავნა"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year! (polite)",
+    "wish": "May today's health bring you happiness tomorrow, and may every new day be filled with warm hope.",
+    "signature": "With the best wishes, {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own card"
+  },
+  "confidence": "medium",
+  "notes": "The wish has the polite `you` in `მოგიტანოთ`, which is usual in Georgian wishes."
+}

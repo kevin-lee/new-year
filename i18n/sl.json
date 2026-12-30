@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "code": "sl",
+  "englishName": "Slovenian",
+  "nativeName": "Slovenščina",
+  "message": {
+    "greetings": [
+      {
+        "id": "hello",
+        "text": "Pozdravljeni, {name}!",
+        "use": "General and polite"
+      },
+      {
+        "id": "dear-f",
+        "text": "Draga {name},",
+        "use": "Warm, feminine"
+      },
+      {
+        "id": "dear-m",
+        "text": "Dragi {name},",
+        "use": "Warm, masculine"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Srečno novo leto!",
+    "newYearTall": "Srečno|novo leto!",
+    "wish": "Naj zdravje danes prinese srečo jutri,|vsak dan novega leta|pa naj bo poln toplega upanja.",
+    "wishTall": "Naj zdravje danes|prinese srečo jutri,|vsak dan novega leta|pa naj bo poln|toplega upanja.",
+    "signature": "{sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Avstralija",
+    "seoul": "Seul, Južna Koreja",
+    "london": "London, Združeno kraljestvo"
+  },
+  "calendar": {
+    "december": "December {year}",
+    "january": "Januar {year}",
+    "sunday": "Nedelja",
+    "monday": "Ponedeljek",
+    "tuesday": "Torek",
+    "wednesday": "Sreda",
+    "thursday": "Četrtek",
+    "friday": "Petek",
+    "saturday": "Sobota",
+    "redSheepYear": "{year}, leto rdeče ovce"
+  },
+  "buttons": {
+    "tap": "Dotaknite se rakete",
+    "skip": "Preskoči",
+    "again": "Oglej si znova",
+    "sendYourOwn": "Pošlji voščilnico"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May health today bring happiness tomorrow, and may each day of the new year be full of warm hope.",
+    "signature": "{sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a greeting card"
+  },
+  "confidence": "high",
+  "notes": ""
+}

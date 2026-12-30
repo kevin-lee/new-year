@@ -34,7 +34,7 @@ object Stills {
   ): js.Function2[Double, Double, Unit] = {
     val language = Language.parse(code).getOrElse(Languages.English.language)
     val card     = cardOf(language, from, to)
-    val content  = CardContent(language, CardYear.Latest, card)
+    val content  = CardContent.of(language, CardYear.Latest, card)
     CardPainter.make(canvas) match {
       case Left(error) =>
         dom.console.error(error)

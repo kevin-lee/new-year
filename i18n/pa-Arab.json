@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "code": "pa-Arab",
+  "englishName": "Punjabi (Shahmukhi)",
+  "nativeName": "پنجابی",
+  "message": {
+    "greetings": [
+      {
+        "id": "polite",
+        "text": "{name} جی،",
+        "use": "General, warm and polite"
+      },
+      {
+        "id": "dear-f",
+        "text": "پیاری {name} جی،",
+        "use": "Warm, feminine"
+      },
+      {
+        "id": "dear-m",
+        "text": "پیارے {name} جی،",
+        "use": "Warm, masculine"
+      },
+      {
+        "id": "respectful",
+        "text": "ستکار جوگ {name} جی،",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name}،",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "نواں سال مبارک!",
+    "newYearTall": "نواں سال|مبارک!",
+    "wish": "اج دی تندرستی کل دیاں خوشیاں لے آوے،|تے نویں سال دا ہر دیہاڑا|آس دے نگھ نال بھریا رہوے۔",
+    "wishTall": "اج دی تندرستی|کل دیاں خوشیاں لے آوے،|تے نویں سال دا ہر دیہاڑا|آس دے نگھ نال بھریا رہوے۔",
+    "signature": "{sender} ولوں"
+  },
+  "places": {
+    "sydney": "سڈنی، آسٹریلیا",
+    "seoul": "سیول، جنوبی کوریا",
+    "london": "لندن، برطانیہ"
+  },
+  "calendar": {
+    "december": "دسمبر {year}",
+    "january": "جنوری {year}",
+    "sunday": "اتوار",
+    "monday": "پیر",
+    "tuesday": "منگل",
+    "wednesday": "بدھ",
+    "thursday": "جمعرات",
+    "friday": "جمعہ",
+    "saturday": "ہفتہ",
+    "redSheepYear": "{year}، لال بھیڈ دا سال"
+  },
+  "buttons": {
+    "tap": "راکٹ تے ٹیپ کرو",
+    "skip": "چھڈو",
+    "again": "دوبارہ ویکھو",
+    "sendYourOwn": "تسیں وی بھیجو"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's good health bring tomorrow's joys, and may every day of the new year stay filled with the warmth of hope.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap on the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "You send too"
+  },
+  "confidence": "medium",
+  "notes": "The names of the days are the ones of wall calendars in Pakistan."
+}

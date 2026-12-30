@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "fil",
+  "englishName": "Filipino",
+  "nativeName": "Filipino",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "Para kay {name},",
+        "use": "General, warm"
+      },
+      {
+        "id": "dear",
+        "text": "Mahal na {name},",
+        "use": "Affectionate or traditional letter greeting"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Manigong Bagong Taon!",
+    "newYearTall": "Manigong|Bagong Taon!",
+    "wish": "Nawa’y maghatid ng masayang bukas|ang kalusugan ngayon, at mapuno ng init ng pag-asa|ang bawat araw ng bagong taon.",
+    "wishTall": "Nawa’y maghatid|ng masayang bukas|ang kalusugan ngayon,|at mapuno ng init ng pag-asa|ang bawat araw ng bagong taon.",
+    "signature": "{sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australia",
+    "seoul": "Seoul, Timog Korea",
+    "london": "London, United Kingdom"
+  },
+  "calendar": {
+    "december": "Disyembre {year}",
+    "january": "Enero {year}",
+    "sunday": "Linggo",
+    "monday": "Lunes",
+    "tuesday": "Martes",
+    "wednesday": "Miyerkules",
+    "thursday": "Huwebes",
+    "friday": "Biyernes",
+    "saturday": "Sabado",
+    "redSheepYear": "{year}, Taon ng Pulang Tupa"
+  },
+  "buttons": {
+    "tap": "Pindutin ang rocket",
+    "skip": "Laktawan",
+    "again": "Panoorin muli",
+    "sendYourOwn": "Magpadala rin ng pagbati"
+  },
+  "backTranslation": {
+    "newYear": "Prosperous/Happy New Year!",
+    "wish": "May health today bring a happy tomorrow, and may every day of the new year be filled with the warmth of hope.",
+    "signature": "{sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a greeting too"
+  },
+  "confidence": "medium",
+  "notes": ""
+}

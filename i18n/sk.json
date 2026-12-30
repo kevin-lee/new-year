@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "code": "sk",
+  "englishName": "Slovak",
+  "nativeName": "Slovenčina",
+  "message": {
+    "greetings": [
+      {
+        "id": "hello",
+        "text": "Pozdravujem, {name}!",
+        "use": "Friendly and gender-neutral"
+      },
+      {
+        "id": "dear-f",
+        "text": "Milá {name},",
+        "use": "Warm, feminine"
+      },
+      {
+        "id": "dear-m",
+        "text": "Milý {name},",
+        "use": "Warm, masculine"
+      },
+      {
+        "id": "respectful",
+        "text": "Dobrý deň, {name}!",
+        "use": "Polite general greeting"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Šťastný nový rok!",
+    "newYearTall": "Šťastný|nový rok!",
+    "wish": "Nech dnešné zdravie prinesie šťastie zajtra|a každý deň nového roka|naplní hrejivá nádej.",
+    "wishTall": "Nech dnešné zdravie|prinesie šťastie zajtra|a každý deň nového roka|naplní hrejivá nádej.",
+    "signature": "{sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Austrália",
+    "seoul": "Soul, Južná Kórea",
+    "london": "Londýn, Veľká Británia"
+  },
+  "calendar": {
+    "december": "December {year}",
+    "january": "Január {year}",
+    "sunday": "Nedeľa",
+    "monday": "Pondelok",
+    "tuesday": "Utorok",
+    "wednesday": "Streda",
+    "thursday": "Štvrtok",
+    "friday": "Piatok",
+    "saturday": "Sobota",
+    "redSheepYear": "{year}, rok červenej ovce"
+  },
+  "buttons": {
+    "tap": "Ťuknite na raketu",
+    "skip": "Preskočiť",
+    "again": "Pozrieť znova",
+    "sendYourOwn": "Poslať pohľadnicu"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's health bring happiness tomorrow, and may warm hope fill every day of the new year.",
+    "signature": "{sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a card"
+  },
+  "confidence": "medium",
+  "notes": ""
+}

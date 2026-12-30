@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "code": "pa-Guru",
+  "englishName": "Punjabi (Gurmukhi)",
+  "nativeName": "ਪੰਜਾਬੀ",
+  "message": {
+    "greetings": [
+      {
+        "id": "polite",
+        "text": "{name} ਜੀ,",
+        "use": "General, warm and polite"
+      },
+      {
+        "id": "dear-f",
+        "text": "ਪਿਆਰੀ {name} ਜੀ,",
+        "use": "Warm, feminine"
+      },
+      {
+        "id": "dear-m",
+        "text": "ਪਿਆਰੇ {name} ਜੀ,",
+        "use": "Warm, masculine"
+      },
+      {
+        "id": "respectful",
+        "text": "ਸਤਿਕਾਰਯੋਗ {name} ਜੀ,",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "ਨਵਾਂ ਸਾਲ ਮੁਬਾਰਕ!",
+    "newYearTall": "ਨਵਾਂ ਸਾਲ|ਮੁਬਾਰਕ!",
+    "wish": "ਅੱਜ ਦੀ ਤੰਦਰੁਸਤੀ ਕੱਲ੍ਹ ਦੀਆਂ ਖੁਸ਼ੀਆਂ ਲਿਆਵੇ,|ਅਤੇ ਨਵੇਂ ਸਾਲ ਦਾ ਹਰ ਦਿਨ|ਆਸ ਦੇ ਨਿੱਘ ਨਾਲ ਭਰਿਆ ਰਹੇ।",
+    "wishTall": "ਅੱਜ ਦੀ ਤੰਦਰੁਸਤੀ|ਕੱਲ੍ਹ ਦੀਆਂ ਖੁਸ਼ੀਆਂ ਲਿਆਵੇ,|ਅਤੇ ਨਵੇਂ ਸਾਲ ਦਾ ਹਰ ਦਿਨ|ਆਸ ਦੇ ਨਿੱਘ ਨਾਲ ਭਰਿਆ ਰਹੇ।",
+    "signature": "{sender} ਵੱਲੋਂ"
+  },
+  "places": {
+    "sydney": "ਸਿਡਨੀ, ਆਸਟ੍ਰੇਲੀਆ",
+    "seoul": "ਸਿਓਲ, ਦੱਖਣੀ ਕੋਰੀਆ",
+    "london": "ਲੰਡਨ, ਯੂਨਾਈਟਿਡ ਕਿੰਗਡਮ"
+  },
+  "calendar": {
+    "december": "ਦਸੰਬਰ {year}",
+    "january": "ਜਨਵਰੀ {year}",
+    "sunday": "ਐਤਵਾਰ",
+    "monday": "ਸੋਮਵਾਰ",
+    "tuesday": "ਮੰਗਲਵਾਰ",
+    "wednesday": "ਬੁੱਧਵਾਰ",
+    "thursday": "ਵੀਰਵਾਰ",
+    "friday": "ਸ਼ੁੱਕਰਵਾਰ",
+    "saturday": "ਸ਼ਨੀਵਾਰ",
+    "redSheepYear": "{year}, ਲਾਲ ਭੇਡ ਦਾ ਸਾਲ"
+  },
+  "buttons": {
+    "tap": "ਰਾਕੇਟ ’ਤੇ ਟੈਪ ਕਰੋ",
+    "skip": "ਛੱਡੋ",
+    "again": "ਦੁਬਾਰਾ ਦੇਖੋ",
+    "sendYourOwn": "ਤੁਸੀਂ ਵੀ ਭੇਜੋ"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's good health bring tomorrow's joys, and may every day of the new year stay filled with the warmth of hope.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap on the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "You send too"
+  },
+  "confidence": "high",
+  "notes": ""
+}

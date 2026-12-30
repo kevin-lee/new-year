@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "code": "pt-BR",
+  "englishName": "Portuguese (Brazil)",
+  "nativeName": "Português (Brasil)",
+  "message": {
+    "greetings": [
+      {
+        "id": "hello",
+        "text": "Olá, {name}!",
+        "use": "General, warm and gender-neutral"
+      },
+      {
+        "id": "dear-f",
+        "text": "Querida {name},",
+        "use": "Warm, feminine"
+      },
+      {
+        "id": "dear-m",
+        "text": "Querido {name},",
+        "use": "Warm, masculine"
+      },
+      {
+        "id": "respectful-f",
+        "text": "Prezada {name},",
+        "use": "Formal, feminine"
+      },
+      {
+        "id": "respectful-m",
+        "text": "Prezado {name},",
+        "use": "Formal, masculine"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Feliz Ano Novo!",
+    "newYearTall": "Feliz|Ano Novo!",
+    "wish": "Que a saúde de hoje abra caminho|para um amanhã feliz, e que a esperança|aqueça cada dia deste novo ano.",
+    "wishTall": "Que a saúde de hoje|abra caminho|para um amanhã feliz,|e que a esperança aqueça|cada dia deste novo ano.",
+    "signature": "De {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Austrália",
+    "seoul": "Seul, Coreia do Sul",
+    "london": "Londres, Reino Unido"
+  },
+  "calendar": {
+    "december": "Dezembro {year}",
+    "january": "Janeiro {year}",
+    "sunday": "Domingo",
+    "monday": "Segunda-feira",
+    "tuesday": "Terça-feira",
+    "wednesday": "Quarta-feira",
+    "thursday": "Quinta-feira",
+    "friday": "Sexta-feira",
+    "saturday": "Sábado",
+    "redSheepYear": "{year}, ano da ovelha vermelha"
+  },
+  "buttons": {
+    "tap": "Toque no foguete",
+    "skip": "Pular",
+    "again": "Ver de novo",
+    "sendYourOwn": "Envie seu cartão"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's health open the way to a happy tomorrow, and may hope warm every day of this new year.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, year of the red sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your card"
+  },
+  "confidence": "high",
+  "notes": ""
+}

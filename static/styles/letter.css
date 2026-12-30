@@ -69,6 +69,35 @@
   overflow-wrap: anywhere;
 }
 
+/* The distance between the lines, so that no letter touches the one above it. Many scripts have marks above and below the letters. */
+.letter-words p {
+  --lines: 1.4;
+  --large-lines: 1.25;
+  line-height: var(--lines);
+}
+
+/* Low letters. */
+.letter-words p:lang(en),
+.letter-words p:lang(ko) {
+  --lines: 1.3;
+  --large-lines: 1.04;
+}
+
+/* The scripts with the highest letters: Devanagari, Khmer, Burmese and Thai. */
+.letter-words p:lang(hi),
+.letter-words p:lang(mr),
+.letter-words p:lang(ne),
+.letter-words p:lang(km),
+.letter-words p:lang(my),
+.letter-words p:lang(th) {
+  --lines: 1.65;
+  --large-lines: 1.45;
+}
+
+.letter-words .letter-new-year {
+  line-height: var(--large-lines);
+}
+
 .letter-year {
   margin-bottom: 8px;
   color: #85560f;
@@ -83,7 +112,6 @@
   margin: 6px 0 12px;
   color: #b52a1a;
   font-size: 56px;
-  line-height: 1.04;
 }
 
 .letter-signature {
@@ -94,11 +122,11 @@
 .letter .own {
   min-height: 44px;
   margin-top: 16px;
-  padding: 11px 22px;
+  padding: 9px 22px;
   border-radius: 99px;
   background: #5b1722;
   color: #fff3dc;
-  font: 400 20px / 1 var(--font-hand);
+  font: 400 20px / 1.2 var(--font-hand);
 }
 
 @media (max-width: 760px) {

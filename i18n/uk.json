@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "code": "uk",
+  "englishName": "Ukrainian",
+  "nativeName": "Українська",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "Для: {name}",
+        "use": "General dedication with the name as a label"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "З Новим роком!",
+    "newYearTall": "З Новим|роком!",
+    "wish": "Хай здоров’я сьогодні|принесе щастя завтра,|а кожен новий день року зігріває надія.",
+    "wishTall": "Хай здоров’я сьогодні|принесе щастя завтра,|а кожен новий день року|зігріває надія.",
+    "signature": "З найкращими побажаннями, {sender}"
+  },
+  "places": {
+    "sydney": "Сідней, Австралія",
+    "seoul": "Сеул, Південна Корея",
+    "london": "Лондон, Велика Британія"
+  },
+  "calendar": {
+    "december": "Грудень {year}",
+    "january": "Січень {year}",
+    "sunday": "Неділя",
+    "monday": "Понеділок",
+    "tuesday": "Вівторок",
+    "wednesday": "Середа",
+    "thursday": "Четвер",
+    "friday": "П’ятниця",
+    "saturday": "Субота",
+    "redSheepYear": "{year}, рік Червоної Вівці"
+  },
+  "buttons": {
+    "tap": "Натисніть, щоб почати",
+    "skip": "Пропустити",
+    "again": "Переглянути ще раз",
+    "sendYourOwn": "Надіслати свою листівку"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May health today bring happiness tomorrow, and may hope warm every new day of the year.",
+    "signature": "With the best wishes, {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap to start",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own card"
+  },
+  "confidence": "high",
+  "notes": "`Для:` keeps the name in its basic form. A direct address needs another form of the name. The text below the rocket does not name it, because `ракета` is also a missile."
+}

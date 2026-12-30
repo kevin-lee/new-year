@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "code": "ro",
+  "englishName": "Romanian",
+  "nativeName": "Română",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "Pentru {name},",
+        "use": "General, gender-neutral, for everyone"
+      },
+      {
+        "id": "dear",
+        "text": "Dragă {name},",
+        "use": "Warm, for anyone (gender-neutral in singular)"
+      },
+      {
+        "id": "respectful-f",
+        "text": "Stimată {name},",
+        "use": "Formal, to a woman"
+      },
+      {
+        "id": "respectful-m",
+        "text": "Stimate {name},",
+        "use": "Formal, to a man"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "An Nou fericit!",
+    "newYearTall": "An Nou|fericit!",
+    "wish": "Fie ca sănătatea de azi să aducă un mâine fericit,|iar fiecare zi din noul an|să fie plină de căldură și speranță.",
+    "wishTall": "Fie ca sănătatea de azi|să aducă un mâine fericit,|iar fiecare zi din noul an|să fie plină|de căldură și speranță.",
+    "signature": "De la {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australia",
+    "seoul": "Seul, Coreea de Sud",
+    "london": "Londra, Regatul Unit"
+  },
+  "calendar": {
+    "december": "Decembrie {year}",
+    "january": "Ianuarie {year}",
+    "sunday": "Duminică",
+    "monday": "Luni",
+    "tuesday": "Marți",
+    "wednesday": "Miercuri",
+    "thursday": "Joi",
+    "friday": "Vineri",
+    "saturday": "Sâmbătă",
+    "redSheepYear": "{year}, anul oii roșii"
+  },
+  "buttons": {
+    "tap": "Atinge racheta",
+    "skip": "Sari peste",
+    "again": "Vezi din nou",
+    "sendYourOwn": "Trimite și tu o felicitare"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's health bring a happy tomorrow, and may every day of the new year be full of warmth and hope.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, the year of the red sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a greeting card too"
+  },
+  "confidence": "high",
+  "notes": "`La mulți ani!` is also usual, but it is a birthday wish too."
+}

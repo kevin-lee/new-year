@@ -27,6 +27,12 @@ final case class MessageTexts(
 /** The names of the places, with the country. */
 final case class PlacesTexts(sydney: String, seoul: String, london: String)
 
+object PlacesTexts {
+  extension (texts: PlacesTexts) {
+    def all: List[String] = List(texts.sydney, texts.seoul, texts.london)
+  }
+}
+
 /** The texts of the calendar: the months with the year, and the days of the week. */
 final case class CalendarTexts(
   december: Template,
@@ -53,10 +59,26 @@ object CalendarTexts {
       case Weekday.Saturday => texts.saturday
     }
 
+    /** All texts, with their placeholders. */
+    def all: List[String] =
+      List(texts.december, texts.january, texts.redSheepYear).map(_.value) ++
+        Weekday.values.toList.map(texts.nameOf)
+
     /** The number of the year and its name in the East Asian calendar, which has a color and an animal. */
     def titleOf(year: CardYear): String = year match {
       case CardYear.Year2027 => texts.redSheepYear.fill(year.number.toString)
     }
+  }
+}
+
+/** The buttons on a card that each receiver sees: the text at the rocket, the button that goes to the end, and the 2 buttons at
+  * the end.
+  */
+final case class ButtonsTexts(tap: String, skip: String, again: String, sendYourOwn: String)
+
+object ButtonsTexts {
+  extension (texts: ButtonsTexts) {
+    def all: List[String] = List(texts.tap, texts.skip, texts.again, texts.sendYourOwn)
   }
 }
 
@@ -67,9 +89,11 @@ final case class Language(
   code: String,
   englishName: String,
   nativeName: String,
+  spacing: WordSpacing,
   message: MessageTexts,
   places: PlacesTexts,
   calendar: CalendarTexts,
+  buttons: ButtonsTexts,
 )
 
 object Language {
@@ -85,6 +109,14 @@ object Language {
 
     /** The direction of the language, from its name in the language itself. */
     def direction: TextDirection = TextDirection.of(language.nativeName)
+
+    /** The pieces of a text of the message on a page, where the browser starts the new lines. A new line can start between 2
+      * pieces. A browser finds the words at the spaces, so only a language with no spaces between them can have more than 1 piece.
+      */
+    def piecesOf(text: LinedText): List[String] = language.spacing match {
+      case WordSpacing.Spaced => List(text.plain)
+      case WordSpacing.Joined => text.pieces
+    }
 
     def defaultGreeting: Greeting = language.message.greetings.head
 

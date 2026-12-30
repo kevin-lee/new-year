@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "ja",
+  "englishName": "Japanese",
+  "nativeName": "日本語",
+  "message": {
+    "greetings": [
+      {
+        "id": "polite",
+        "text": "{name}さんへ",
+        "use": "General, friendly and polite"
+      },
+      {
+        "id": "respectful",
+        "text": "{name}様",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "あけましておめでとうございます",
+    "newYearTall": "あけまして|おめでとう|ございます",
+    "wish": "健やかな今日が幸せな明日につながり、|新しい年の一日一日が|あたたかな希望に満ちますように。",
+    "wishTall": "健やかな今日が|幸せな明日につながり、|新しい年の一日一日が|あたたかな希望に|満ちますように。",
+    "signature": "{sender}より"
+  },
+  "places": {
+    "sydney": "オーストラリア・シドニー",
+    "seoul": "韓国・ソウル",
+    "london": "イギリス・ロンドン"
+  },
+  "calendar": {
+    "december": "{year}年12月",
+    "january": "{year}年1月",
+    "sunday": "日曜日",
+    "monday": "月曜日",
+    "tuesday": "火曜日",
+    "wednesday": "水曜日",
+    "thursday": "木曜日",
+    "friday": "金曜日",
+    "saturday": "土曜日",
+    "redSheepYear": "{year}年（未年）"
+  },
+  "buttons": {
+    "tap": "ロケットをタップ",
+    "skip": "スキップ",
+    "again": "もう一度見る",
+    "sendYourOwn": "自分も送ってみる"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year",
+    "wish": "May a healthy today lead to a happy tomorrow, and may each and every day of the new year be full of warm hope.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year} (year of the Sheep)",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Try sending one too"
+  },
+  "confidence": "high",
+  "notes": "The New Year wish has no `！`, as on a usual New Year card."
+}

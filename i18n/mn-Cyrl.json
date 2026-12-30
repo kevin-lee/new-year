@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "mn-Cyrl",
+  "englishName": "Mongolian (Cyrillic)",
+  "nativeName": "Монгол хэл",
+  "message": {
+    "greetings": [
+      {
+        "id": "hello",
+        "text": "Сайн байна уу, {name}!",
+        "use": "Polite, general greeting"
+      },
+      {
+        "id": "respectful",
+        "text": "Хүндэт {name} танаа",
+        "use": "Respectful written dedication"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Шинэ оны мэнд хүргэе!",
+    "newYearTall": "Шинэ оны|мэнд хүргэе!",
+    "wish": "Өнөөдрийн эрүүл энх маргаашийн жаргалд хөтөлж,|шинэ оны өдөр бүр дулаан итгэл найдвараар|дүүрэн байх болтугай.",
+    "wishTall": "Өнөөдрийн эрүүл энх|маргаашийн жаргалд хөтөлж,|шинэ оны өдөр бүр|дулаан итгэл найдвараар|дүүрэн байх болтугай.",
+    "signature": "{sender}"
+  },
+  "places": {
+    "sydney": "Сидней, Австрали",
+    "seoul": "Сөүл, Өмнөд Солонгос",
+    "london": "Лондон, Их Британи"
+  },
+  "calendar": {
+    "december": "{year} оны 12-р сар",
+    "january": "{year} оны 1-р сар",
+    "sunday": "Ням",
+    "monday": "Даваа",
+    "tuesday": "Мягмар",
+    "wednesday": "Лхагва",
+    "thursday": "Пүрэв",
+    "friday": "Баасан",
+    "saturday": "Бямба",
+    "redSheepYear": "{year} он, улаагчин хонин жил"
+  },
+  "buttons": {
+    "tap": "Пуужин дээр товшино уу",
+    "skip": "Алгасах",
+    "again": "Дахин үзэх",
+    "sendYourOwn": "Мэндчилгээ илгээх"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year! (lit. Extending New Year's greetings!)",
+    "wish": "May today's good health lead to tomorrow's happiness, and may every day of the new year be full of warm hope.",
+    "signature": "{sender}",
+    "redSheepYear": "{year}, year of the red female sheep",
+    "tap": "Please tap on the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send a greeting"
+  },
+  "confidence": "medium",
+  "notes": "`Улаагчин хонин жил` is the traditional Mongolian name of the year."
+}

@@ -69,7 +69,7 @@ private[paint] trait Canvas2d extends js.Object {
   def clip(path: Path): Unit                                                                                 = js.native
   def clip(rule: String): Unit                                                                               = js.native
   def setLineDash(parts: js.Array[Double]): Unit                                                             = js.native
-  def measureText(text: String): dom.TextMetrics                                                             = js.native
+  def measureText(text: String): TextSize                                                                    = js.native
   def fillText(text: String, x: Double, y: Double): Unit                                                     = js.native
   def strokeText(text: String, x: Double, y: Double): Unit                                                   = js.native
   def drawImage(image: dom.HTMLCanvasElement, x: Double, y: Double, w: Double, h: Double): Unit              = js.native
@@ -89,6 +89,14 @@ private[paint] trait Canvas2d extends js.Object {
   def putImageData(data: dom.ImageData, x: Double, y: Double): Unit                                          = js.native
   def createLinearGradient(x0: Double, y0: Double, x1: Double, y1: Double): Gradient                         = js.native
   def createRadialGradient(x0: Double, y0: Double, r0: Double, x1: Double, y1: Double, r1: Double): Gradient = js.native
+}
+
+/** The size of a text in pixels. The types of `scala-js-dom` have only the width. */
+@js.native
+private[paint] trait TextSize extends js.Object {
+  val width: Double                    = js.native
+  val actualBoundingBoxAscent: Double  = js.native
+  val actualBoundingBoxDescent: Double = js.native
 }
 
 @js.native

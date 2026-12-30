@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "hu",
+  "englishName": "Hungarian",
+  "nativeName": "Magyar",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "Kedves {name}!",
+        "use": "General, warm and gender-neutral"
+      },
+      {
+        "id": "respectful",
+        "text": "Tisztelt {name}!",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name}!",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Boldog új évet!",
+    "newYearTall": "Boldog|új évet!",
+    "wish": "Hozzon a ma egészsége boldog holnapot,|és töltse meg az új év minden napját|a remény melege.",
+    "wishTall": "Hozzon a ma egészsége|boldog holnapot,|és töltse meg|az új év minden napját|a remény melege.",
+    "signature": "{sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Ausztrália",
+    "seoul": "Szöul, Dél-Korea",
+    "london": "London, Egyesült Királyság"
+  },
+  "calendar": {
+    "december": "{year}. december",
+    "january": "{year}. január",
+    "sunday": "Vasárnap",
+    "monday": "Hétfő",
+    "tuesday": "Kedd",
+    "wednesday": "Szerda",
+    "thursday": "Csütörtök",
+    "friday": "Péntek",
+    "saturday": "Szombat",
+    "redSheepYear": "{year}, a vörös juh éve"
+  },
+  "buttons": {
+    "tap": "Koppintson a rakétára",
+    "skip": "Kihagyás",
+    "again": "Újranézés",
+    "sendYourOwn": "Saját képeslap küldése"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May the health of today bring a happy tomorrow, and may the warmth of hope fill every day of the new year.",
+    "signature": "{sender}",
+    "redSheepYear": "{year}, the Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own greeting card"
+  },
+  "confidence": "high",
+  "notes": ""
+}

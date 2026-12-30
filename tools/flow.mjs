@@ -1,6 +1,6 @@
 // Clicks through the built site in headless Chrome, as a sender and as a receiver.
 //
-// node tools/flow.mjs <dist folder> <out folder> <flow|focus|lost|broken|kept|silent|away|links|long|memory|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
+// node tools/flow.mjs <dist folder> <out folder> <flow|focus|lost|broken|kept|silent|away|links|long|memory|languages|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
 //
 // flow:  the form, the link, the card, Skip, Watch again and Send your own. It checks each step and writes screenshots.
 // focus: the keyboard focus after Skip, at the end of the card and after a copy, and what a screen reader hears about the copy.
@@ -14,10 +14,13 @@
 // links: the small link for LinkedIn and Discord: the copy, the card that it opens, and the way from there to a new card.
 // long:  a link that is too long for a QR code: the page tells it, the link opens the card, and shorter names get a code again.
 // memory: plays the whole card, and checks that the canvases that the drawing no longer needs are gone.
+// languages: a card in each language of the folder `i18n`: the words, the direction and the fonts of the message, the places and the
+//        buttons, in the card and in the letter. Each text is inside of the page, and covers no other one. The lines of the letter do
+//        not touch each other. It writes 2 pictures for each language: the rocket and the letter.
 // speed: plays the whole card, and tells the frames per second of each part.
 // --slow makes the processor n times slower. The graphics chip keeps its speed, so this is not the speed of a phone. See `tools/speed`.
 // calm:  the visitor asked the device for less motion. The card moves also then.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { sleep, start } from "./chrome.mjs";
 
@@ -25,8 +28,8 @@ const args = process.argv.slice(2), at = args.indexOf("--lang"), lang = at < 0 ?
 const slowAt = args.indexOf("--slow"), slow = slowAt < 0 ? 1 : +args.splice(slowAt, 2)[1];
 const [dist, out, what, w, h, calm] = args, width = +w, height = +h, phone = width < 500;
 mkdirSync(out, { recursive: true });
-const { open, end, site } = await start(path => join(resolve(dist), path === "/" ? "index.html" : path === "/card" ? "card.html" : path), 58000);
-const { send, run, errors } = await open();
+const { open, end, site } = await start(path => join(resolve(dist), path === "/" ? "index.html" : path === "/card" ? "card.html" : path), what === "languages" ? 290000 : 58000);
+const first = await open(), { send, run, errors } = first;
 await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: phone ? 3 : 2, mobile: phone });
 await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: calm ? "reduce" : "no-preference" }] });
 await send("Emulation.setLocaleOverride", { locale: lang });
@@ -534,6 +537,89 @@ if (what === "flow") {
   await look("in Seoul"); await sleep(12000);
   await look("at the calendar"); await sleep(16000);
   await look("after the end");
+} else if (what === "languages") {
+  const folder = resolve(import.meta.dirname, "../i18n"), all = readdirSync(folder).filter(file => file.endsWith(".json")).map(file => JSON.parse(readFileSync(join(folder, file), "utf8")));
+  // Languages with no spaces between the words, as in `WordSpacing`.
+  const joined = code => ["ja", "zh", "yue", "nan", "th", "lo", "km", "my"].includes(code.split("-")[0]), rightToLeft = ["ar", "fa", "he", "ur", "pa-Arab"];
+  const plain = (l, text) => text.replaceAll("|", joined(l.code) ? "" : " "), names = { from: "Noah", to: "Emma" };
+  const messageOf = l => [l.message.greetings[0].text.replace("{name}", names.to), plain(l, l.message.newYear), plain(l, l.message.wish), l.message.signature.replace("{sender}", names.from)];
+  // Several languages at a time, each in its own window, because each card needs some seconds.
+  const tabs = await Promise.all(Array.from({ length: 6 }, async () => {
+    const tab = await open(first);
+    await tab.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: phone });
+    // The card plays 8 times faster: the clock of the frames has only its own time. It stops itself at the place with the name `stopAt`,
+    // so that a slow computer misses no place.
+    await tab.send("Page.addScriptToEvaluateOnNewDocument", { source: `Object.defineProperty(navigator, "languages", { get: () => ["en"] }); window.fast = 1;
+      const ask = window.requestAnimationFrame.bind(window); let clock = 0, last = 0;
+      window.requestAnimationFrame = f => ask(t => {
+        if (window.stopAt && document.querySelector(".place-name")?.textContent === window.stopAt) window.fast = 0;
+        if (t !== last) { clock += Math.min(95, (t - last) * window.fast); last = t; } f(clock); });` });
+    return tab;
+  }));
+  // The boxes of the letters, and what is wrong with them. A browser tells the fonts that it really used only through this domain.
+  const shown = `const box = e => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return { x: b.x, y: b.y, r: b.right, b: b.bottom }; };
+    const inside = b => b.x >= 0 && b.y >= 0 && b.r <= innerWidth + .5 && b.b <= innerHeight + .5, apart = (a, b) => a.r <= b.x || b.r <= a.x || a.b <= b.y || b.b <= a.y;`;
+  // The smallest free place between a letter of the letter page and a letter below it, as a part of the smaller one. A canvas tells
+  // how high each letter is. `MessageLayout` keeps the same distance on the card.
+  const closest = `const c = document.createElement("canvas").getContext("2d"), lines = [];
+    for (const p of document.querySelectorAll(".letter-words > p")) {
+      const s = getComputedStyle(p), size = parseFloat(s.fontSize), own = []; c.font = "400 " + s.fontSize + " " + s.fontFamily;
+      for (const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); walk.nextNode();) for (const { segment, index } of new Intl.Segmenter(p.lang).segment(walk.currentNode.data)) {
+        const r = document.createRange(); r.setStart(walk.currentNode, index); r.setEnd(walk.currentNode, index + segment.length);
+        const b = r.getClientRects()[0]; if (!b || !segment.trim()) continue;
+        const m = c.measureText(segment), base = b.top + m.fontBoundingBoxAscent; let line = own.find(l => Math.abs(l.base - base) < size * .4);
+        if (!line) own.push(line = { base, letters: [] });
+        line.letters.push({ size, x: b.left, r: b.right, y: base - m.actualBoundingBoxAscent, b: base + m.actualBoundingBoxDescent });
+      }
+      lines.push(...own.map(l => l.letters));
+    }
+    return Math.min(...lines.slice(1).flatMap((low, i) => lines[i].flatMap(a => low.filter(b => a.x < b.r && b.x < a.r).map(b => (b.y - a.b) / Math.min(a.size, b.size)))));`;
+  const fontsOf = async (tab, selector) => {
+    const { result: { root } } = await tab.send("DOM.getDocument"), { result: { nodeIds } } = await tab.send("DOM.querySelectorAll", { nodeId: root.nodeId, selector });
+    const used = await Promise.all(nodeIds.map(nodeId => tab.send("CSS.getPlatformFontsForNode", { nodeId })));
+    return [...new Set(used.flatMap(u => u.result.fonts.map(f => (f.isCustomFont ? "" : "of the device: ") + f.familyName)))];
+  };
+  const until = (tab, code) => tab.run(`const end = performance.now() + 15000; while (performance.now() < end) { const x = (() => { ${code} })(); if (x) return x; await new Promise(r => setTimeout(r, 20)); } throw new Error(${JSON.stringify(code)});`);
+  const picture = async (tab, label, l) => writeFileSync(join(out, `${name}-${label}-${l.code}.jpg`), Buffer.from((await tab.send("Page.captureScreenshot", { format: "jpeg", quality: 80 })).result.data, "base64"));
+  const one = async (tab, l) => {
+    const wrong = [], say = (ok, text) => { if (!ok) wrong.push(text); };
+    const address = part => `${site}/${part}#/2027/${Buffer.from(JSON.stringify([names.from, names.to, l.message.greetings[0].id, l.code])).toString("base64url")}`;
+    const fresh = async part => { await tab.send("Page.navigate", { url: "about:blank" }); await tab.send("Page.navigate", { url: address(part) }); await until(tab, `const e = document.getElementById("loading"); return e?.classList.contains("gone") && getComputedStyle(e).opacity === "0"`); };
+    const right = async (selector, text, part) => {
+      const found = await tab.run(`const e = document.querySelector(${JSON.stringify(selector)}); if (!e) return null; const o = e.closest("[lang]"); return { text: e.textContent, lang: o.lang, dir: getComputedStyle(e).direction };`);
+      say(found?.text === text && found.lang === l.code && found.dir === (rightToLeft.includes(l.code) ? "rtl" : "ltr"), `${part}: ${JSON.stringify(found)}`);
+      const fonts = await fontsOf(tab, selector);
+      say(fonts.length && !fonts.some(f => f.startsWith("of the device")), `${part}: the fonts are ${fonts}`);
+    };
+    await tab.send("DOM.enable"); await tab.send("CSS.enable");
+    await fresh(""); await until(tab, `return document.getElementById("rocket")`); await sleep(150);
+    await right("#rocket span", l.buttons.tap, "the rocket");
+    say(await tab.run(shown + `return inside(box(document.querySelector("#rocket span")))`), "the text at the rocket is not inside of the page");
+    await picture(tab, "rocket", l);
+    await tab.run(`document.getElementById("rocket").click()`); await until(tab, `return document.getElementById("skip")`);
+    for (const place of ["sydney", "seoul", "london"]) {
+      await tab.run(`window.stopAt = ${JSON.stringify(l.places[place])}; window.fast = 8`); await until(tab, `return window.fast === 0`); await sleep(60);
+      await right(".place-name", l.places[place], place);
+      say(await tab.run(shown + `const a = box(document.querySelector(".place")), b = document.getElementById("skip").getBoundingClientRect(); return inside(a) && b.right <= innerWidth && apart(a, { x: b.x, y: b.y, r: b.right, b: b.bottom })`), `${place}: the name is not inside of the page, or Skip covers it`);
+    }
+    await right("#skip", l.buttons.skip, "Skip");
+    await tab.run(`document.getElementById("skip").click(); window.stopAt = null; window.fast = 8`); await until(tab, `return document.getElementById("again")`);
+    await right("#again", l.buttons.again, "Watch again"); await right(".end .own", l.buttons.sendYourOwn, "Send your own");
+    say(await tab.run(shown + `const [a, b] = [...document.querySelectorAll(".end button")].map(e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, r: r.right, b: r.bottom }; }); return inside(a) && inside(b) && apart(a, b)`), "the buttons at the end are not inside of the page, or 1 covers the other");
+    const heard = await tab.run(`return [...document.querySelectorAll("main .sr[aria-live] p")].map(e => e.textContent)`);
+    say(JSON.stringify(heard) === JSON.stringify(messageOf(l)), `a screen reader hears ${JSON.stringify(heard)}`);
+    await fresh("?debug=text"); await until(tab, `return document.querySelector(".letter")`); await sleep(150);
+    for (const [selector, text] of [["year", l.calendar.redSheepYear.replace("{year}", "2027")], ...["greeting", "new-year", "wish", "signature"].map((s, i) => [s, messageOf(l)[i]])]) await right(".letter-" + selector, text, "the letter, " + selector);
+    await right(".letter .own", l.buttons.sendYourOwn, "the letter, Send your own");
+    say(await tab.run(shown + `const paper = document.querySelector(".letter-paper").getBoundingClientRect(); return [...document.querySelectorAll(".letter-words > *")].map(box).every(b => b.x >= paper.x + 10 && b.r <= paper.right - 10)`), "the letter: a text is wider than the paper");
+    const free = await tab.run(closest); say(free >= .05, `the letter: the free place between 2 lines is ${free.toFixed(3)}`);
+    await picture(tab, "letter", l);
+    check(l.code.padEnd(12) + l.englishName, wrong.length === 0 && tab.errors.length === 0, [...wrong, ...tab.errors].join("\n       "));
+    tab.errors.length = 0;
+  };
+  const waiting = [...all];
+  await Promise.all(tabs.map(async tab => { while (waiting.length) { const l = waiting.shift(); try { await one(tab, l); } catch (error) { check(l.code, false, String(error)); } } }));
+  check(`${all.length} languages`, all.length === 70);
 } else {
   await send("Page.navigate", { url: card }); await rocket(); await sleep(2500);
   await run(`window.frames_ = []; let last = performance.now(); const f = () => { const now = performance.now(); window.frames_.push([now, now - last]); last = now; requestAnimationFrame(f); }; requestAnimationFrame(f);`);

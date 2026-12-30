@@ -44,6 +44,12 @@
     "saturday": "토요일",
     "redSheepYear": "{year} 붉은 양의 해"
   },
+  "buttons": {
+    "tap": "로켓을 눌러 보세요",
+    "skip": "건너뛰기",
+    "again": "다시 보기",
+    "sendYourOwn": "나도 보내기"
+  },
   "site": {
     "page": {
       "loadingTitle": "잠시만 기다려 주세요",
@@ -94,11 +100,7 @@
       "heading": "{name}, 새해 카드가 도착했어요",
       "headingForAnyone": "새해 카드가 도착했어요",
       "picture": "종이 오리기 그림으로 떠나는 새해 여행: 시드니의 불꽃놀이, 서울 보신각의 종, 런던의 빅벤, 1월 1일로 넘어가는 달력, 그리고 새해 첫 해돋이",
-      "tap": "로켓을 눌러 보세요",
-      "skip": "건너뛰기",
-      "again": "다시 보기",
-      "backToLink": "링크로 돌아가기",
-      "sendYourOwn": "나도 보내기"
+      "backToLink": "링크로 돌아가기"
     },
     "builtWith": {
       "name": "Scala로 만들었어요",

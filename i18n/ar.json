@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "code": "ar",
+  "englishName": "Arabic",
+  "nativeName": "العربية",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "إلى {name}،",
+        "use": "General, gender-neutral dedication"
+      },
+      {
+        "id": "dear-f",
+        "text": "عزيزتي {name}،",
+        "use": "Warm, feminine"
+      },
+      {
+        "id": "dear-m",
+        "text": "عزيزي {name}،",
+        "use": "Warm, masculine"
+      },
+      {
+        "id": "respectful-f",
+        "text": "السيدة {name}،",
+        "use": "Formal, feminine"
+      },
+      {
+        "id": "respectful-m",
+        "text": "السيد {name}،",
+        "use": "Formal, masculine"
+      },
+      {
+        "id": "name",
+        "text": "{name}،",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "عام جديد سعيد!",
+    "newYearTall": "عام جديد|سعيد!",
+    "wish": "لتكن عافية اليوم بداية لسعادة الغد،|وليملأ دفء الأمل|كل أيام العام الجديد.",
+    "wishTall": "لتكن عافية اليوم|بداية لسعادة الغد،|وليملأ دفء الأمل|كل أيام العام الجديد.",
+    "signature": "من {sender}"
+  },
+  "places": {
+    "sydney": "سيدني، أستراليا",
+    "seoul": "سول، كوريا الجنوبية",
+    "london": "لندن، المملكة المتحدة"
+  },
+  "calendar": {
+    "december": "ديسمبر {year}",
+    "january": "يناير {year}",
+    "sunday": "الأحد",
+    "monday": "الاثنين",
+    "tuesday": "الثلاثاء",
+    "wednesday": "الأربعاء",
+    "thursday": "الخميس",
+    "friday": "الجمعة",
+    "saturday": "السبت",
+    "redSheepYear": "{year}، عام الخروف الأحمر"
+  },
+  "buttons": {
+    "tap": "اضغط على المركبة الفضائية",
+    "skip": "تخطي",
+    "again": "إعادة المشاهدة",
+    "sendYourOwn": "إرسال بطاقتك"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May today's good health be the start of tomorrow's happiness, and may the warmth of hope fill all the days of the new year.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap on the spaceship",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your card"
+  },
+  "confidence": "high",
+  "notes": "The names of the months are the ones that most Arabic countries know. Other names are usual in the Levant, in Iraq and in the Maghreb. The text below the rocket says spaceship, because `الصاروخ` is also a missile."
+}

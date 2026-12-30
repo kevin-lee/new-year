@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "code": "de",
+  "englishName": "German",
+  "nativeName": "Deutsch",
+  "message": {
+    "greetings": [
+      {
+        "id": "hello",
+        "text": "Hallo {name},",
+        "use": "General, gender-neutral"
+      },
+      {
+        "id": "dear-f",
+        "text": "Liebe {name},",
+        "use": "Warm, feminine"
+      },
+      {
+        "id": "dear-m",
+        "text": "Lieber {name},",
+        "use": "Warm, masculine"
+      },
+      {
+        "id": "respectful",
+        "text": "Guten Tag, {name},",
+        "use": "Polite, gender-neutral"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Frohes neues Jahr!",
+    "newYearTall": "Frohes|neues Jahr!",
+    "wish": "Möge ein gesundes Heute in ein glückliches Morgen führen|und jeder Tag im neuen Jahr|voller Wärme und Hoffnung sein.",
+    "wishTall": "Möge ein gesundes Heute|in ein glückliches Morgen führen|und jeder Tag im neuen Jahr|voller Wärme und Hoffnung sein.",
+    "signature": "Herzliche Grüße von {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australien",
+    "seoul": "Seoul, Südkorea",
+    "london": "London, Großbritannien"
+  },
+  "calendar": {
+    "december": "Dezember {year}",
+    "january": "Januar {year}",
+    "sunday": "Sonntag",
+    "monday": "Montag",
+    "tuesday": "Dienstag",
+    "wednesday": "Mittwoch",
+    "thursday": "Donnerstag",
+    "friday": "Freitag",
+    "saturday": "Samstag",
+    "redSheepYear": "{year}, Jahr des roten Schafs"
+  },
+  "buttons": {
+    "tap": "Rakete antippen",
+    "skip": "Überspringen",
+    "again": "Erneut ansehen",
+    "sendYourOwn": "Eigene Karte senden"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May a healthy today lead into a happy tomorrow, and may every day in the new year be full of warmth and hope.",
+    "signature": "Warm greetings from {sender}",
+    "redSheepYear": "{year}, Year of the red sheep",
+    "tap": "Tap rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send own card"
+  },
+  "confidence": "high",
+  "notes": ""
+}

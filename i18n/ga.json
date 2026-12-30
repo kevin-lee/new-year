@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "code": "ga",
+  "englishName": "Irish",
+  "nativeName": "Gaeilge",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "Chuig: {name}",
+        "use": "General dedication, name as a label"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Athbhliain faoi mhaise!",
+    "newYearTall": "Athbhliain|faoi mhaise!",
+    "wish": "Go dtuga sláinte an lae inniu sonas amárach,|agus go raibh gach lá den bhliain nua|lán de dhóchas a théann an croí.",
+    "wishTall": "Go dtuga sláinte an lae inniu|sonas amárach,|agus go raibh gach lá|den bhliain nua|lán de dhóchas a théann an croí.",
+    "signature": "Le dea-ghuí, {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, an Astráil",
+    "seoul": "Súl, an Chóiré Theas",
+    "london": "Londain, an Ríocht Aontaithe"
+  },
+  "calendar": {
+    "december": "Nollaig {year}",
+    "january": "Eanáir {year}",
+    "sunday": "Dé Domhnaigh",
+    "monday": "Dé Luain",
+    "tuesday": "Dé Máirt",
+    "wednesday": "Dé Céadaoin",
+    "thursday": "Déardaoin",
+    "friday": "Dé hAoine",
+    "saturday": "Dé Sathairn",
+    "redSheepYear": "{year}, Bliain na Caorach Deirge"
+  },
+  "buttons": {
+    "tap": "Tapáil an roicéad",
+    "skip": "Scipeáil",
+    "again": "Féach arís",
+    "sendYourOwn": "Seol do chárta féin"
+  },
+  "backTranslation": {
+    "newYear": "A prosperous/blessed New Year!",
+    "wish": "May the health of today bring happiness tomorrow, and may every day of the new year be full of hope that warms the heart.",
+    "signature": "With good wishes, {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own card"
+  },
+  "confidence": "medium",
+  "notes": ""
+}

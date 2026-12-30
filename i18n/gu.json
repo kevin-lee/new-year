@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "gu",
+  "englishName": "Gujarati",
+  "nativeName": "ગુજરાતી",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "પ્રિય {name},",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "આદરણીય {name},",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "નવા વર્ષની શુભેચ્છાઓ!",
+    "newYearTall": "નવા વર્ષની|શુભેચ્છાઓ!",
+    "wish": "આજની તંદુરસ્તી આવતીકાલની ખુશી લાવે,|અને નવા વર્ષનો દરેક દિવસ|આશાની હૂંફથી ભરેલો રહે.",
+    "wishTall": "આજની તંદુરસ્તી|આવતીકાલની ખુશી લાવે,|અને નવા વર્ષનો દરેક દિવસ|આશાની હૂંફથી ભરેલો રહે.",
+    "signature": "{sender} તરફથી"
+  },
+  "places": {
+    "sydney": "સિડની, ઑસ્ટ્રેલિયા",
+    "seoul": "સિયોલ, દક્ષિણ કોરિયા",
+    "london": "લંડન, યુનાઇટેડ કિંગડમ"
+  },
+  "calendar": {
+    "december": "ડિસેમ્બર {year}",
+    "january": "જાન્યુઆરી {year}",
+    "sunday": "રવિવાર",
+    "monday": "સોમવાર",
+    "tuesday": "મંગળવાર",
+    "wednesday": "બુધવાર",
+    "thursday": "ગુરુવાર",
+    "friday": "શુક્રવાર",
+    "saturday": "શનિવાર",
+    "redSheepYear": "{year}, લાલ ઘેટાનું વર્ષ"
+  },
+  "buttons": {
+    "tap": "રૉકેટ પર ટૅપ કરો",
+    "skip": "છોડી દો",
+    "again": "ફરી જુઓ",
+    "sendYourOwn": "તમે પણ મોકલો"
+  },
+  "backTranslation": {
+    "newYear": "Best wishes of the New Year!",
+    "wish": "May today's good health bring tomorrow's happiness, and may every day of the new year remain filled with the warmth of hope.",
+    "signature": "From {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap on the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "You send too"
+  },
+  "confidence": "high",
+  "notes": ""
+}

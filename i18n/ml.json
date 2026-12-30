@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "code": "ml",
+  "englishName": "Malayalam",
+  "nativeName": "മലയാളം",
+  "message": {
+    "greetings": [
+      {
+        "id": "dear",
+        "text": "പ്രിയപ്പെട്ട {name},",
+        "use": "General, warm"
+      },
+      {
+        "id": "respectful",
+        "text": "ബഹുമാനപ്പെട്ട {name},",
+        "use": "Formal and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "പുതുവത്സര ആശംസകൾ!",
+    "newYearTall": "പുതുവത്സര|ആശംസകൾ!",
+    "wish": "ഇന്നത്തെ ആരോഗ്യം നാളെ സന്തോഷമേകട്ടെ,|പുതുവർഷത്തിലെ ഓരോ ദിനത്തിലും|പ്രതീക്ഷയുടെ ഊഷ്മളത നിറയട്ടെ.",
+    "wishTall": "ഇന്നത്തെ ആരോഗ്യം|നാളെ സന്തോഷമേകട്ടെ,|പുതുവർഷത്തിലെ ഓരോ ദിനത്തിലും|പ്രതീക്ഷയുടെ ഊഷ്മളത|നിറയട്ടെ.",
+    "signature": "ആശംസകളോടെ, {sender}"
+  },
+  "places": {
+    "sydney": "സിഡ്നി, ഓസ്‌ട്രേലിയ",
+    "seoul": "സോൾ, ദക്ഷിണ കൊറിയ",
+    "london": "ലണ്ടൻ, യുണൈറ്റഡ് കിംഗ്ഡം"
+  },
+  "calendar": {
+    "december": "ഡിസംബർ {year}",
+    "january": "ജനുവരി {year}",
+    "sunday": "ഞായറാഴ്ച",
+    "monday": "തിങ്കളാഴ്ച",
+    "tuesday": "ചൊവ്വാഴ്ച",
+    "wednesday": "ബുധനാഴ്ച",
+    "thursday": "വ്യാഴാഴ്ച",
+    "friday": "വെള്ളിയാഴ്ച",
+    "saturday": "ശനിയാഴ്ച",
+    "redSheepYear": "{year}, ചുവന്ന ചെമ്മരിയാടിന്റെ വർഷം"
+  },
+  "buttons": {
+    "tap": "റോക്കറ്റിൽ ടാപ്പ് ചെയ്യുക",
+    "skip": "ഒഴിവാക്കുക",
+    "again": "വീണ്ടും കാണുക",
+    "sendYourOwn": "നിങ്ങളും അയയ്ക്കുക"
+  },
+  "backTranslation": {
+    "newYear": "New Year wishes!",
+    "wish": "May today's health give happiness tomorrow, and may the warmth of hope fill every day of the new year.",
+    "signature": "With wishes, {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap on the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "You send too"
+  },
+  "confidence": "medium",
+  "notes": ""
+}

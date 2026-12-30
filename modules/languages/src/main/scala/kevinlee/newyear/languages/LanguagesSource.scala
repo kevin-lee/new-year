@@ -1,6 +1,7 @@
 package kevinlee.newyear.languages
 
 import cats.data.NonEmptyList
+import cats.syntax.all.*
 
 /** Writes the Scala code of the languages. The code gives each text by its name to the types in the package
   * `kevinlee.newyear.i18n` of `core`, so the compiler finds a text that is missing or that nothing uses.
@@ -66,6 +67,7 @@ object LanguagesSource {
        |    code = ${literal(language.code)},
        |    englishName = ${literal(language.englishName)},
        |    nativeName = ${literal(language.nativeName)},
+       |    spacing = WordSpacing.${WordSpacing.of(language.code).show},
        |    message = MessageTexts(
        |      greetings = NonEmptyList.of(
        |$greetings      ),

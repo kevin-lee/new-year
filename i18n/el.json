@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "code": "el",
+  "englishName": "Greek",
+  "nativeName": "Ελληνικά",
+  "message": {
+    "greetings": [
+      {
+        "id": "to",
+        "text": "Προς: {name}",
+        "use": "General dedication with the name as a label"
+      },
+      {
+        "id": "name",
+        "text": "{name}",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Καλή χρονιά!",
+    "newYearTall": "Καλή|χρονιά!",
+    "wish": "Η υγεία του σήμερα ας φέρει χαρά στο αύριο,|κι ας είναι κάθε μέρα της νέας χρονιάς|γεμάτη ζεστασιά κι ελπίδα.",
+    "wishTall": "Η υγεία του σήμερα|ας φέρει χαρά στο αύριο,|κι ας είναι κάθε μέρα|της νέας χρονιάς|γεμάτη ζεστασιά κι ελπίδα.",
+    "signature": "Με τις καλύτερες ευχές, {sender}"
+  },
+  "places": {
+    "sydney": "Σίδνεϊ, Αυστραλία",
+    "seoul": "Σεούλ, Νότια Κορέα",
+    "london": "Λονδίνο, Ηνωμένο Βασίλειο"
+  },
+  "calendar": {
+    "december": "Δεκέμβριος {year}",
+    "january": "Ιανουάριος {year}",
+    "sunday": "Κυριακή",
+    "monday": "Δευτέρα",
+    "tuesday": "Τρίτη",
+    "wednesday": "Τετάρτη",
+    "thursday": "Πέμπτη",
+    "friday": "Παρασκευή",
+    "saturday": "Σάββατο",
+    "redSheepYear": "{year}, Έτος του Κόκκινου Προβάτου"
+  },
+  "buttons": {
+    "tap": "Πατήστε τον πύραυλο",
+    "skip": "Παράλειψη",
+    "again": "Δείτε ξανά",
+    "sendYourOwn": "Στείλτε τη δική σας κάρτα"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May the health of today bring joy to tomorrow, and may every day of the new year be full of warmth and hope.",
+    "signature": "With the best wishes, {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own card"
+  },
+  "confidence": "high",
+  "notes": ""
+}

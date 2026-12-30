@@ -6,6 +6,7 @@ import kevinlee.newyear.card.Color.hex
 import kevinlee.newyear.card.Ease.*
 import kevinlee.newyear.card.{CardTime, Color, YearAnimal}
 import kevinlee.newyear.i18n.CalendarTexts.*
+import kevinlee.newyear.paint.Canvas2d.*
 import kevinlee.newyear.sheet.*
 
 /** The place of the calendar. `scale` is in pixels for a unit, `x` and `y` are its top, and the circle around the day is at
@@ -53,6 +54,15 @@ final private[paint] class CalendarPage(pen: Pen, postcards: Vector[Canvas2d]) {
     case YearAnimal.Sheep => sheep()
   }
 
+  /** A text in the language of the card, in the middle of the page. A text that is too long for the page gets smaller letters. */
+  private def words(content: CardContent, s: String, y: Double, size: Double, color: Color): Unit = {
+    val family = content.font.stack
+    c.font = s"400 ${size}px $family"
+    val fit    = math.min(1.0, CalendarPage.TextWidth / c.measureText(s).width)
+    c.turn(content.language.direction)
+    text(s, 0, y, size * fit, color, family, 400)
+  }
+
   private def page(day: CalendarDay, content: CardContent): Unit = {
     val texts = content.language.calendar
     val year  = content.year
@@ -61,14 +71,14 @@ final private[paint] class CalendarPage(pen: Pen, postcards: Vector[Canvas2d]) {
     day match {
       case CalendarDay.LastOfOldYear =>
         box(-50, 12, 100, 116, hex("#fff8e8"))
-        text(texts.december.fill(year.old.toString), 0, 31, 12, hex("#41352c"))
+        words(content, texts.december.fill(year.old.toString), 31, 12, hex("#41352c"))
         text("31", 0, 91, 66, hex("#241c18"), CardFonts.Number, 800)
-        text(texts.nameOf(year.lastDay), 0, 114, 12, grey)
+        words(content, texts.nameOf(year.lastDay), 114, 12, grey)
       case CalendarDay.FirstOfNewYear =>
         box(-50, 12, 100, 116, hex("#fffdf6"))
-        text(texts.january.fill(year.number.toString), 0, 31, 12, red)
+        words(content, texts.january.fill(year.number.toString), 31, 12, red)
         text("1", 0, 82, 47, red, CardFonts.Number, 800)
-        text(texts.nameOf(year.firstDay), 0, 122.5, 8.6, grey)
+        words(content, texts.nameOf(year.firstDay), 122.5, 8.6, grey)
         saved {
           c.translate(-16, 92)
           c.scale(0.64, 0.64)
@@ -307,12 +317,15 @@ final private[paint] class CalendarPage(pen: Pen, postcards: Vector[Canvas2d]) {
         disc(x, 7, 2.6, hex("#5c140b"))
         line(s"M$x 7V-5", hex("#6e6257"), 2.4)
       }
-      text(s"${content.year.old} - ${content.year.number}", 0, 9.2, 7.4, hex("#ffe9c4"))
+      words(content, s"${content.year.old} - ${content.year.number}", 9.2, 7.4, hex("#ffe9c4"))
     }
   }
 }
 
 private[paint] object CalendarPage {
+
+  /** The widest text on the page, which is 100 units wide. */
+  private val TextWidth: Double = 88.0
 
   /** The opacity of `count` papers on each other when each one has the opacity `a`. */
   private def stacked(a: Double, count: Double): Double = 1.0 - math.pow(1.0 - a, count)

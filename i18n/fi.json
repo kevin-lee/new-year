@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "code": "fi",
+  "englishName": "Finnish",
+  "nativeName": "Suomi",
+  "message": {
+    "greetings": [
+      {
+        "id": "hello",
+        "text": "Hei {name}!",
+        "use": "General, warm and gender-neutral"
+      },
+      {
+        "id": "dear",
+        "text": "Rakas {name},",
+        "use": "Close and affectionate"
+      },
+      {
+        "id": "respectful",
+        "text": "Hyvä {name},",
+        "use": "Polite and respectful"
+      },
+      {
+        "id": "name",
+        "text": "{name},",
+        "use": "Only the name"
+      }
+    ],
+    "newYear": "Hyvää uutta vuotta!",
+    "newYearTall": "Hyvää|uutta vuotta!",
+    "wish": "Tuokoon terveys tänään onnea huomiseen,|ja täyttäköön lämmin toivo|uuden vuoden jokaisen päivän.",
+    "wishTall": "Tuokoon terveys tänään|onnea huomiseen,|ja täyttäköön lämmin toivo|uuden vuoden jokaisen päivän.",
+    "signature": "Terveisin {sender}"
+  },
+  "places": {
+    "sydney": "Sydney, Australia",
+    "seoul": "Soul, Etelä-Korea",
+    "london": "Lontoo, Iso-Britannia"
+  },
+  "calendar": {
+    "december": "Joulukuu {year}",
+    "january": "Tammikuu {year}",
+    "sunday": "Sunnuntai",
+    "monday": "Maanantai",
+    "tuesday": "Tiistai",
+    "wednesday": "Keskiviikko",
+    "thursday": "Torstai",
+    "friday": "Perjantai",
+    "saturday": "Lauantai",
+    "redSheepYear": "{year}, punaisen lampaan vuosi"
+  },
+  "buttons": {
+    "tap": "Napauta rakettia",
+    "skip": "Ohita",
+    "again": "Katso uudelleen",
+    "sendYourOwn": "Lähetä oma kortti"
+  },
+  "backTranslation": {
+    "newYear": "Happy New Year!",
+    "wish": "May health today bring happiness to tomorrow, and may warm hope fill every day of the new year.",
+    "signature": "With greetings {sender}",
+    "redSheepYear": "{year}, Year of the Red Sheep",
+    "tap": "Tap the rocket",
+    "skip": "Skip",
+    "again": "Watch again",
+    "sendYourOwn": "Send your own card"
+  },
+  "confidence": "high",
+  "notes": ""
+}
