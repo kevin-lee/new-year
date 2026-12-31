@@ -104,6 +104,21 @@
     0 0 16px rgba(255, 160, 70, 0.8);
 }
 
+/* A wide page with less height than this has no place for the text below the ring, for example a phone on its side. So the text is
+ * on the right of it, on the water. The rocket is up to 2vw to the right of the middle of the page. A page that is
+ * narrower than 9 / 10 is tall for `Pen` too. The rocket is higher there, and the text fits below it.
+ */
+@media (min-aspect-ratio: 9 / 10) and (max-height: 700px) {
+  .rocket span {
+    left: calc(100% + 18px);
+    top: 50%;
+    max-width: calc(50vw - var(--r, 40px) * 1.1 - 18px - max(3vw, 2vw + env(safe-area-inset-right)));
+    transform: translateY(-50%);
+    font-size: min(27px, 5vw);
+    text-align: left;
+  }
+}
+
 @keyframes rocket-pump {
   from {
     opacity: 0.75;

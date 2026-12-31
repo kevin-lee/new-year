@@ -722,6 +722,7 @@ if (what === "flow") {
     await fresh(""); await until(tab, `return document.getElementById("rocket")`); await sleep(150);
     await right("#rocket span", l.buttons.tap, "the rocket");
     say(await tab.run(shown + `return inside(box(document.querySelector("#rocket span")))`), "the text at the rocket is not inside of the page");
+    say(await tab.run(shown + `const text = box(document.querySelector("#rocket span")); return ["rocket", "built-with-button"].every(id => { const r = document.getElementById(id).getBoundingClientRect(); return apart(text, { x: r.x, y: r.y, r: r.right, b: r.bottom }); })`), "the text at the rocket is over the ring or the badge");
     await picture(tab, "rocket", l);
     await tab.run(`document.getElementById("rocket").click()`); await until(tab, `return document.getElementById("skip")`);
     for (const place of ["sydney", "seoul", "london"]) {
