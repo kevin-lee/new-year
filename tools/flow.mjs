@@ -19,7 +19,7 @@
 //        not touch each other. It writes 2 pictures for each language: the rocket and the letter.
 // site: the site in each language: the form, the page with the link and the pop-ups. The language and the direction of the page, the
 //        fonts of the hand-written texts, and the hints, which must fit in their inputs. No text is wider than its place. It writes
-//        2 pictures for each language: the form and the link.
+//        3 pictures for each language: the form, the languages of the site and the link.
 // speed: plays the whole card, and tells the frames per second of each part.
 // --slow makes the processor n times slower. The graphics chip keeps its speed, so this is not the speed of a phone. See `tools/speed`.
 // calm:  the visitor asked the device for less motion. The card moves also then.
@@ -470,6 +470,25 @@ if (what === "flow") {
   await fresh(site + "/"); await popUp("message-language", "languages-dialog");
   await fail("the languages"); await shot("languages"); await escape("the languages", "languages-dialog", "message-language");
 
+  await fresh(site + "/"); await popUp("site-language", "languages-dialog");
+  await fail("the languages of the site"); await escape("the languages of the site", "languages-dialog", "site-language");
+
+  // The language of the site by its English name, with the keyboard only. Then the language of the message, and From gets the focus.
+  await fresh(site + "/"); await popUp("site-language", "languages-dialog"); await send("Input.insertText", { text: "germ" }); await sleep(200); await press("Enter", 13, "\r"); await sleep(400);
+  check("the search changes the language of the site", (await run(`return document.documentElement.lang + document.querySelector("h1").textContent`)) === "deEine Neujahrskarte verschicken", await run(`return document.documentElement.lang + document.querySelector("h1").textContent`));
+  check("the button of the site has the focus again", (await state()).focus === "site-language" && !(await state()).dialog, JSON.stringify(await state()));
+  await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: "\r", autoRepeat: true }); await sleep(300);
+  check("a held Enter key does not open the languages of the site again", await run(`return !document.getElementById("languages-dialog")`));
+  await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
+  for (const code of ["ko", "de"]) {
+    await popUp("site-language", "languages-dialog"); const row = `document.querySelector('#language-list li:has([lang="${code}"])')`;
+    await run(`${row}.scrollIntoView({ block: "center" })`); await sleep(100); await click(row, code); await sleep(400);
+    check(`a click on ${code} changes the language of the site and closes the pop-up`, (await run(`return document.documentElement.lang`)) === code && !(await state()).dialog, JSON.stringify(await state()));
+  }
+  await popUp("message-language", "languages-dialog"); await send("Input.insertText", { text: "french" }); await sleep(200); await press("Enter", 13, "\r"); await sleep(400);
+  check("From has the focus after the language of the message, with its hint", await run(`const e = document.activeElement; return e.id === "card-from" && e.placeholder === "Dein Name"`), JSON.stringify(await state()));
+  await run(`localStorage.clear()`);
+
   await fresh(site + "/"); await popUp("built-with-button", "built-with");
   await fail("the badge on the form"); await escape("the badge on the form", "built-with", "built-with-button");
 
@@ -609,7 +628,11 @@ if (what === "flow") {
     say(await tab.run(`const [a, b] = ["#site-language", "#built-with-button"].map(s => document.querySelector(s).getBoundingClientRect()); return a.right <= innerWidth && b.x >= 0 && (b.right <= a.x || a.right <= b.x || a.bottom <= b.y || b.bottom <= a.y)`), "the language of the site and the badge are over each other");
     await press(`document.getElementById("make-card")`); await sleep(60); await cut("form.card", "the errors");
     await tab.run(`for (const [id, text] of [["card-from", "Noah"], ["card-to", "Emma"]]) { const e = document.getElementById(id); e.value = text; e.dispatchEvent(new Event("input", { bubbles: true })); }`); await sleep(80);
-    await picture("form"); await press(`document.getElementById("message-language")`); await until(`return document.getElementById("languages-dialog")?.open`); await sleep(60);
+    await picture("form"); await press(`document.getElementById("site-language")`); await until(`return document.getElementById("languages-dialog")?.open`); await sleep(60);
+    await cut("#languages-dialog", "the pop-up with the languages of the site"); await fonts("#languages-title"); await picture("languages");
+    say(await tab.run(`return document.querySelectorAll("#language-list li").length`) === all.length && await tab.run(`return document.querySelector("#language-list [aria-current] .native").textContent`) === l.nativeName, "the list of the languages of the site");
+    await tab.run(`document.getElementById("languages-dialog").close()`); await until(`return !document.getElementById("languages-dialog")`);
+    await press(`document.getElementById("message-language")`); await until(`return document.getElementById("languages-dialog")?.open`); await sleep(60);
     await cut("#languages-dialog", "the pop-up with the languages"); await fonts("#languages-title");
     say(await tab.run(`const e = document.getElementById("language-search"), c = document.createElement("canvas").getContext("2d"), s = getComputedStyle(e); c.font = s.font; return c.measureText(e.placeholder).width <= e.clientWidth - 24`), "the hint of the search is too wide");
     await tab.run(`document.getElementById("languages-dialog").close()`); await until(`return !document.getElementById("languages-dialog")`);

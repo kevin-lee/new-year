@@ -81,8 +81,10 @@ object EnterKey {
       case input: dom.HTMLInputElement if e.key === "Enter" && Option(input.form).isDefined =>
         run(e, actionOf(isComposing(e), e.repeat, nextOf(input)))
       // The browser clicks a button again and again while the visitor holds Enter down, also when the focus came to it
-      // with the same press. That must not open the pop-up with the languages or submit the form.
-      case button: dom.HTMLButtonElement if e.key === "Enter" && Option(button.form).isDefined =>
+      // with the same press, for example after a choice of the language of the site. That must not open the pop-up with the
+      // languages or submit the form.
+      case button: dom.HTMLButtonElement
+          if e.key === "Enter" && (Option(button.form).isDefined || button.hasAttribute("aria-haspopup")) =>
         run(e, actionOf(isComposing(e), e.repeat, none))
       case _ => ()
     }

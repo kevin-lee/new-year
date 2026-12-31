@@ -86,15 +86,25 @@ object LanguageSearch {
   }
 }
 
-/** The pop-up with the languages of a message. `marked` is the language that Enter chooses. It is empty when the search
-  * finds nothing. `chosen` is true after the sender chose a language, while the browser closes the pop-up.
+/** What the visitor chooses a language for. */
+enum LanguageTarget derives Eq, Show {
+  case Site
+  case Message
+}
+
+/** The pop-up with the languages of the site or of a message, see `target`. `marked` is the language that Enter chooses.
+  * It is empty when the search finds nothing. `chosen` is true after the visitor chose a language, while the browser
+  * closes the pop-up.
   */
-final case class LanguagePicker(query: String, marked: Option[Language], chosen: Boolean) derives Eq, Show
+final case class LanguagePicker(target: LanguageTarget, query: String, marked: Option[Language], chosen: Boolean)
+    derives Eq,
+      Show
 
 object LanguagePicker {
 
   /** The pop-up when it opens, with the mark on the language of now. */
-  def start(current: Language): LanguagePicker = LanguagePicker("", current.some, chosen = false)
+  def start(target: LanguageTarget, current: Language): LanguagePicker =
+    LanguagePicker(target, "", current.some, chosen = false)
 
   extension (picker: LanguagePicker) {
 

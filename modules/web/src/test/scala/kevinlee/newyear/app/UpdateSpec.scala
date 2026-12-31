@@ -55,6 +55,8 @@ object UpdateSpec extends Properties {
     property("no page view has a name, and no title before the first one", privatePageViews),
     example("the message follows the language of the site until the sender chooses another one", messageFollows),
     example("the language of a card stays the one of its link", cardKeepsLanguage),
+    example("after a choice of the language of the message, From has the focus", afterMessageLanguage),
+    example("the search of the pop-up changes the language of the site too", siteLanguagePopUp),
     example("the title of the browser gets the name after the Google tag is ready", titleGetsName),
     example("the pop-ups open as dialogs, and the focus goes back when they close", popUps),
     example("a move to another page closes the pop-ups", popUpOnOtherPage),
@@ -559,15 +561,64 @@ object UpdateSpec extends Properties {
     List(
       effects(home, Msg.OpenBuiltWith) ==== List(Effect.ShowDialog(Ids.BuiltWithDialog)),
       effects(home, Msg.OpenBuiltWith, Msg.BuiltWithClosed).lastOption ==== Some(Effect.Focus(Ids.BuiltWithButton)),
-      effects(home, Msg.OpenLanguages) ==== List(
+      effects(home, Msg.OpenLanguages(LanguageTarget.Message)) ==== List(
         Effect.ShowDialogAt(Ids.LanguagesDialog, Ids.messageLanguage(english))
       ),
-      effects(home, Msg.OpenLanguages, Msg.LanguagesClosed).lastOption ==== Some(Effect.Focus(Ids.MessageLanguage)),
+      effects(home, Msg.OpenLanguages(LanguageTarget.Message), Msg.LanguagesClosed).lastOption ==== Some(
+        Effect.Focus(Ids.MessageLanguage)
+      ),
     )
   )
 
+  /** The effects of the last message. */
+  private def lastEffects(msgs: Msg*): List[Effect] = {
+    val (before, _) = Update.all(home, msgs.toList.dropRight(1))
+    val (_, found)  = Update.all(before, msgs.toList.takeRight(1))
+    found
+  }
+
+  /** The language of the message is the first input, so From comes after it. */
+  def afterMessageLanguage: Result = inKorean { korean =>
+    val open = Msg.OpenLanguages(LanguageTarget.Message)
+    Result.all(
+      List(List(Msg.FromTyped("Noah"), Msg.ToTyped("Emma")), Nil).map(typed =>
+        lastEffects((typed ++ List(open, Msg.MessageLanguageChosen(korean.language), Msg.LanguagesClosed))*) ====
+          List(Effect.FocusWhenDrawn(Ids.From))
+      )
+    )
+  }
+
+  /** The search of the pop-up finds a language of the site by its English name too. */
+  def siteLanguagePopUp: Result = inKorean { korean =>
+    val open   = Msg.OpenLanguages(LanguageTarget.Site)
+    val chosen = List(open, Msg.LanguageSearched("korean"), Msg.MarkedLanguageChosen)
+    val model  = after(home, chosen*)
+    Result.all(
+      List(
+        lastEffects(open) ==== List(Effect.ShowDialogAt(Ids.LanguagesDialog, Ids.messageLanguage(english))),
+        model.site ==== korean,
+        lastEffects(chosen*).contains(Effect.StoreSiteLanguage(korean)) ==== true,
+        lastEffects(chosen*).contains(Effect.HideDialog(Ids.LanguagesDialog)) ==== true,
+        // With a choice and with Escape, the focus goes back to the button.
+        lastEffects((chosen :+ Msg.LanguagesClosed)*) ==== List(Effect.Focus(Ids.SiteLanguage)),
+        lastEffects(open, Msg.LanguagesClosed) ==== List(Effect.Focus(Ids.SiteLanguage)),
+        // The mark starts at the language of the site, also when the message has another one.
+        after(home, Msg.MessageLanguageChosen(korean.language), open)
+          .languagePicker
+          .flatMap(_.marked) ==== english.some,
+        // The language of the message that the sender chose stays.
+        after(
+          home,
+          (Msg.MessageLanguageChosen(korean.language) :: open :: Msg.LanguageSearched("french") ::
+            Msg.MarkedLanguageChosen :: Nil)*
+        ).form.language ==== korean.language,
+      )
+    )
+  }
+
   def popUpOnOtherPage: Result = {
-    val model = after(home, Msg.OpenBuiltWith, Msg.OpenLanguages, Msg.RouteChanged(Route.Card(card)))
+    val model =
+      after(home, Msg.OpenBuiltWith, Msg.OpenLanguages(LanguageTarget.Message), Msg.RouteChanged(Route.Card(card)))
     (model.builtWithOpen, model.languagePicker.isDefined) ==== ((false, false))
   }
 }

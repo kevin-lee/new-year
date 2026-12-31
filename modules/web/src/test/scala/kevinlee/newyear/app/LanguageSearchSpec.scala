@@ -140,24 +140,34 @@ object LanguageSearchSpec extends Properties {
   private def code(picker: LanguagePicker): Option[String] = picker.marked.map(_.code)
 
   def marks: Result = SiteLanguage.parse("ko").map(_.language).fold(Result.failure) { current =>
-    val start                                   = LanguagePicker.start(current)
+    val start                                   = LanguagePicker.start(LanguageTarget.Message, current)
     def searched(query: String): LanguagePicker = start.searched(query, english, current)
     Result.all(
       List(
-        start ==== LanguagePicker("", current.some, chosen = false),
-        searched("turk") ==== LanguagePicker("turk", english.map(_.language).find(_.code === "tr"), chosen = false),
-        searched("xyz") ==== LanguagePicker("xyz", none, chosen = false),
-        searched("turk").searched(" ", english, current) ==== LanguagePicker(" ", current.some, chosen = false),
+        start ==== LanguagePicker(LanguageTarget.Message, "", current.some, chosen = false),
+        searched("turk") ==== LanguagePicker(
+          LanguageTarget.Message,
+          "turk",
+          english.map(_.language).find(_.code === "tr"),
+          chosen = false
+        ),
+        searched("xyz") ==== LanguagePicker(LanguageTarget.Message, "xyz", none, chosen = false),
+        searched("turk").searched(" ", english, current) ==== LanguagePicker(
+          LanguageTarget.Message,
+          " ",
+          current.some,
+          chosen = false
+        ),
       )
     )
   }
 
   def moves: Result = {
     val current = Languages.English.language
-    val start   = LanguagePicker.start(current)
+    val start   = LanguagePicker.start(LanguageTarget.Message, current)
     val first   = english.headOption.map(_.language.code)
     val last    = english.lastOption.map(_.language)
-    val atEnd   = LanguagePicker("", last, chosen = false)
+    val atEnd   = LanguagePicker(LanguageTarget.Message, "", last, chosen = false)
     val three   = start.searched("ja", english, current)
     val none    = start.searched("xyz", english, current)
     Result.all(

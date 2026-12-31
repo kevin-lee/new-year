@@ -2,7 +2,7 @@
 
 A site to send a Happy New Year card with a link: https://new-year.kevinly.dev
 
-1. The sender types the names (From and To), selects the language of the message, and selects how the message starts. For a card with no name, the sender selects `Send without a name`.
+1. The sender selects the language of the message, types the names (From and To), and selects how the message starts. The hint in From depends on the language, so the language is the first input. For a card with no name, the sender selects `Send without a name`.
 2. The site shows a link and its QR code. A link with more than 1,452 characters, for example with 21 family emoji in each name, needs a QR code that is hard to scan, so the page shows no code and tells the sender. The sender can look at the card first.
 3. The link opens the card. The receiver taps the rocket, and a 34-second animation starts with sound and background music: the fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar that turns to 1 January 2027, and the first sunrise with the message.
 4. `Skip` goes to the sunrise. At the end there are `Watch again` and `Send your own`.
@@ -74,7 +74,7 @@ The card also moves for a visitor who asks the device for less motion (`prefers-
 
 ## Languages
 
-The site and a card can be in 70 languages. The site takes the first language of the browser that it has, and the visitor can select another one. Each language is one file in the folder `i18n`, and the build checks it:
+The site and a card can be in 70 languages. The site takes the first language of the browser that it has, and the visitor can select another one with the button that has a globe. Its pop-up and the one of the language of the message have the same search (`LanguagesView`). Each language is one file in the folder `i18n`, and the build checks it:
 
 - `message` has the greetings, the wish and the signature. The signature can be only `{sender}`, for example when the right words around the name depend on the receiver, such as `드림` or `가` in Korean, and `Love,` or `From` in English. Then the sender types them in From, and the hint there says so (`fromHintAsTyped` or `fromHintExample`).
 - `places` has the names of the 3 places, `calendar` has the texts of the wall calendar, and `buttons` has the texts of the buttons on the card.

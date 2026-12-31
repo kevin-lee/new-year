@@ -44,8 +44,8 @@ enum Msg {
   case VisitCard
   case ChangeNames
 
-  // the pop-up with the languages of a message
-  case OpenLanguages
+  // the pop-up with the languages of the site or of a message
+  case OpenLanguages(target: LanguageTarget)
   case LanguageSearched(query: String)
 
   /** An arrow key moved the mark in the list, down with a positive number. */

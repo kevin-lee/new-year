@@ -3,7 +3,7 @@ package kevinlee.newyear.view
 import cats.syntax.all.*
 import kevinlee.newyear.app.*
 import kevinlee.newyear.card.{CardPlace, CardStage}
-import kevinlee.newyear.i18n.{Language, Languages, SiteLanguage, SiteTexts}
+import kevinlee.newyear.i18n.{Language, SiteLanguage, SiteTexts}
 import kevinlee.newyear.message.{LineRole, MessageFont, MessageLayout}
 import kevinlee.newyear.model.{NewYearCard, PersonName, TextDirection}
 import kevinlee.newyear.util.{CardPlayer, EnterKey, LinkCopier}
@@ -53,26 +53,9 @@ object PageView {
 
   // --- the languages ---------------------------------------------------------------------------------
 
-  /** The switch for the language of the site. Each language has its own name. */
+  /** The button for the language of the site. */
   private def siteLanguages(site: SiteLanguage): Html[Msg] =
-    div(cls := "languages")(
-      select(
-        id := Ids.SiteLanguage,
-        attribute("aria-label", site.texts.page.language),
-        onChange(code => SiteLanguage.parse(code).fold(Msg.NoOp)(Msg.SiteLanguageChosen.apply)),
-      )(
-        Languages
-          .sites
-          .map(_.language)
-          .map(language =>
-            option(
-              value := language.code,
-              attribute("lang", language.code),
-              selected(language === site.language),
-            )(text(language.nativeName))
-          )
-      )
-    )
+    div(cls := "languages")(LanguagesView.siteOpener(site))
 
   // --- the form --------------------------------------------------------------------------------------
 
@@ -104,6 +87,8 @@ object PageView {
       notice,
       h1(text(texts.title)),
       p(cls := "lead")(text(texts.lead)),
+      // The hint of From depends on this language, so it is the first input.
+      LanguagesView.opener(texts, form.language),
       field(
         Ids.From,
         texts.from,
@@ -121,13 +106,12 @@ object PageView {
         if (form.withoutName) "" else form.to,
         Option.when(form.checked && form.receiverMissing)(texts.toMissing),
         List(
-          attribute(EnterKey.NextId, Ids.MessageLanguage),
+          attribute(EnterKey.NextId, Ids.greeting(form.greeting)),
           attribute(EnterKey.NextIdWhenEmpty, Ids.WithoutName),
           disabled(form.withoutName),
         ),
         Msg.ToTyped.apply,
       )(withoutName(texts, form.withoutName)),
-      LanguagesView.opener(texts, form.language),
       greetings(texts, form),
       button(id := Ids.MakeCard, cls := "main", attribute("type", "submit"))(text(texts.submit)),
     )
@@ -139,7 +123,7 @@ object PageView {
       input(
         id := Ids.WithoutName,
         attribute("type", "checkbox"),
-        attribute(EnterKey.NextId, Ids.MessageLanguage),
+        attribute(EnterKey.NextId, Ids.MakeCard),
         checked(selected),
         onEvent("change", (event: dom.Event) => withoutNameIn(event)),
       ),
