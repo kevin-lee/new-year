@@ -25,7 +25,7 @@
     "newYearTall": "新年快樂！",
     "wish": "願健康的今天帶來幸福的明天，|願新的一年裡，每一天|都充滿溫暖的希望。",
     "wishTall": "願健康的今天|帶來幸福的明天，|願新的一年裡，每一天|都充滿溫暖的希望。",
-    "signature": "來自{sender}的祝福"
+    "signature": "{sender}"
   },
   "places": {
     "sydney": "澳洲雪梨",
@@ -53,7 +53,7 @@
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May a healthy today bring a happy tomorrow, and in the new year, may every day be filled with warm hope.",
-    "signature": "Good wishes from {sender}",
+    "signature": "{sender}",
     "redSheepYear": "{year}, Dingwei Year of the Sheep",
     "tap": "Tap the rocket",
     "skip": "Skip",

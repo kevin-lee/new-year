@@ -15,7 +15,10 @@ object PageViewSpec extends Properties {
 
   override def tests: List[Test] = List(
     example("the form has the inputs From and To, and the greetings only with a name in To", inputs),
-    example("the hint of From tells when the card shows the name as typed", fromHint),
+    example(
+      "the hint of From tells when the card shows the name as typed, with an example in the language of the site",
+      fromHint
+    ),
     example("the form has its own address with no names, also after a link that nobody can read", formAddress),
     example("Enter goes from From to To and then to the language", enterOrder),
     example("To is off while the checkbox for a card with no name is selected", withoutName),
@@ -97,13 +100,15 @@ object PageViewSpec extends Properties {
     val asTyped                                             = "How you sign the card"
     Result.all(
       List(
-        hint("en", "en") ==== "Your name".some,
+        hint("en", "en") ==== "Example: Love, Noah".some,
         hint("en", "fr") ==== "Your name".some,
         hint("en", "ko") ==== asTyped.some,
         hint("en", "ja") ==== asTyped.some,
         hint("en", "ru") ==== asTyped.some,
         hint("ko", "ko") ==== "예: 민준 드림, 민준이가".some,
-        hint("ko", "en") ==== "내 이름".some,
+        hint("ko", "en") ==== "카드에 넣을 서명".some,
+        hint("ko", "ja") ==== "카드에 넣을 서명".some,
+        hint("ko", "fr") ==== "내 이름".some,
       )
     )
   }
@@ -401,7 +406,8 @@ object PageViewSpec extends Properties {
       List(
         has(page, "2027, Year of the Red Sheep"),
         has(page, "Dear Emma,"),
-        has(page, "From Noah"),
+        has(page, ">Noah</p>"),
+        hasNot(page, "From Noah"),
         has(page, "Send your own"),
         "<canvas[^>]*>".r.findAllIn(page).toList.flatMap(attributeOf("id")) ==== List(Ids.LetterPicture),
       )

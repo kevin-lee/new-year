@@ -32,7 +32,7 @@ object PageView {
          )).setKey("stage"),
       div(
         model.shownPage.fold[Elem[Msg]](tyrian.Empty) {
-          case Page.Ask(broken) => div(siteLanguages(model.site), ask(texts.form, model.form, broken)).setKey("ask")
+          case Page.Ask(broken) => div(siteLanguages(model.site), ask(model.site, model.form, broken)).setKey("ask")
           case Page.Share(link) =>
             div(siteLanguages(model.site), share(texts, link, model.capabilities.exists(_.canShare))).setKey("share")
           case Page.Card(card, _) if flat => letter(model, card).setKey("letter")
@@ -70,7 +70,16 @@ object PageView {
 
   // --- the form --------------------------------------------------------------------------------------
 
-  private def ask(texts: SiteTexts.Form, form: CardForm, broken: Boolean): Html[Msg] = {
+  /** What to type in From: only the name, or the whole signature when the card adds no words to it. */
+  private def fromHint(site: SiteLanguage, message: Language): String = {
+    val texts = site.texts.form
+    if (!message.showsSenderAsTyped) texts.fromHint
+    else if (message === site.language) texts.fromHintExample
+    else texts.fromHintAsTyped
+  }
+
+  private def ask(site: SiteLanguage, form: CardForm, broken: Boolean): Html[Msg] = {
+    val texts  = site.texts.form
     val notice =
       if (broken)
         p(cls := "notice", attribute("role", "alert"))(
@@ -92,7 +101,7 @@ object PageView {
       field(
         Ids.From,
         texts.from,
-        if (form.language.showsSenderAsTyped) texts.fromHintAsTyped else texts.fromHint,
+        fromHint(site, form.language),
         form.from,
         Option.when(form.checked && form.sender.isEmpty)(texts.fromMissing),
         // To is off when the card has no name, and then it cannot get the focus.

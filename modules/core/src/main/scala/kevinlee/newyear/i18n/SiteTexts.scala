@@ -22,7 +22,8 @@ object SiteTexts {
   )
 
   /** `fromHintAsTyped` is in the place of `fromHint` when the card adds no words to the name of the sender, see
-    * `Language.showsSenderAsTyped`.
+    * `Language.showsSenderAsTyped`. `fromHintExample` is in its place when the message is in the language of the site, because
+    * the example is in this language.
     */
   final case class Form(
     title: String,
@@ -31,6 +32,7 @@ object SiteTexts {
     from: String,
     fromHint: String,
     fromHintAsTyped: String,
+    fromHintExample: String,
     fromMissing: String,
     to: String,
     toHint: String,

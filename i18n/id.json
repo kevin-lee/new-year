@@ -25,7 +25,7 @@
     "newYearTall": "Selamat|Tahun Baru!",
     "wish": "Semoga sehat hari ini berbuah bahagia esok,|dan setiap hari di tahun baru ini|dipenuhi harapan yang menghangatkan hati.",
     "wishTall": "Semoga sehat hari ini|berbuah bahagia esok,|dan setiap hari di tahun baru ini|dipenuhi harapan|yang menghangatkan hati.",
-    "signature": "Dari {sender}"
+    "signature": "{sender}"
   },
   "places": {
     "sydney": "Sydney, Australia",
@@ -53,7 +53,7 @@
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May being healthy today bear fruit as happiness tomorrow, and may every day in this new year be filled with hope that warms the heart.",
-    "signature": "From {sender}",
+    "signature": "{sender}",
     "redSheepYear": "{year}, Year of the Red Sheep",
     "tap": "Tap the rocket",
     "skip": "Skip",

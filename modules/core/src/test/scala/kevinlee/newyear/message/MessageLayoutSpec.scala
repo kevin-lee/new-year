@@ -13,7 +13,7 @@ object MessageLayoutSpec extends Properties {
   override def tests: List[Test] = List(
     example("the English message is the approved one", english),
     example("the Korean message is the approved one", korean),
-    example("a Korean and a Japanese card show the sender exactly as typed", senderAsTyped),
+    example("a card shows the sender exactly as typed when the right words depend on the receiver", senderAsTyped),
     example("a wide and a tall picture have the same words", sameWords),
     example("a text of a language with no spaces between the words has the pieces of the lines for a phone", pieces),
     property("the text for a screen reader has the same words as the picture", sameText),
@@ -58,7 +58,7 @@ object MessageLayoutSpec extends Properties {
   private def linesOf(card: NewYearCard, shape: CardShape): List[String] =
     MessageLayout.linesOf(card, shape).map(_.text)
 
-  def english: Result = MessageLayout.textOf(cardOf(Languages.English.language, "Noah", "Emma".some)) ====
+  def english: Result = MessageLayout.textOf(cardOf(Languages.English.language, "From Noah", "Emma".some)) ====
     List(
       "Dear Emma,",
       "Happy New Year!",
@@ -78,7 +78,13 @@ object MessageLayoutSpec extends Properties {
 
   /** The right words after the name depend on the receiver, for example `가` for a friend, so the sender types them. */
   def senderAsTyped: Result = Result.all(
-    List("ko" -> List("민준", "민준 드림", "민준이가", "민준 올림"), "ja" -> List("健太", "健太より", "健太 拝")).flatMap {
+    List(
+      "ko"         -> List("민준", "민준 드림", "민준이가", "민준 올림"),
+      "ja"         -> List("健太", "健太より", "健太 拝"),
+      "en"         -> List("Noah", "From Noah", "Love, Noah"),
+      "zh-Hant-TW" -> List("志明", "志明 敬上"),
+      "ar"         -> List("نوح", "مع حبي، نوح"),
+    ).flatMap {
       case (code, names) =>
         names.map { name =>
           val card = Language.parse(code).map(cardOf(_, name, "Emma".some))

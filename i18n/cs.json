@@ -20,7 +20,7 @@
     "newYearTall": "Šťastný|nový rok!",
     "wish": "Ať dnešní zdraví přinese zítřejší štěstí|a každý den nového roku|naplní hřejivá naděje.",
     "wishTall": "Ať dnešní zdraví|přinese zítřejší štěstí|a každý den nového roku|naplní hřejivá naděje.",
-    "signature": "Zdraví {sender}"
+    "signature": "{sender}"
   },
   "places": {
     "sydney": "Sydney, Austrálie",
@@ -48,7 +48,7 @@
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May today's health bring tomorrow's happiness, and may warm hope fill every day of the new year.",
-    "signature": "Greetings from {sender}",
+    "signature": "{sender}",
     "redSheepYear": "{year}, Year of the Red Sheep",
     "tap": "Tap the rocket",
     "skip": "Skip",
@@ -56,5 +56,5 @@
     "sendYourOwn": "Send your own greeting"
   },
   "confidence": "high",
-  "notes": "`Pro:` and `Zdraví` keep the name in its basic form. A direct address needs another form of the name."
+  "notes": "`Pro:` keeps the name in its basic form. A direct address needs another form of the name."
 }
