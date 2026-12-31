@@ -104,6 +104,17 @@
     0 0 16px rgba(255, 160, 70, 0.8);
 }
 
+/* On a phone held upright with a low page, the badge with the Scala logo is beside the text. The badge covers the left 58px, so the
+ * text keeps 66px free on both sides. A long text gets a second line. On the smallest pages, the text is smaller, so that this line
+ * stays inside of the page.
+ */
+@media (max-width: 480px) and (max-height: 760px) {
+  .rocket span {
+    max-width: calc(100vw - 132px);
+    font-size: min(27px, 5dvh, 7.5vw);
+  }
+}
+
 /* A wide page with less height than this has no place for the text below the ring, for example a phone on its side. So the text is
  * on the right of it, on the water. The rocket is up to 2vw to the right of the middle of the page. A page that is
  * narrower than 9 / 10 is tall for `Pen` too. The rocket is higher there, and the text fits below it.
