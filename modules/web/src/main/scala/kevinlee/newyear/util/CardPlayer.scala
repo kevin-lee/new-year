@@ -319,9 +319,7 @@ object CardPlayer {
     quick = if (step < QuickStep) quick + 1 else 0
     ambient = ambient + step
     clock = clock match {
-      case Clock.Running(t) if t + step >= CardTime.Duration =>
-        ScreenLight.release()
-        Clock.Over
+      case Clock.Running(t) if t + step >= CardTime.Duration => Clock.Over
       case Clock.Running(t) => Clock.Running(t + step)
       case Clock.Waiting | Clock.Over => clock
     }
@@ -335,7 +333,9 @@ object CardPlayer {
     val t    = timeOf(clock)
     clock match {
       case Clock.Running(_) => SoundService.advance(t)
-      case Clock.Waiting | Clock.Over => ()
+      // A phone that turns its screen off hides the page, and the music would stop. So the screen stays on for the song.
+      case Clock.Over => if (SoundService.hasMusic) () else ScreenLight.release()
+      case Clock.Waiting => ()
     }
     for {
       p <- painter

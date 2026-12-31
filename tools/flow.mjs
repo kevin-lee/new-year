@@ -65,8 +65,7 @@ await send("Page.addScriptToEvaluateOnNewDocument", { source: `
   Object.defineProperty(navigator, "wakeLock", { value: { request: async () => { awake.now++; awake.all++; const lock = new EventTarget(); lock.release = async () => { awake.now--; lock.dispatchEvent(new Event("release")); }; return lock; } } });
   const Real = window.AudioContext; window.audio = [];
   window.AudioContext = class extends Real { constructor(...a) { super(...a); window.audio.push(this); } decodeAudioData(...a) { return super.decodeAudioData(...a).then(b => { (window.decoded ??= []).push(b.duration); return b; }); }
-    // The background music is the only sound with more than 40 seconds. "now" is false after its end.
-    createBufferSource() { const source = super.createBufferSource(), start = source.start; source.start = (...a) => { if (source.buffer.duration > 40) { const song = { now: true }; (window.songs ??= []).push(song); source.addEventListener("ended", () => { song.now = false; }); } start.apply(source, a); }; return source; }
+    createMediaElementSource(song) { window.song = song; return super.createMediaElementSource(song); }
     createOscillator() { window.tones = (window.tones ?? 0) + 1; return super.createOscillator(); } };` });
 const code = Buffer.from(JSON.stringify(["Noah", "Emma", lang === "ko" ? "to" : "dear", lang])).toString("base64url");
 const card = `${site}/#/2027/${code}`;
@@ -94,9 +93,11 @@ if (what === "flow") {
   await shot("rocket");
   await click(id("rocket"), "the rocket"); await sleep(2600);
   check("1 audio context runs after the tap", (await run(`return window.audio.map(a => a.state).join()`)) === "running", await run(`return window.audio.map(a => a.state).join()`));
-  check("all 5 recordings are ready", (await run(`return (window.decoded ?? []).length`)) === 5);
-  const songs = () => run(`return (window.songs ?? []).map(s => s.now ? "plays" : "over").join()`);
-  check("the music plays after the tap", (await songs()) === "plays", await songs());
+  check("all 4 recordings are ready", (await run(`return (window.decoded ?? []).length`)) === 4);
+  // How many seconds of the song played, and whether it plays now.
+  const song = () => run(`return { at: window.song.currentTime, plays: !window.song.paused && !window.song.ended }`);
+  const tapped = await song();
+  check("the music plays after the tap", tapped.plays && tapped.at > 1, JSON.stringify(tapped));
   check("the screen stays on while the card plays", (await run(`return window.awake.now`)) === 1);
   check("Sydney shows its name and its clock", (await run(`return document.querySelector(".place").innerText`)).includes("00:00"));
   // The picture of the card must also move for a visitor who asked the device for less motion.
@@ -108,16 +109,26 @@ if (what === "flow") {
   const tones = await run(`return window.tones`);
   await sleep(800);
   check("Skip goes away at the sunrise", await run(`return !(${button(T.skip)})`));
-  check("the same music plays after Skip", (await songs()) === "plays", await songs());
+  const skipped = await song();
+  check("the music goes on after Skip", skipped.plays && skipped.at > tapped.at, JSON.stringify(skipped));
   await wait(`return !!(${button(T.again)})`, "the end");
-  check("the music still plays at the end", (await songs()) === "plays", await songs());
   check("the sunrise has no generated tune with the music", (await run(`return window.tones`)) === tones);
   await sleep(6500);
-  check("the music is over some seconds after the end", (await songs()) === "over", await songs());
-  check("the screen can go off after the end", (await run(`return window.awake.now`)) === 0);
+  const later = await song();
+  check("the music plays on after the end of the card", later.plays && later.at > skipped.at + 6, JSON.stringify(later));
+  check("the screen stays on while the music plays", (await run(`return window.awake.now`)) === 1);
+  await run(`window.song.currentTime = window.song.duration - 1;`); await sleep(2500);
+  const over = await song();
+  check("the song plays to its end, and only once", !over.plays && over.at > 200, JSON.stringify(over));
+  check("the screen can go off after the end of the song", (await run(`return window.awake.now`)) === 0);
   check("a screen reader gets the message", (await run(`return document.querySelector("main .sr[aria-live]").textContent`)).startsWith(T.dear));
   await shot("end");
   await click(button(T.again), "Watch again"); await rocket();
+  await click(id("rocket"), "the rocket"); await sleep(1500);
+  const again = await song();
+  check("the next start plays the song from its beginning", again.plays && again.at > 0 && again.at < 3, JSON.stringify(again));
+  await click(button(T.skip), "Skip"); await click(button(T.again), "Watch again"); await rocket(); await sleep(400);
+  check("Watch again stops the music", !(await song()).plays);
   check("Watch again shows the rocket", await run(`return !!(${id("rocket")})`));
   await click(button(T.back), "Back to the link");
   check("the same link is there again", (await wait(`return document.getElementById("share-url")?.value`, "the link again")) === card);
