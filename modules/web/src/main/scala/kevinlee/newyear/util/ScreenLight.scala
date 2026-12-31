@@ -5,8 +5,8 @@ import cats.syntax.all.*
 import scala.scalajs.js
 import scala.util.Try
 
-/** Keeps the screen on while the card plays. Nobody touches the phone during the 40 seconds, so without this, the phone dims
-  * the screen or turns it off.
+/** Keeps the screen on while the card plays, and then until the end of the background music. Nobody touches the phone in this
+  * time, so without this, the phone dims the screen or turns it off, and the music stops.
   *
   * It uses the Screen Wake Lock of the browser, which exists only on a page with HTTPS or on `localhost`. Without it, or when
   * the browser refuses it, for example with a low battery, the card plays as before.

@@ -15,6 +15,7 @@ final class FakeAudio(held: Set[String]) {
   private val fetchBefore: js.Dynamic    = global.fetch
   private val late: js.Array[() => Unit] = js.Array()
   private val context: Context           = new Context
+  private val players: js.Array[Player]  = js.Array()
 
   def install(): Unit = {
     val constructor: js.ThisFunction0[js.Any, js.Any]            = _ => context
@@ -27,12 +28,21 @@ final class FakeAudio(held: Set[String]) {
       } else arrive()
       reply
     }
+    val player: js.ThisFunction1[js.Any, String, js.Any]         = { (_, path) =>
+      val file = path.split('/').lastOption.getOrElse(path)
+      val made = new Player(file)
+      made.hasData = !held.contains(file)
+      val _    = late.push(() => made.hasData = true)
+      val _    = players.push(made)
+      made
+    }
     // No test waits for a timer, so it is over at once.
     val setTimeout: js.Function2[js.Function0[Any], Double, Int] = { (run, _) =>
       val _ = run()
       0
     }
     global.updateDynamic("AudioContext")(constructor)
+    global.updateDynamic("Audio")(player)
     global.updateDynamic("fetch")(fetch)
     global.updateDynamic("window")(js.Dynamic.literal(setTimeout = setTimeout))
   }
@@ -40,19 +50,30 @@ final class FakeAudio(held: Set[String]) {
   def remove(): Unit = {
     global.updateDynamic("fetch")(fetchBefore)
     val _ = js.special.delete(global, "AudioContext")
+    val _ = js.special.delete(global, "Audio")
     val _ = js.special.delete(global, "window")
   }
 
   /** The files in `held` arrive. */
   def release(): Unit = late.foreach(arrive => arrive())
 
-  def moveTo(t: Double): Unit = context.currentTime = t
+  /** `seconds` go by. */
+  def passes(seconds: Double): Unit = {
+    context.currentTime = context.currentTime + seconds
+    players.foreach(_.passes(seconds))
+  }
 
   /** From now on, each sound from a recording or from noise fails. */
   def break(): Unit = context.isBroken = true
 
   /** The sources that play the recording `file`. */
   def sourcesOf(file: String): List[Source] = context.sources.toList.filter(_.buffer.exists(_.file === file))
+
+  /** The players that stream the file `file`. */
+  def playersOf(file: String): List[Player] = players.toList.filter(_.file === file)
+
+  /** What the player sends its sound through. */
+  def streamOf(player: Player): List[Node] = context.streams.toList.filter(_.player eq player)
 
   /** The first frequency of each oscillator. */
   def tones: List[Double] = context.oscillators.toList.flatMap(_.frequency.changes.headOption).map(_.value)
@@ -78,6 +99,7 @@ object FakeAudio {
     def linearRampToValueAtTime(value: Double, at: Double): Unit      = setValueAtTime(value, at)
     def exponentialRampToValueAtTime(value: Double, at: Double): Unit = setValueAtTime(value, at)
     def setTargetAtTime(value: Double, at: Double): Unit              = setValueAtTime(value, at)
+    def cancelScheduledValues(): Unit                                 = ()
   }
 
   class Node extends js.Object {
@@ -93,7 +115,7 @@ object FakeAudio {
     def disconnect(): Unit      = isCut = true
   }
 
-  final class Gain extends Node {
+  final class Gain(val context: Context) extends Node {
     val gain: Param = new Param
   }
 
@@ -121,6 +143,34 @@ object FakeAudio {
     }
   }
 
+  /** An audio element, which plays a file while it downloads it. */
+  final class Player(val file: String) extends js.Object {
+    var preload: String     = "auto"
+    var currentTime: Double = 0.0
+    var paused: Boolean     = true
+    var ended: Boolean      = false
+    var hasData: Boolean    = true
+    val error: js.Any       = null // scalafix:ok DisableSyntax.null
+    val duration: Double    = 200.0
+
+    def play(): js.Promise[Unit] = {
+      // A player that is over starts again.
+      if (ended) currentTime = 0.0 else ()
+      ended = false
+      paused = false
+      js.Promise.resolve[Unit](())
+    }
+    def pause(): Unit            = paused = true
+
+    def passes(seconds: Double): Unit = if (paused || ended || !hasData) ()
+    else {
+      currentTime = math.min(duration, currentTime + seconds)
+      ended = currentTime >= duration
+    }
+  }
+
+  final class Stream(val player: Player) extends Node
+
   final class Buffer(val file: String) extends js.Object {
     val duration: Double               = 5.0
     def getChannelData(): Float32Array = new Float32Array(1)
@@ -134,20 +184,22 @@ object FakeAudio {
     val gains: js.Array[Gain]             = js.Array()
     val oscillators: js.Array[Oscillator] = js.Array()
     val sources: js.Array[Source]         = js.Array()
+    val streams: js.Array[Stream]         = js.Array()
 
     private def kept[A](all: js.Array[A], made: A): A = {
       val _ = all.push(made)
       made
     }
 
-    def resume(): Unit                       = ()
-    def suspend(): Unit                      = ()
-    def createGain(): Gain                   = kept(gains, new Gain)
-    def createBiquadFilter(): Filter         = new Filter
-    def createOscillator(): Oscillator       = kept(oscillators, new Oscillator)
-    def createBufferSource(): Source         = if (isBroken) sys.error("no sound") else kept(sources, new Source)
-    def createBuffer(): Buffer               = new Buffer("noise")
-    def decodeAudioData(file: String): Reply = {
+    def resume(): Unit                 = ()
+    def suspend(): Unit                = ()
+    def createGain(): Gain             = kept(gains, new Gain(this))
+    def createBiquadFilter(): Filter   = new Filter
+    def createOscillator(): Oscillator = kept(oscillators, new Oscillator)
+    def createBufferSource(): Source   = if (isBroken) sys.error("no sound") else kept(sources, new Source)
+    def createMediaElementSource(player: Player): Stream = kept(streams, new Stream(player))
+    def createBuffer(): Buffer                           = new Buffer("noise")
+    def decodeAudioData(file: String): Reply             = {
       val reply = new Reply
       reply.arrive(new Buffer(file))
       reply

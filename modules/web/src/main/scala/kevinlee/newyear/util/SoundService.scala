@@ -25,13 +25,7 @@ class SoundService private[util] () {
     case KoreanBell extends Recording("korean-bell.mp3")
     case BigBen extends Recording("big-ben.mp3")
     case Paper extends Recording("paper.mp3")
-
-    /** The first 44 seconds of the song. It goes on for some seconds after the card. */
-    case Music extends Recording("morning-hope.mp3")
   }
-
-  /** The background music while it plays. [[volume]] makes it silent at the end of the card, and [[output]] stops it at once. */
-  final private case class Music(source: dom.AudioBufferSourceNode, volume: dom.GainNode, output: dom.GainNode)
 
   /** The start and the length of each burst in the recording of the fireworks, in seconds. */
   private val BurstTakes: Vector[(Double, Double)] = Vector(
@@ -48,7 +42,7 @@ class SoundService private[util] () {
   // scalafix:off DisableSyntax.var
   private var context: Option[dom.AudioContext]           = none
   private var output: Option[dom.GainNode]                = none
-  private var music: Option[Music]                        = none
+  private var song: Option[Song]                          = none
   private var noise: Option[dom.AudioBuffer]              = none
   private var recordings: Map[Recording, dom.AudioBuffer] = Map.empty
   private var scheduled: Double                           = 0.0
@@ -67,16 +61,13 @@ class SoundService private[util] () {
   /** The song is as loud as the recordings of the bells. With this volume, the bells stay louder also on a phone. */
   private val MusicVolume: Double = 0.18
 
-  /** How many seconds the music needs to get silent after the card. */
-  private val MusicFade: Double = 4.0
-
   /** Runs a part of the sound. When it fails, all sounds end, and there is no result. */
   private def attempt[A](sound: => A): Option[A] = Try(sound).fold(
     { error =>
       error.printStackTrace()
-      (output.toList ++ music.map(_.output)).foreach(gain => Try(gain.disconnect()))
+      output.foreach(gain => Try(gain.disconnect()))
+      song.foreach(_.cut())
       output = none
-      music = none
       none[A]
     },
     _.some,
@@ -110,6 +101,8 @@ class SoundService private[util] () {
       context = ac.some
       val _ = attempt(playInSilentMode())
       loadRecordings(ac)
+      // Without the song, the card plays the tune of the sunrise.
+      song = Try(Song.load(ac, "assets/audio/morning-hope.mp3", MusicVolume)).toOption
       ac
     }
   }
@@ -120,9 +113,12 @@ class SoundService private[util] () {
     if (js.isUndefined(session)) () else session.updateDynamic("type")("playback")
   }
 
-  /** Starts the audio. It must run during the tap itself, because a browser refuses the sound later. */
+  /** Starts the audio and the music. It must run during the tap itself, because a browser refuses the sound later. */
   def unlock(): Unit = {
-    val _ = attempt(started().foreach(_.resume()))
+    val _ = attempt(started().foreach { ac =>
+      val _ = ac.resume()
+      song.foreach(_.start())
+    })
   }
 
   /** Ends all sounds but the music, and starts again at `t` seconds of the card. So the visitor hears no break in the music
@@ -142,8 +138,7 @@ class SoundService private[util] () {
   /** Ends all sounds and the music. */
   def stop(): Unit = {
     stopSounds()
-    val _ = attempt(music.foreach(playing => silence(playing.output)))
-    music = none
+    val _ = attempt(song.foreach(_.stop()))
   }
 
   private def stopSounds(): Unit = {
@@ -164,7 +159,8 @@ class SoundService private[util] () {
       out <- output
     } {
       val until = t + Ahead
-      if (music.isEmpty && until <= SoundPlan.FirstTune) startMusic(ac) else ()
+      // The music and the tune of the sunrise must not play together, so music that did not begin by now does not play.
+      if (until > SoundPlan.FirstTune && !hasBegun) song.foreach(_.stop()) else ()
       SoundPlan.all.filter(cue => cue.at >= scheduled && cue.at < until && isHeard(cue.sound)).foreach { cue =>
         play(new Instrument(ac, out), cue.sound, ac.currentTime + math.max(0.0, cue.at - t))
       }
@@ -172,36 +168,25 @@ class SoundService private[util] () {
     })
   }
 
+  /** Whether the visitor hears the background music now. It goes on after the card, until the end of the song. */
+  def hasMusic: Boolean = song.exists(_.isPlaying)
+
+  private def hasBegun: Boolean = song.exists(_.hasBegun)
+
   /** The tune of the sunrise is in place of the music, for example with no network. */
-  private def isHeard(sound: CardSound): Boolean = music.isEmpty || !sound.isTune
-
-  /** Plays the song from its beginning, when it is there. With a slow network, a later frame starts it. */
-  private def startMusic(ac: dom.AudioContext): Unit = recordings.get(Recording.Music).foreach { buffer =>
-    val source = ac.createBufferSource()
-    val volume = ac.createGain()
-    val out    = ac.createGain()
-    source.buffer = buffer
-    volume.gain.setValueAtTime(MusicVolume, ac.currentTime)
-    source.connect(volume)
-    volume.connect(out)
-    out.connect(ac.destination)
-    source.start(ac.currentTime)
-    music = Music(source, volume, out).some
-  }
-
-  private def endMusic(at: Double): Unit = music.foreach { playing =>
-    playing.volume.gain.setValueAtTime(MusicVolume, at)
-    playing.volume.gain.linearRampToValueAtTime(0.0, at + MusicFade)
-    playing.source.stop(at + MusicFade)
-  }
+  private def isHeard(sound: CardSound): Boolean = !hasBegun || !sound.isTune
 
   /** The page is hidden, so the card waits. */
   def pause(): Unit = {
+    song.foreach(_.pause())
     val _ = attempt(context.foreach(_.suspend()))
   }
 
   def continue(): Unit = {
-    val _ = attempt(context.foreach(_.resume()))
+    val _ = attempt(context.foreach { ac =>
+      val _ = ac.resume()
+      song.foreach(_.continue())
+    })
   }
 
   // --- the sounds ------------------------------------------------------------------------------------------
@@ -337,7 +322,6 @@ class SoundService private[util] () {
         i.tone(at, f * 1.004, f * 1.004, 0.03, 1.5, 5.8, "sine")
       }
     case CardSound.Note(f) => i.tone(at, f, f, 0.065, 0.01, 2.6, "sine")
-    case CardSound.MusicEnd => endMusic(at)
   }
 
   private def generatedKoreanBell(i: Instrument, at: Double): Unit = {

@@ -11,7 +11,6 @@ object SoundPlanSpec extends Properties {
     example("each burst has its sound at the same moment", bursts),
     example("the sounds are in order and in the time of the card", order),
     example("Skip plays only the sounds of the sunrise", skip),
-    example("the music ends with the card", musicEnd),
     example("the chords and notes are the tunes, and the first one comes after the start of the sunrise", tunes),
   )
 
@@ -29,22 +28,19 @@ object SoundPlanSpec extends Properties {
 
   def order: Result = {
     val times = SoundPlan.all.map(_.at)
-    Result.all(List(times ==== times.sorted, Result.assert(times.forall(t => t >= 0.0 && t <= CardTime.Duration))))
+    Result.all(List(times ==== times.sorted, Result.assert(times.forall(t => t >= 0.0 && t < CardTime.Duration))))
   }
 
   def skip: Result = Result.assert(
     SoundPlan.from(CardTime.Dawn).nonEmpty && SoundPlan.from(CardTime.Dawn).forall { cue =>
       cue.sound match {
-        case CardSound.Wave | CardSound.Chord(_) | CardSound.Note(_) | CardSound.MusicEnd => true
+        case CardSound.Wave | CardSound.Chord(_) | CardSound.Note(_) => true
         case CardSound.Fuse | CardSound.Rocket | CardSound.Burst(_, _) | CardSound.SeoulPad | CardSound.KoreanBell |
             CardSound.Tick(_) | CardSound.BigBen | CardSound.Tear | CardSound.Pen =>
           false
       }
     }
   )
-
-  def musicEnd: Result =
-    SoundPlan.all.filter(_.sound === CardSound.MusicEnd).map(_.at) ==== List(CardTime.Duration)
 
   def tunes: Result = {
     val found = SoundPlan.all.filter(_.sound.isTune)
@@ -54,8 +50,7 @@ object SoundPlanSpec extends Properties {
           cue.sound match {
             case CardSound.Chord(_) | CardSound.Note(_) => true
             case CardSound.Fuse | CardSound.Rocket | CardSound.Burst(_, _) | CardSound.SeoulPad | CardSound.KoreanBell |
-                CardSound.Tick(_) | CardSound.BigBen | CardSound.Tear | CardSound.Pen | CardSound.Wave |
-                CardSound.MusicEnd =>
+                CardSound.Tick(_) | CardSound.BigBen | CardSound.Tear | CardSound.Pen | CardSound.Wave =>
               false
           }
         },

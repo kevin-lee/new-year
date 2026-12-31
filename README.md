@@ -121,10 +121,10 @@ With the normal link, the preview in LinkedIn and Discord opens the first page a
 
 One tap on the rocket starts one `AudioContext`, and all sounds go through it, because an iPhone allows the sound only then. `SoundPlan` has the time of each sound. `static/public/assets/audio/sources.txt` tells where the recordings come from. All other sounds are generated in the browser.
 
-The background music is the first 44 seconds of the song Morning Hope. It starts with the tap, `Skip` does not stop it, and it gets silent in the 4 seconds after the card. The generated chords and notes of the sunrise are in another key, so they play only when the music did not load. `MusicVolume` in `SoundService` is its volume. To make the file again from the whole song:
+The background music is the song Morning Hope. It starts with the tap, `Skip` does not stop it, and it plays once until its end, also after the last message. The browser streams it (`Song`), because the whole decoded song takes about 80 MB, and it downloads the song only after the tap. The screen stays on until the end of the song, because a phone that turns its screen off stops the music. The generated chords and notes of the sunrise are in another key, so they play only when the music did not begin before them. `MusicVolume` in `SoundService` is its volume. To make the file again from the original song:
 
 ```sh
-ffmpeg -ss 0.7 -t 44 -i <song> -map 0:a -map_metadata -1 -af "afade=t=out:st=41:d=3" -c:a libmp3lame -b:a 112k static/public/assets/audio/morning-hope.mp3
+ffmpeg -ss 0.7 -i <song> -map 0:a -map_metadata -1 -c:a copy static/public/assets/audio/morning-hope.mp3
 ```
 
 ## Preview of a shared link

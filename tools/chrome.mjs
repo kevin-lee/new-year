@@ -16,7 +16,12 @@ export const start = async (fileOf, limit) => {
   const server = createServer((request, response) => {
     const file = fileOf(normalize(decodeURIComponent(new URL(request.url, "http://x").pathname)));
     if (!existsSync(file) || !statSync(file).isFile()) return response.writeHead(404).end();
-    response.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(readFileSync(file));
+    const type = { "content-type": types[extname(file)] ?? "application/octet-stream", "accept-ranges": "bytes" }, data = readFileSync(file);
+    // A browser asks for a part of a song, and it can go to another place in the song only with this answer.
+    const [, from, to] = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? "") ?? [];
+    if (!from || +from >= data.length) return response.writeHead(200, type).end(data);
+    const last = Math.min(to ? +to : data.length - 1, data.length - 1);
+    response.writeHead(206, { ...type, "content-range": `bytes ${from}-${last}/${data.length}` }).end(data.subarray(+from, last + 1));
   }).listen(0, "127.0.0.1");
   await new Promise(done => server.on("listening", done));
 
