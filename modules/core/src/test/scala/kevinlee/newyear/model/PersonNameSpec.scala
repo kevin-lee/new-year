@@ -21,6 +21,7 @@ object PersonNameSpec extends Properties {
     example("40 of the longest emoji are a name", longestEmoji),
     property("a name stays the same when it is read again", stable),
     property("any text gives no name, or a visible name in the limits that stays the same", anyText),
+    example("a name is still visible when the limit of 400 code points cuts a letter from its mark", cutMark),
     example("emoji, flags and letters with marks are one character each", graphemes),
     property("the characters of a text are the whole text", graphemesKeepAll),
   )
@@ -142,6 +143,21 @@ object PersonNameSpec extends Properties {
 
   private val Visible: List[String] = List("a", "가", "م", "ක්", "👩", "🇰", "\u0301")
 
+  /** The first code point of each text of [[Visible]]. The limit of 400 code points can cut the mark after it. */
+  private val VisibleStarts: List[String] = Visible.map(one => Graphemes.textOf(Graphemes.codePoints(one).take(1)))
+
+  private def noNameOrVisibleInLimits(raw: String): Result =
+    text(raw).fold(Result.success) { name =>
+      Result.all(
+        List(
+          text(name) ==== name.some,
+          Result.assert(Graphemes.split(name).sizeIs <= PersonName.MaxLength),
+          Result.assert(Graphemes.codePoints(name).sizeIs <= 400),
+          Result.assert(VisibleStarts.exists(name.contains)),
+        )
+      )
+    }
+
   def anyText: Property =
     for {
       parts <- Gen
@@ -152,16 +168,21 @@ object PersonNameSpec extends Properties {
                  .flatMap(part => Gen.int(Range.constant(1, 300)).map(part * _))
                  .list(Range.constant(0, 6))
                  .forAll
-    } yield text(parts.mkString).fold(Result.success) { name =>
-      Result.all(
-        List(
-          text(name) ==== name.some,
-          Result.assert(Graphemes.split(name).sizeIs <= PersonName.MaxLength),
-          Result.assert(Graphemes.codePoints(name).sizeIs <= 400),
-          Result.assert(Visible.exists(name.contains)),
-        )
+    } yield noNameOrVisibleInLimits(parts.mkString)
+
+  // The Sinhala letter has 2 code points, and its mark is the last one.
+  def cutMark: Result = {
+    val hidden = "\u034F" * 200 + "\u115F" * 20 + "\u17B4" * 179
+    Result.all(
+      List(
+        Graphemes.codePoints(hidden).length ==== 399,
+        text(hidden + "ක්") ==== (hidden + "ක").some,
+        noNameOrVisibleInLimits(hidden + "ක්"),
+        // With 1 code point less before it, the letter keeps its mark.
+        text(hidden.drop(1) + "ක්") ==== (hidden.drop(1) + "ක්").some,
       )
-    }
+    )
+  }
 
   def graphemes: Result =
     Graphemes.split("a👩‍👩‍👧👍🏽🇰🇷🇯🇵नि가❤️") ==== List("a", "👩‍👩‍👧", "👍🏽", "🇰🇷", "🇯🇵", "नि", "가", "❤️")
