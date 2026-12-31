@@ -30,6 +30,7 @@ object MessageLayoutSpec extends Properties {
     example("a line that is too long fills its share also when its letters are narrower together", narrowTogether),
     property("the lines of the same kind have letters of the same size", sameSize),
     property("the letters of a line do not touch the letters above them, also in a script with high letters", noTouch),
+    example("a short name that is only above or below a space does not touch a letter", noTouchAtSpace),
     property("the lines of a wish have the same distance", sameDistance),
     example("high letters make the message smaller and not higher, when there is no more place", keepsHeight),
     example("a high letter with nothing above it does not move its line", freePlace),
@@ -306,26 +307,47 @@ object MessageLayoutSpec extends Properties {
       )
     )
 
-  /** The base lines of the lines, from the top, with the letters of each one. */
-  private def rowsOf(layout: MessageLayout): List[(Double, List[PlacedLetter])] =
-    layout.letters.groupBy(_.y).toList.sortBy { case (y, _) => y }
+  /** Each letter has free place above it, up to the letters that are above it. A letter above or below a space has nothing
+    * to touch there, see [[freePlace]].
+    */
+  private def apart(card: NewYearCard, width: Double, height: Double): Result = {
+    val letters = MessageLayout.of(card, width, height)(measureHigh).letters
+    Result.all(
+      for {
+        upper <- letters
+        lower <- letters
+        // The numbers are not exact, so 2 letters whose sides only meet are not above each other.
+        if upper.y < lower.y && math.abs(upper.x - lower.x) < (widthOf(upper) + widthOf(lower)) / 2.0 - 1.0e-6
+        between = (lower.y - lower.size * 1.23) - (upper.y + upper.size * 0.39)
+      } yield Result
+        .assert(between >= math.min(upper.size, lower.size) * 0.05 - 1.0e-6)
+        .log(s"$between between `${upper.text}` at ${upper.y} and `${lower.text}` at ${lower.y}")
+    )
+  }
 
   def noTouch: Property =
     for {
       card <- NewYearGens.genCard.forAll
       size <- genSize.forAll
       (width, height) = size
-      rows            = rowsOf(MessageLayout.of(card, width, height)(measureHigh))
-    } yield Result.all(
-      rows.zip(rows.drop(1)).map {
-        case ((upperLine, upper), (lowerLine, lower)) =>
-          val sizes   = List(upper, lower).map(_.map(_.size).maxOption.getOrElse(0.0))
-          val between = lowerLine - upperLine - sizes.zip(List(0.39, 1.23)).map { case (size, high) => size * high }.sum
-          Result
-            .assert(between >= sizes.minOption.getOrElse(0.0) * 0.05 - 1.0e-6)
-            .log(s"$between between the lines at $upperLine and $lowerLine")
-      }
-    )
+    } yield apart(card, width, height)
+
+  /** The 2 cards of issue #51. The receiver is above the space after `Szczęśliwego`, and the sender is below the one after
+    * `dia`.
+    */
+  def noTouchAtSpace: Result = Result.all(
+    List(
+      ("pl", "Kevin", "케빈", "{name}"),
+      ("pt-BR", "\\", "Kevin", "Olá, {name}!"),
+    ).map {
+      case (code, from, to, text) =>
+        val card = for {
+          language <- Language.parse(code)
+          greeting <- language.message.greetings.toList.find(_.text.value === text)
+        } yield cardOf(language, from, none).copy(to = Receiver(PersonName.unsafeFrom(to), greeting).some)
+        card.fold(Result.failure)(apart(_, 1280.0, 720.0)).log(code)
+    }
+  )
 
   /** Only the last line of the English and the Korean wish has a high letter. */
   private def measureLast(text: String, size: Double): TextBox =
