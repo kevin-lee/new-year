@@ -92,7 +92,7 @@ object PageView {
       field(
         Ids.From,
         texts.from,
-        texts.fromHint,
+        if (form.language.showsSenderAsTyped) texts.fromHintAsTyped else texts.fromHint,
         form.from,
         Option.when(form.checked && form.sender.isEmpty)(texts.fromMissing),
         // To is off when the card has no name, and then it cannot get the focus.

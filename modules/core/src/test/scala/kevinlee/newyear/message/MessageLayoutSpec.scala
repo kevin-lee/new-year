@@ -13,6 +13,7 @@ object MessageLayoutSpec extends Properties {
   override def tests: List[Test] = List(
     example("the English message is the approved one", english),
     example("the Korean message is the approved one", korean),
+    example("a Korean and a Japanese card show the sender exactly as typed", senderAsTyped),
     example("a wide and a tall picture have the same words", sameWords),
     example("a text of a language with no spaces between the words has the pieces of the lines for a phone", pieces),
     property("the text for a screen reader has the same words as the picture", sameText),
@@ -66,7 +67,7 @@ object MessageLayoutSpec extends Properties {
     )
 
   def korean: Result = Language.parse("ko").fold(Result.failure) { language =>
-    MessageLayout.textOf(cardOf(language, "Noah", "Emma".some)) ====
+    MessageLayout.textOf(cardOf(language, "Noah 드림", "Emma".some)) ====
       List(
         "Emma에게,",
         "새해 복 많이 받으세요!",
@@ -74,6 +75,23 @@ object MessageLayoutSpec extends Properties {
         "Noah 드림",
       )
   }
+
+  /** The right words after the name depend on the receiver, for example `가` for a friend, so the sender types them. */
+  def senderAsTyped: Result = Result.all(
+    List("ko" -> List("민준", "민준 드림", "민준이가", "민준 올림"), "ja" -> List("健太", "健太より", "健太 拝")).flatMap {
+      case (code, names) =>
+        names.map { name =>
+          val card = Language.parse(code).map(cardOf(_, name, "Emma".some))
+          Result.all(
+            List(
+              card.flatMap(MessageLayout.textOf(_).lastOption) ==== name.some,
+              card.flatMap(linesOf(_, CardShape.Wide).lastOption) ==== name.some,
+              card.flatMap(linesOf(_, CardShape.Tall).lastOption) ==== name.some,
+            )
+          )
+        }
+    }
+  )
 
   /** In some languages, a new line is not in the place of a space, so this compares only the letters. */
   def sameWords: Result = Result.all(Languages.all.map { language =>
@@ -96,7 +114,7 @@ object MessageLayoutSpec extends Properties {
             LineRole.Greeting  -> List("Emmaさんへ"),
             LineRole.NewYear   -> List("あけまして", "おめでとう", "ございます"),
             LineRole.Wish      -> List("健やかな今日が", "幸せな明日につながり、", "新しい年の一日一日が", "あたたかな希望に", "満ちますように。"),
-            LineRole.Signature -> List("Noahより"),
+            LineRole.Signature -> List("Noah"),
           )
         ),
         whole ==== List("en", "ko", "ar").map(_ -> Some(List(1, 1, 1, 1))),

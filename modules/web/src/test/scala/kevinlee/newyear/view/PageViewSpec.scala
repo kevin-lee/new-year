@@ -15,6 +15,7 @@ object PageViewSpec extends Properties {
 
   override def tests: List[Test] = List(
     example("the form has the inputs From and To, and the greetings only with a name in To", inputs),
+    example("the hint of From tells when the card shows the name as typed", fromHint),
     example("the form has its own address with no names, also after a link that nobody can read", formAddress),
     example("Enter goes from From to To and then to the language", enterOrder),
     example("To is off while the checkbox for a card with no name is selected", withoutName),
@@ -80,6 +81,32 @@ object PageViewSpec extends Properties {
         List("text".some, "text".some, "checkbox".some, "radio".some, "radio".some),
     )
   )
+
+  /** The hint follows the language of the message, because this language can add its own words to the name. */
+  def fromHint: Result = {
+    def hint(site: String, message: String): Option[String] =
+      (SiteLanguage.parse(site), Language.parse(message)).flatMapN { (siteLanguage, language) =>
+        val page = html(home.copy(site = siteLanguage), Msg.MessageLanguageChosen(language))
+        "<input[^>]*>"
+          .r
+          .findAllIn(page)
+          .toList
+          .find(input => attributeOf("id")(input).contains_(Ids.From))
+          .flatMap(attributeOf("placeholder"))
+      }
+    val asTyped                                             = "How you sign the card"
+    Result.all(
+      List(
+        hint("en", "en") ==== "Your name".some,
+        hint("en", "fr") ==== "Your name".some,
+        hint("en", "ko") ==== asTyped.some,
+        hint("en", "ja") ==== asTyped.some,
+        hint("en", "ru") ==== asTyped.some,
+        hint("ko", "ko") ==== "예: 민준 드림, 민준이가".some,
+        hint("ko", "en") ==== "내 이름".some,
+      )
+    )
+  }
 
   /** With no `action`, the address of the form is the address of the page, and the Google tag can send it. */
   def formAddress: Result = Result.all(

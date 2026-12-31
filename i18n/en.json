@@ -57,6 +57,7 @@
       "brokenLink": "This link is not complete. Ask the sender for the link again, or make a new card here.",
       "from": "From",
       "fromHint": "Your name",
+      "fromHintAsTyped": "How you sign the card",
       "fromMissing": "Enter your name.",
       "to": "To",
       "toHint": "Their name",

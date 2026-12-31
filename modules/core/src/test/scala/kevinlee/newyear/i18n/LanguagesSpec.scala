@@ -12,6 +12,7 @@ object LanguagesSpec extends Properties {
     example("only English and Korean have the texts of the site", sites),
     example("a message has few lines, so that it fits the picture", lines),
     example("10 languages have no space between the words", joined),
+    example("10 languages show the sender as typed, and the others add their own words", senderAsTyped),
   )
 
   /** Do not change or remove a code or an id. A link has them, so people could not open the cards that they got. */
@@ -114,4 +115,9 @@ object LanguagesSpec extends Properties {
     ).collect { case (name, text, most) if text.lines.sizeIs > most => name }
     (language.code -> tooMany) ==== (language.code -> Nil)
   })
+
+  /** In Korean and Japanese, the words after the name depend on the receiver, so a fixed word can be wrong. */
+  def senderAsTyped: Result =
+    Languages.all.filter(_.message.signature.value === "{sender}").map(_.code).sorted ====
+      List("fil", "hu", "hy", "ja", "ko", "mn-Cyrl", "nan-Hant-TW", "ru", "sk", "sl")
 }

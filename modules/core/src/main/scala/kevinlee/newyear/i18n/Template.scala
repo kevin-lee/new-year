@@ -16,5 +16,8 @@ object Template extends Newtype[String], CatsEqShow[String] {
 
     /** The text with `text` in place of the placeholder. */
     def fill(text: String): String = Placeholder.replaceFirstIn(template.value, Matcher.quoteReplacement(text))
+
+    /** Whether the text is only the placeholder, so that it adds no words to the value. */
+    def isOnlyPlaceholder: Boolean = Placeholder.matches(template.value)
   }
 }
