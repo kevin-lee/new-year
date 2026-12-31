@@ -16,7 +16,7 @@ object PageView {
 
   def view(model: Model): Html[Msg] = {
     val flat  = model.picture === PictureState.Missing
-    val texts = model.site.texts
+    val texts = model.shownSite.texts
     // Each element has a key, and the picture and the page keep their places when the drawing fails. When an element at the
     // start goes away or gets another key, the browser takes the elements after it out of the page and puts them back. Then
     // an input loses the focus, and an open pop-up is no longer modal.

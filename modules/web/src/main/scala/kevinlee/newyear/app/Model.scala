@@ -193,8 +193,9 @@ enum PictureState derives Eq, Show {
   case Missing
 }
 
-/** `base` is the address of the site. `site` is the language of the site. `sent` is the link of the sender who looks at the
-  * own card. `titleHasName` is false until Google Analytics can no longer read the title of the browser tab.
+/** `base` is the address of the site. `site` is the language of the site for this visitor. A card shows the site in its own
+  * language, see `shownSite`. `sent` is the link of the sender who looks at the own card. `answered` is the last card whose
+  * receiver went on to the form. `titleHasName` is false until Google Analytics can no longer read the title of the browser tab.
   * `builtWithOpen` is true while the pop-up with the libraries of the site shows, and `languagePicker` is there while the
   * pop-up with the languages of a message shows. `lastCopy` is the number of the last copy of any link.
   */
@@ -203,6 +204,7 @@ final case class Model(
   site: SiteLanguage,
   page: Page,
   sent: Option[SharedLink],
+  answered: Option[NewYearCard],
   form: CardForm,
   capabilities: Option[Capabilities],
   picture: PictureState,
@@ -221,6 +223,7 @@ object Model {
     site = site,
     page = pageOf(route),
     sent = none[SharedLink],
+    answered = none[NewYearCard],
     form = CardForm.empty(site.language),
     capabilities = none[Capabilities],
     picture = PictureState.Loading,
@@ -264,6 +267,11 @@ object Model {
       * each language.
       */
     def siteOf(card: NewYearCard): SiteLanguage = SiteLanguage.parse(card.language.code).getOrElse(model.site)
+
+    /** The language of the site on the page of now. A card shows it in the language of the card, because the receiver
+      * understands that one. The language of the browser can be another one, for example the one of the sender.
+      */
+    def shownSite: SiteLanguage = model.card.fold(model.site)(model.siteOf)
 
     /** The language of the card: the one in the link, or the one that the sender chose so far. */
     def messageLanguage: Language = model.card.fold(model.form.language)(_.language)

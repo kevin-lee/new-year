@@ -42,7 +42,7 @@ object Update {
   }
 
   /** What the application does once, when it starts. */
-  def start(model: Model): List[Effect] = List(Effect.ShowSiteLanguage(model.site), pageView(model))
+  def start(model: Model): List[Effect] = List(Effect.ShowSiteLanguage(model.shownSite), pageView(model))
 
   private def linkOf(model: Model, card: NewYearCard): SharedLink =
     SharedLink(
@@ -98,7 +98,7 @@ object Update {
     val (next, effects) = withForm(model.copy(site = site), model.form.withSite(site.language))
     closingPicker(
       next,
-      List(Effect.ShowSiteLanguage(site), Effect.StoreSiteLanguage(site), Effect.SetTitle(titleOf(next))) ++ effects,
+      List(Effect.StoreSiteLanguage(site), Effect.SetTitle(titleOf(next))) ++ effects,
     )
   }
 
@@ -179,13 +179,26 @@ object Update {
   private def letterEffects(before: Model, now: Model): List[Effect] =
     now.letter.filterNot(card => before.letter.contains_(card)).map(card => Effect.DrawLetter(card.year)).toList
 
+  /** The page gets the language, the direction and the fonts of the site when the language that shows changes. */
+  private def siteEffects(before: Model, now: Model): List[Effect] =
+    if (now.shownSite === before.shownSite) Nil else List(Effect.ShowSiteLanguage(now.shownSite))
+
+  /** The form for the receiver of a card. The site and the new message start in the language of the card, because the receiver
+    * understands it. The browser does not store it, because the receiver did not choose it. When the receiver comes back from
+    * the form to the same card, the language that they chose there stays.
+    */
+  private def answer(model: Model): Model = {
+    val site = if (model.answered === model.card) model.site else model.shownSite
+    model.copy(site = site, answered = model.card, form = CardForm.empty(site.language))
+  }
+
   /** The next model and the effects. A move to another page also sends a page view. The first address comes through
     * the router too, but it is the page of the first model, so only [[start]] sends its page view.
     */
   def apply(model: Model, msg: Msg): Result = {
     val (next, effects) = decide(model, msg)
     val views           = if (samePage(model.page, next.page)) Nil else List(pageView(next))
-    (next, effects ++ letterEffects(model, next) ++ views)
+    (next, siteEffects(model, next) ++ effects ++ letterEffects(model, next) ++ views)
   }
 
   private def decide(model: Model, msg: Msg): Result = msg match {
@@ -305,7 +318,7 @@ object Update {
         case Page.Ask(_) | Page.Share(_) => only(model)
       }
 
-    case Msg.SendYourOwn => (model.copy(form = CardForm.empty(model.site.language)), List(Effect.Go(Route.Home)))
+    case Msg.SendYourOwn => (answer(model), List(Effect.Go(Route.Home)))
     case Msg.BackToLink => (model, List(Effect.Go(Route.Home)))
 
     case Msg.OpenBuiltWith => (model.copy(builtWithOpen = true), List(Effect.ShowDialog(Ids.BuiltWithDialog)))
