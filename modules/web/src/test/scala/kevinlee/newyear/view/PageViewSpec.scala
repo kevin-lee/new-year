@@ -20,8 +20,13 @@ object PageViewSpec extends Properties {
       fromHint
     ),
     example("the picture and the links go from left to right in each language of the site", leftToRight),
+    example("the language of the message is the first input, because the hint of From depends on it", languageFirst),
+    example(
+      "the button for the language of the site has a globe, and opens a pop-up with all its languages",
+      siteLanguage
+    ),
     example("the form has its own address with no names, also after a link that nobody can read", formAddress),
-    example("Enter goes from From to To and then to the language", enterOrder),
+    example("Enter goes from From to To, and then to the greeting or to the button of a card with no name", enterOrder),
     example("To is off while the checkbox for a card with no name is selected", withoutName),
     example("with no name, the form shows the New Year greeting and keeps its words together", previewWithoutName),
     example("the form shows what is missing", missing),
@@ -128,6 +133,38 @@ object PageViewSpec extends Properties {
       List(Ids.Picture, Ids.ShareUrl, Ids.OtherUrl).map(id => (id.some, "ltr".some))
   }
 
+  def languageFirst: Result = {
+    val page = html(home, Msg.ToTyped("Emma"))
+    val ids  = List(Ids.MessageLanguage, Ids.From, Ids.To, Ids.WithoutName, Ids.greeting(card.language.defaultGreeting))
+    ids.map(id => page.indexOf(s"""id="$id"""")) match {
+      case found => Result.all(List(found.filter(_ < 0) ==== Nil, found ==== found.sorted))
+    }
+  }
+
+  def siteLanguage: Result = {
+    def popUp(target: LanguageTarget): String = {
+      val page = html(home, Msg.OpenLanguages(target))
+      page.drop(page.indexOf("<dialog"))
+    }
+    val texts                                 = Languages.English.texts
+    val button = "<button[^>]*>".r.findAllIn(html(home)).toList.filter(attributeOf("id")(_).contains_(Ids.SiteLanguage))
+    val globe  = """<span class="globe" aria-hidden="true">"""
+    Result.all(
+      List(
+        // The visible name of the language is in the label.
+        button.flatMap(attributeOf("aria-label")) ==== List("Language: English"),
+        button.flatMap(attributeOf("aria-haspopup")) ==== List("dialog"),
+        hasNot(html(home), "<select"),
+        "role=\"option\"".r.findAllIn(popUp(LanguageTarget.Site)).length ==== Languages.sites.length,
+        has(popUp(LanguageTarget.Site), ">" + texts.page.language + "</h2>"),
+        has(popUp(LanguageTarget.Message), ">" + texts.form.messageLanguage + "</h2>"),
+        // Only the language of the site has a globe, so that nobody takes one for the other.
+        has(popUp(LanguageTarget.Site), globe),
+        hasNot(popUp(LanguageTarget.Message), globe),
+      )
+    )
+  }
+
   /** With no `action`, the address of the form is the address of the page, and the Google tag can send it. */
   def formAddress: Result = Result.all(
     List(html(home), html(ready(Route.BrokenCard))).map(page =>
@@ -136,8 +173,11 @@ object PageViewSpec extends Properties {
   )
 
   def enterOrder: Result =
-    attributes(EnterKey.NextId, Msg.FromTyped("Noah"), Msg.ToTyped("Emma")).take(2) ====
-      List(Ids.To.some, Ids.MessageLanguage.some)
+    (attributes(EnterKey.NextId, Msg.FromTyped("Noah"), Msg.ToTyped("Emma")).take(2) ====
+      List(Ids.To.some, Ids.greeting(Languages.English.language.defaultGreeting).some)).and(
+      attributes(EnterKey.NextId, Msg.FromTyped("Noah"), Msg.WithoutNameSet(true)) ====
+        List(Ids.WithoutName.some, Ids.greeting(Languages.English.language.defaultGreeting).some, Ids.MakeCard.some)
+    )
 
   def withoutName: Result = {
     val disabled =
@@ -543,7 +583,7 @@ object PageViewSpec extends Properties {
     val ended                                       = Msg.CardMoved(CardMoment.at(CardTime.End))
     val pages                                       = List(
       (home, List(Msg.FromTyped("Noah")), 0),
-      (home, List(Msg.OpenLanguages), 1),
+      (home, List(Msg.OpenLanguages(LanguageTarget.Message)), 1),
       (home, List(Msg.OpenBuiltWith), 1),
       (home, link, 0),
       (home, link :+ Msg.OpenBuiltWith, 1),

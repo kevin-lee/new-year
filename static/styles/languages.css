@@ -1,4 +1,4 @@
-/* The pop-up with the languages of a message. It keeps its size while the list gets shorter. */
+/* The pop-up with the languages of the site or of a message. It keeps its size while the list gets shorter. */
 
 .languages-pop-up {
   width: min(440px, calc(100vw - 40px));

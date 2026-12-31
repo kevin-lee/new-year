@@ -213,7 +213,7 @@ button {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin: 2px 0 12px;
+  margin: 14px 0 0;
   font-size: 14px;
 }
 
@@ -261,7 +261,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 2px 0 6px;
+  margin: 6px 0;
   border: 0;
 }
 
@@ -471,11 +471,11 @@ button {
   z-index: 20;
 }
 
-/* A select is as wide as its longest name, and some names of languages are long. `field-sizing` makes it as wide as the chosen one. */
-.languages select {
-  field-sizing: content;
+.languages button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   max-width: 220px;
-  text-overflow: ellipsis;
   padding: 11px 14px;
   border: 1px solid rgba(233, 196, 106, 0.55);
   border-radius: 999px;
@@ -483,17 +483,31 @@ button {
   color: #ffeccb;
   font-size: 15px;
   font-weight: 600;
-  cursor: pointer;
 }
 
-.languages select:hover {
+.languages button:hover {
   background: rgba(40, 50, 110, 0.9);
 }
 
-/* Some browsers draw the open list with the colors of the select. */
-.languages option {
-  background: #0b1030;
-  color: #ffeccb;
+.languages .native {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The sign of the language of the site, in the color of the text next to it. */
+.globe {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4.5' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.pop-up-head .globe {
+  width: 26px;
+  height: 26px;
+  color: var(--red);
 }
 
 /* A browser that cannot draw the card shows the pages with no picture. The letter is in letter.css. */
@@ -535,7 +549,7 @@ button {
   }
 
   /* The badge has the other half of the line, see built-with.css. */
-  .languages select {
+  .languages button {
     max-width: calc(50vw - 42px);
   }
 

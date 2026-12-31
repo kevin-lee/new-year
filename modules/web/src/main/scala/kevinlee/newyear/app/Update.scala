@@ -96,10 +96,22 @@ object Update {
     */
   private def withSite(model: Model, site: SiteLanguage): Result = {
     val (next, effects) = withForm(model.copy(site = site), model.form.withSite(site.language))
-    (
+    closingPicker(
       next,
       List(Effect.ShowSiteLanguage(site), Effect.StoreSiteLanguage(site), Effect.SetTitle(titleOf(next))) ++ effects,
     )
+  }
+
+  /** After a choice, the browser closes the pop-up and then sends [[Msg.LanguagesClosed]]. */
+  private def closingPicker(model: Model, effects: List[Effect]): Result = (
+    model.copy(languagePicker = model.languagePicker.map(_.copy(chosen = true))),
+    effects ++ model.languagePicker.as(Effect.HideDialog(Ids.LanguagesDialog)).toList,
+  )
+
+  /** The language that the pop-up shows as the one of now. */
+  private def currentOf(model: Model, target: LanguageTarget): Language = target match {
+    case LanguageTarget.Site => model.site.language
+    case LanguageTarget.Message => model.form.language
   }
 
   /** The languages in the pop-up, with a new search or a new mark. */
@@ -112,21 +124,27 @@ object Update {
       )
     }
 
-  /** The browser closes the pop-up and then sends [[Msg.LanguagesClosed]]. */
   private def chooseLanguage(model: Model, language: Language): Result = {
     val (next, effects) = withForm(model, model.form.withChosen(language))
-    (
-      next.copy(languagePicker = next.languagePicker.map(_.copy(chosen = true))),
-      effects ++ model.languagePicker.as(Effect.HideDialog(Ids.LanguagesDialog)).toList,
-    )
+    closingPicker(next, effects)
   }
 
-  /** The focus after the pop-up with the languages closed. After a choice it goes to the next input of the form, because
-    * Enter on the button would only open the pop-up again. With no choice it goes back to the button.
+  /** Enter chooses the language with the mark. */
+  private def chooseMarked(model: Model): Result =
+    model.languagePicker.flatMap(picker => picker.marked.map(picker.target -> _)).fold(only(model)) {
+      case (LanguageTarget.Site, language) => SiteLanguage.parse(language.code).fold(only(model))(withSite(model, _))
+      case (LanguageTarget.Message, language) => chooseLanguage(model, language)
+    }
+
+  /** The focus after the pop-up with the languages closed. After a choice of the language of the message it goes to From, the
+    * next input of the form, because Enter on the button would only open the pop-up again. In all other cases it goes back
+    * to the button.
     */
-  private def focusAfter(picker: LanguagePicker, form: CardForm): Effect =
-    if (picker.chosen) Effect.FocusWhenDrawn(form.receiver.fold(Ids.MakeCard)(_ => Ids.greeting(form.greeting)))
-    else Effect.Focus(Ids.MessageLanguage)
+  private def focusAfter(picker: LanguagePicker): Effect = picker.target match {
+    case LanguageTarget.Site => Effect.Focus(Ids.SiteLanguage)
+    case LanguageTarget.Message =>
+      if (picker.chosen) Effect.FocusWhenDrawn(Ids.From) else Effect.Focus(Ids.MessageLanguage)
+  }
 
   private def withLink(model: Model)(change: SharedLink => (SharedLink, List[Effect])): Result = model.page match {
     case Page.Share(link) =>
@@ -210,21 +228,23 @@ object Update {
     case Msg.WithoutNameSet(selected) => withForm(model, model.form.copy(withoutName = selected))
     case Msg.MessageLanguageChosen(language) => chooseLanguage(model, language)
 
-    case Msg.OpenLanguages =>
-      val current = model.form.language
+    case Msg.OpenLanguages(target) =>
+      val current = currentOf(model, target)
       (
-        model.copy(languagePicker = LanguagePicker.start(current).some),
+        model.copy(languagePicker = LanguagePicker.start(target, current).some),
         List(Effect.ShowDialogAt(Ids.LanguagesDialog, Ids.messageLanguage(current))),
       )
     case Msg.LanguageSearched(query) =>
-      withPicker(model)(_.searched(query, LanguageNames.in(model.site), model.form.language))
-    case Msg.LanguageMarkMoved(steps) => withPicker(model)(_.moved(steps, LanguageNames.in(model.site)))
-    case Msg.MarkedLanguageChosen =>
-      model.languagePicker.flatMap(_.marked).fold(only(model))(chooseLanguage(model, _))
+      withPicker(model)(picker =>
+        picker.searched(query, LanguageNames.of(picker.target, model.site), currentOf(model, picker.target))
+      )
+    case Msg.LanguageMarkMoved(steps) =>
+      withPicker(model)(picker => picker.moved(steps, LanguageNames.of(picker.target, model.site)))
+    case Msg.MarkedLanguageChosen => chooseMarked(model)
     case Msg.CloseLanguages => (model, List(Effect.HideDialog(Ids.LanguagesDialog)))
     case Msg.LanguagesClosed =>
       model.languagePicker.fold(only(model)) { picker =>
-        (model.copy(languagePicker = none[LanguagePicker]), List(focusAfter(picker, model.form)))
+        (model.copy(languagePicker = none[LanguagePicker]), List(focusAfter(picker)))
       }
 
     case Msg.GreetingChosen(greeting) => withForm(model, model.form.copy(greeting = greeting))
