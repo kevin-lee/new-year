@@ -487,6 +487,18 @@ if (what === "flow") {
   }
   await popUp("message-language", "languages-dialog"); await send("Input.insertText", { text: "french" }); await sleep(200); await press("Enter", 13, "\r"); await sleep(400);
   check("From has the focus after the language of the message, with its hint", await run(`const e = document.activeElement; return e.id === "card-from" && e.placeholder === "Dein Name"`), JSON.stringify(await state()));
+  // The sender has a German site and sends a French card. The receiver, also in the same browser, sees all in French.
+  const look = () => run(`return [document.documentElement.lang, ${id("built-with-button")}?.title, localStorage.getItem("new-year.language")].join("|")`);
+  await type("card-from", "Noah"); await type("card-to", "Emma"); await sleep(200); await run(`${id("make-card")}.scrollIntoView()`); await click(id("make-card"), "the button of the form");
+  const french = await wait(`return ${id("share-url")}?.value`, "the French link"), sender = await look();
+  check("the link is in the language of the sender", sender.startsWith("de|") && sender.endsWith("|de"), sender);
+  await fresh(french); await rocket(); const receiver = await look();
+  check("the card and the badge are in French, and the browser keeps the choice of the sender", receiver.startsWith("fr|") && receiver.endsWith("|de") && receiver.split("|")[1] !== sender.split("|")[1], receiver);
+  await popUp("built-with-button", "built-with"); await shot("french-badge"); await press("Escape", 27); await sleep(300);
+  await click(id("rocket"), "the rocket"); await sleep(600); await click(id("skip"), "Skip"); await wait(`return !!${id("again")}`, "the end");
+  await click(`document.querySelector("button.own")`, "Send your own"); await wait(`return !!${id("card-from")}`, "the form");
+  const form = await run(`return [document.documentElement.lang, ...["site-language", "message-language"].map(x => document.getElementById(x).textContent)].join("|")`);
+  check("the form of the receiver starts in French, for the site and for the message", form === "fr|Français|Français", form); await shot("french-form");
   await run(`localStorage.clear()`);
 
   await fresh(site + "/"); await popUp("built-with-button", "built-with");

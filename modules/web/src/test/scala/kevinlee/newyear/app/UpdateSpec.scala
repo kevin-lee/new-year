@@ -55,6 +55,10 @@ object UpdateSpec extends Properties {
     property("no page view has a name, and no title before the first one", privatePageViews),
     example("the message follows the language of the site until the sender chooses another one", messageFollows),
     example("the language of a card stays the one of its link", cardKeepsLanguage),
+    example("a card that a person opens shows the site in the language of the card", cardShowsSite),
+    example("the sender gets the own language of the site back after a look at the card", senderLanguageComesBack),
+    example("the form after a card starts in the language of the card", formAfterCard),
+    example("a language that the receiver chose after a card stays, until another card comes", receiverChoiceStays),
     example("after a choice of the language of the message, From has the focus", afterMessageLanguage),
     example("the search of the pop-up changes the language of the site too", siteLanguagePopUp),
     example("the title of the browser gets the name after the Google tag is ready", titleGetsName),
@@ -541,6 +545,86 @@ object UpdateSpec extends Properties {
 
   def cardKeepsLanguage: Result = inKorean { korean =>
     after(opened, Msg.SiteLanguageChosen(korean)).messageLanguage ==== english
+  }
+
+  private def inLanguages(codes: String*)(f: List[SiteLanguage] => Result): Result =
+    codes.toList.traverse(SiteLanguage.parse).fold(Result.failure)(f)
+
+  /** The languages that the page gets, one after the other. */
+  private def shown(effects: List[Effect]): List[SiteLanguage] =
+    effects.collect { case Effect.ShowSiteLanguage(site) => site }
+
+  private def stored(effects: List[Effect]): List[SiteLanguage] =
+    effects.collect { case Effect.StoreSiteLanguage(site) => site }
+
+  private def cardIn(site: SiteLanguage): NewYearCard =
+    cardFor("Emma").copy(language = site.language, to = none[Receiver])
+
+  def cardShowsSite: Result = inLanguages("fr") { sites =>
+    Result.all(sites.flatMap { french =>
+      val route = Route.Card(cardIn(french))
+      // The link can come with a new page, or in a tab that shows the form.
+      val moved = effects(home, Msg.RouteChanged(route))
+      List(
+        shown(Update.start(Model.initial(base, site, route))) ==== List(french),
+        shown(moved) ==== List(french),
+        stored(moved) ==== Nil,
+      )
+    })
+  }
+
+  def senderLanguageComesBack: Result = inLanguages("fr") { sites =>
+    Result.all(sites.flatMap { french =>
+      val card = cardIn(french)
+      val look = List(
+        Msg.FromTyped(card.from.value),
+        Msg.WithoutNameSet(true),
+        Msg.MessageLanguageChosen(french.language),
+        Msg.MakeCard,
+        Msg.VisitCard,
+        Msg.RouteChanged(Route.Card(card)),
+      )
+      val back = look ++ List(Msg.BackToLink, Msg.RouteChanged(Route.Home))
+      List(
+        after(home, look*).preview.isDefined ==== true,
+        shown(effects(home, look*)) ==== List(french),
+        shown(effects(home, back*)) ==== List(french, site),
+        after(home, back*).site ==== site,
+      )
+    })
+  }
+
+  private val sendOwn: List[Msg] = List(Msg.SendYourOwn, Msg.RouteChanged(Route.Home))
+
+  def formAfterCard: Result = inLanguages("fr") { sites =>
+    Result.all(sites.flatMap { french =>
+      val received = Model.initial(base, site, Route.Card(cardIn(french)))
+      val form     = after(received, sendOwn*)
+      List(
+        form.site ==== french,
+        form.form.language ==== french.language,
+        // The page has this language already, and the visitor did not choose it.
+        shown(effects(received, sendOwn*)) ==== Nil,
+        stored(effects(received, sendOwn*)) ==== Nil,
+      )
+    })
+  }
+
+  def receiverChoiceStays: Result = inLanguages("fr", "de", "ko") {
+    case french :: german :: korean :: Nil =>
+      val card   = Msg.RouteChanged(Route.Card(cardIn(french)))
+      val chosen = after(home, (card :: sendOwn) ++ List(Msg.SiteLanguageChosen(german))*)
+      val again  = after(chosen, card :: sendOwn*)
+      Result.all(
+        List(
+          // The card itself is always in its own language.
+          shown(effects(chosen, card)) ==== List(french),
+          again.site ==== german,
+          again.form.language ==== german.language,
+          after(chosen, Msg.RouteChanged(Route.Card(cardIn(korean))) :: sendOwn*).site ==== korean,
+        )
+      )
+    case _ => Result.failure
   }
 
   def titleGetsName: Result = {

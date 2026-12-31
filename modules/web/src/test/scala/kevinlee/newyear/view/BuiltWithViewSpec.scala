@@ -22,6 +22,7 @@ object BuiltWithViewSpec extends Properties {
     example("each item has its logo before its name, in the same link", itemLogos),
     example("the pop-up has a link to the source code, with the GitHub logo and its words", sourceLink),
     example("the badge and the pop-up are in the language of the site", korean),
+    example("on a card, the button and the pop-up are in the language of the card", inLanguageOfCard),
     example(
       "a site with no texts about the libraries shows the English ones, and tells their language",
       englishLibraries
@@ -86,6 +87,20 @@ object BuiltWithViewSpec extends Properties {
 
   def letterButton: Result =
     count(html(after(waiting, Msg.CardMoved(CardMoment.at(5.0)), Msg.PictureFailed)), button) ==== 1
+
+  /** The receiver understands the language of the card. The browser can have another one, for example the one of the sender. */
+  def inLanguageOfCard: Result = SiteLanguage.parse("fr").fold(Result.failure) { french =>
+    val page = html(after(ready(Route.Card(card.copy(language = french.language))), Msg.OpenBuiltWith))
+    Result.all(
+      List(
+        has(page, "aria-label=\"" + french.texts.builtWith.hint + "\""),
+        has(page, ">" + french.texts.builtWith.name + "</h2>"),
+        has(page, "aria-label=\"" + french.texts.builtWith.close + "\""),
+        has(page, "aria-label=\"" + french.texts.card.picture + "\""),
+        hasNot(page, texts.builtWith.hint),
+      )
+    )
+  }
 
   def popUpOnlyOpen: Result = Result.all(
     List(form, waiting).flatMap { model =>

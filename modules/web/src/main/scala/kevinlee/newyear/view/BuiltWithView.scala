@@ -14,11 +14,11 @@ object BuiltWithView {
   /** The button that opens the pop-up. On the card it is only the logo, before and after the animation. */
   def opener(model: Model): Option[Html[Msg]] = model.shownPage.flatMap {
     case Page.Ask(_) | Page.Share(_) =>
-      val texts = model.site.texts.builtWith
+      val texts = model.shownSite.texts.builtWith
       button(texts, "made-with", List(text(texts.name), small(text(BuiltWith.Stack)))).some
     case Page.Card(_, moment) =>
       Option.when(moment.stage === CardStage.Waiting || moment.stage === CardStage.Ended)(
-        button(model.site.texts.builtWith, "made-with logo-only", Nil)
+        button(model.shownSite.texts.builtWith, "made-with logo-only", Nil)
       )
   }
 
@@ -44,7 +44,7 @@ object BuiltWithView {
     img(cls := classes, src := logo.path, attribute("alt", ""), attribute("draggable", "false"))
 
   def popUp(model: Model): Option[Html[Msg]] = {
-    val texts = model.site.texts.builtWith
+    val texts = model.shownSite.texts.builtWith
     Option.when(model.builtWithOpen)(
       PopUpView.view(
         PopUpView.Frame(
@@ -61,7 +61,7 @@ object BuiltWithView {
         List(
           p(text(texts.intro)),
           sourceLink(texts),
-          div(BuiltWith.byGroup.map { case (group, items) => groupView(model.site, group, items) }),
+          div(BuiltWith.byGroup.map { case (group, items) => groupView(model.shownSite, group, items) }),
         )
       )
     )
