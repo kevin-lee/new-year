@@ -40,7 +40,7 @@
     "newYearTall": "عام جديد|سعيد!",
     "wish": "لتكن عافية اليوم بداية لسعادة الغد،|وليملأ دفء الأمل|كل أيام العام الجديد.",
     "wishTall": "لتكن عافية اليوم|بداية لسعادة الغد،|وليملأ دفء الأمل|كل أيام العام الجديد.",
-    "signature": "من {sender}"
+    "signature": "{sender}"
   },
   "places": {
     "sydney": "سيدني، أستراليا",
@@ -68,7 +68,7 @@
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May today's good health be the start of tomorrow's happiness, and may the warmth of hope fill all the days of the new year.",
-    "signature": "From {sender}",
+    "signature": "{sender}",
     "redSheepYear": "{year}, Year of the Red Sheep",
     "tap": "Tap on the spaceship",
     "skip": "Skip",

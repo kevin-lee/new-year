@@ -40,7 +40,7 @@
     "newYearTall": "Feliz|Ano Novo!",
     "wish": "Que a saúde de hoje abra caminho|para um amanhã feliz, e que a esperança|aqueça cada dia deste novo ano.",
     "wishTall": "Que a saúde de hoje|abra caminho|para um amanhã feliz,|e que a esperança aqueça|cada dia deste novo ano.",
-    "signature": "De {sender}"
+    "signature": "{sender}"
   },
   "places": {
     "sydney": "Sydney, Austrália",
@@ -68,7 +68,7 @@
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May today's health open the way to a happy tomorrow, and may hope warm every day of this new year.",
-    "signature": "From {sender}",
+    "signature": "{sender}",
     "redSheepYear": "{year}, year of the red sheep",
     "tap": "Tap the rocket",
     "skip": "Skip",

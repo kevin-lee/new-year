@@ -20,7 +20,7 @@
     "newYearTall": "Happy|New Year!",
     "wish": "May a healthy today lead to a happy tomorrow,|and may every new day of the coming year|be filled with warm hope.",
     "wishTall": "May a healthy today lead|to a happy tomorrow,|and may every new day|of the coming year|be filled with warm hope.",
-    "signature": "From {sender}"
+    "signature": "{sender}"
   },
   "places": {
     "sydney": "Sydney, Australia",
@@ -58,6 +58,7 @@
       "from": "From",
       "fromHint": "Your name",
       "fromHintAsTyped": "How you sign the card",
+      "fromHintExample": "Example: Love, Noah",
       "fromMissing": "Enter your name.",
       "to": "To",
       "toHint": "Their name",

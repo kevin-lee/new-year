@@ -40,7 +40,7 @@
     "newYearTall": "Среќна|Нова година!",
     "wish": "Нека здравјето денес донесе среќа утре,|а секој нов ден од годината|нека биде исполнет со топла надеж.",
     "wishTall": "Нека здравјето денес|донесе среќа утре,|а секој нов ден од годината|нека биде исполнет|со топла надеж.",
-    "signature": "Од {sender}"
+    "signature": "{sender}"
   },
   "places": {
     "sydney": "Сиднеј, Австралија",
@@ -68,7 +68,7 @@
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May health today bring happiness tomorrow, and may every new day of the year be filled with warm hope.",
-    "signature": "From {sender}",
+    "signature": "{sender}",
     "redSheepYear": "{year}, Year of the Red Sheep",
     "tap": "Tap the rocket",
     "skip": "Skip",

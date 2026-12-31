@@ -25,7 +25,7 @@
     "newYearTall": "สวัสดีปีใหม่",
     "wish": "ขอให้สุขภาพที่ดีในวันนี้นำพาความสุขสู่วันพรุ่งนี้ |และขอให้ทุกวันในปีใหม่|เปี่ยมด้วยความหวังอันอบอุ่น",
     "wishTall": "ขอให้สุขภาพที่ดีในวันนี้|นำพาความสุขสู่วันพรุ่งนี้ |และขอให้ทุกวันในปีใหม่|เปี่ยมด้วยความหวังอันอบอุ่น",
-    "signature": "จาก {sender}"
+    "signature": "{sender}"
   },
   "places": {
     "sydney": "ซิดนีย์ ออสเตรเลีย",
@@ -53,7 +53,7 @@
   "backTranslation": {
     "newYear": "Happy New Year",
     "wish": "May good health today bring happiness to tomorrow, and may every day in the new year brim with warm hope.",
-    "signature": "From {sender}",
+    "signature": "{sender}",
     "redSheepYear": "{year}, Fire Mame zodiac year",
     "tap": "Tap the rocket",
     "skip": "Skip",

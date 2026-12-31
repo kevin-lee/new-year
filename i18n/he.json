@@ -30,7 +30,7 @@
     "newYearTall": "שנה אזרחית|טובה!",
     "wish": "שהבריאות של היום תוביל למחר מאושר,|ושכל יום בשנה החדשה|יתמלא בחום ובתקווה.",
     "wishTall": "שהבריאות של היום|תוביל למחר מאושר,|ושכל יום בשנה החדשה|יתמלא בחום ובתקווה.",
-    "signature": "מאת {sender}"
+    "signature": "{sender}"
   },
   "places": {
     "sydney": "סידני, אוסטרליה",
@@ -58,7 +58,7 @@
   "backTranslation": {
     "newYear": "Happy Civil New Year!",
     "wish": "May the health of today lead to a happy tomorrow, and may every day in the new year be filled with warmth and hope.",
-    "signature": "From {sender}",
+    "signature": "{sender}",
     "redSheepYear": "{year}, Year of the Red Sheep",
     "tap": "Press the spaceship",
     "skip": "Skip",

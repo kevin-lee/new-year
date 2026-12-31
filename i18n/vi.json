@@ -25,7 +25,7 @@
     "newYearTall": "Chúc mừng|năm mới!",
     "wish": "Mong sức khỏe hôm nay đem lại hạnh phúc ngày mai.|Mong niềm hy vọng sưởi ấm|từng ngày trong năm mới.",
     "wishTall": "Mong sức khỏe hôm nay|đem lại hạnh phúc ngày mai.|Mong niềm hy vọng sưởi ấm|từng ngày trong năm mới.",
-    "signature": "Lời chúc từ {sender}"
+    "signature": "{sender}"
   },
   "places": {
     "sydney": "Sydney, Úc",
@@ -53,7 +53,7 @@
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May today's good health bring tomorrow's happiness. May hope warm every day of the new year.",
-    "signature": "Good wishes from {sender}",
+    "signature": "{sender}",
     "redSheepYear": "{year}, year Dinh Mui (the Fire Goat year)",
     "tap": "Tap the rocket",
     "skip": "Skip",
