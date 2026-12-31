@@ -203,7 +203,8 @@ final private[paint] class Sunrise(pen: Pen, light: Light) {
     look match {
       case Look.Edge =>
         c.strokeStyle = "#fff4d4"
-        c.lineWidth = q.size * (if (large) 0.15 else 0.2)
+        // Half of the line is on each side of the outline of the letter.
+        c.lineWidth = q.size * q.role.edge * 2.0
         c.strokeText(q.text, 0, 0)
       case Look.Wet =>
         ink(hex("#ff9a3c"))

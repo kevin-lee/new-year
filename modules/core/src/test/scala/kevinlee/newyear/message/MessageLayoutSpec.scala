@@ -31,6 +31,8 @@ object MessageLayoutSpec extends Properties {
     property("the lines of the same kind have letters of the same size", sameSize),
     property("the letters of a line do not touch the letters above them, also in a script with high letters", noTouch),
     example("a short name that is only above or below a space does not touch a letter", noTouchAtSpace),
+    example("a short name between 2 words does not go down beside their letters", nameBesideLetter),
+    example("2 lines with no name can have letters beside each other", besideWithNoName),
     property("the lines of a wish have the same distance", sameDistance),
     example("high letters make the message smaller and not higher, when there is no more place", keepsHeight),
     example("a high letter with nothing above it does not move its line", freePlace),
@@ -307,18 +309,35 @@ object MessageLayoutSpec extends Properties {
       )
     )
 
+  /** How far the light edge around a letter goes out from it. */
+  private def edgeOf(letter: PlacedLetter): Double =
+    letter.size * (if (letter.role === LineRole.NewYear) 0.075 else 0.1)
+
+  /** The free place to the side between 2 letters. It is negative when one is above the other. */
+  private def besideOf(one: PlacedLetter, other: PlacedLetter)(measure: (String, Double) => TextBox): Double =
+    math.abs(one.x - other.x) -
+      (measure(one.text, one.size).width + measure(other.text, other.size).width) / 2.0
+
+  /** The free place between a letter and a lower one. It is negative when a part of both is at the same height. */
+  private def belowOf(upper: PlacedLetter, lower: PlacedLetter)(measure: (String, Double) => TextBox): Double =
+    (lower.y - measure(lower.text, lower.size).above) - (upper.y + measure(upper.text, upper.size).below)
+
   /** Each letter has free place above it, up to the letters that are above it. A letter above or below a space has nothing
-    * to touch there, see [[freePlace]].
+    * to touch there, see [[freePlace]]. But the light edges of a name and of a letter beside it do not meet.
     */
-  private def apart(card: NewYearCard, width: Double, height: Double): Result = {
-    val letters = MessageLayout.of(card, width, height)(measureHigh).letters
+  private def apart(card: NewYearCard, width: Double, height: Double)(
+    measure: (String, Double) => TextBox
+  ): Result = {
+    val letters = MessageLayout.of(card, width, height)(measure).letters
     Result.all(
       for {
         upper <- letters
         lower <- letters
+        hasName = upper.role === LineRole.Greeting || lower.role === LineRole.Signature
+        sides   = if (hasName) edgeOf(upper) + edgeOf(lower) else 0.0
         // The numbers are not exact, so 2 letters whose sides only meet are not above each other.
-        if upper.y < lower.y && math.abs(upper.x - lower.x) < (widthOf(upper) + widthOf(lower)) / 2.0 - 1.0e-6
-        between = (lower.y - lower.size * 1.23) - (upper.y + upper.size * 0.39)
+        if upper.y < lower.y && besideOf(upper, lower)(measure) < sides - 1.0e-6
+        between = belowOf(upper, lower)(measure)
       } yield Result
         .assert(between >= math.min(upper.size, lower.size) * 0.05 - 1.0e-6)
         .log(s"$between between `${upper.text}` at ${upper.y} and `${lower.text}` at ${lower.y}")
@@ -330,7 +349,7 @@ object MessageLayoutSpec extends Properties {
       card <- NewYearGens.genCard.forAll
       size <- genSize.forAll
       (width, height) = size
-    } yield apart(card, width, height)
+    } yield apart(card, width, height)(measureHigh)
 
   /** The 2 cards of issue #51. The receiver is above the space after `Szczęśliwego`, and the sender is below the one after
     * `dia`.
@@ -345,9 +364,56 @@ object MessageLayoutSpec extends Properties {
           language <- Language.parse(code)
           greeting <- language.message.greetings.toList.find(_.text.value === text)
         } yield cardOf(language, from, none).copy(to = Receiver(PersonName.unsafeFrom(to), greeting).some)
-        card.fold(Result.failure)(apart(_, 1280.0, 720.0)).log(code)
+        card.fold(Result.failure)(apart(_, 1280.0, 720.0)(measureHigh)).log(code)
     }
   )
+
+  /** The boxes of the real fonts for the greeting `j,` and the large line in Nepali, with letters of the size 1. */
+  private val nepaliBoxes: Map[String, TextBox] = Map(
+    "j"        -> TextBox(0.291, 0.560, 0.263),
+    ","        -> TextBox(0.314, 0.103, 0.182),
+    " "        -> TextBox(0.237, 0.000, 0.000),
+    "नयाँ"     -> TextBox(1.751, 1.131, 0.016),
+    "वर्षको"   -> TextBox(2.666, 1.109, 0.016),
+    "शुभकामना" -> TextBox(4.624, 0.795, 0.386),
+    "!"        -> TextBox(0.254, 0.615, 0.041),
+  )
+
+  private def measureNepali(text: String, size: Double): TextBox =
+    nepaliBoxes.get(text).fold(measure(text, size))(_.scaled(size))
+
+  /** The card of issue #59. `j,` is between the last 2 words of the large line. */
+  def nameBesideLetter: Result = {
+    val card = for {
+      language <- Language.parse("ne")
+      greeting <- language.message.greetings.toList.find(_.text.value === "{name},")
+    } yield cardOf(language, "Noah", none).copy(to = Receiver(PersonName.unsafeFrom("j"), greeting).some)
+    card.fold(Result.failure)(apart(_, 1280.0, 720.0)(measureNepali))
+  }
+
+  /** The approved English card has light edges that meet. So only the lines with a name go farther apart. Here, 1 kind of letter
+    * is higher than the other ones, and in some language it is beside a letter of the line above it.
+    */
+  def besideWithNoName: Result = {
+    def isBeside(card: NewYearCard, high: String): Boolean = {
+      def oneHigh(text: String, size: Double): TextBox = (if (text === high) measureHigh else measure) (text, size)
+
+      val letters = MessageLayout.of(card, 1280.0, 720.0)(oneHigh).letters.filter(_.role === LineRole.Wish)
+      letters.filter(_.text === high).exists { lower =>
+        letters.exists { upper =>
+          val beside = besideOf(upper, lower)(oneHigh)
+          upper.y < lower.y && beside > -1.0e-6 && beside < edgeOf(upper) + edgeOf(lower) - 1.0e-6 &&
+          belowOf(upper, lower)(oneHigh) < -1.0e-6
+        }
+      }
+    }
+    Result.assert(
+      Languages.all.exists { language =>
+        val card = cardOf(language, "Noah", none)
+        LetterPieces.split(language.message.wish.plain).distinct.filter(_ =!= " ").exists(isBeside(card, _))
+      }
+    )
+  }
 
   /** Only the last line of the English and the Korean wish has a high letter. */
   private def measureLast(text: String, size: Double): TextBox =
