@@ -2,6 +2,7 @@ package kevinlee.newyear.util
 
 import cats.effect.IO
 import kevinlee.newyear.i18n.SiteLanguage
+import kevinlee.newyear.message.MessageFont
 import kevinlee.newyear.site.Site
 import org.scalajs.dom
 
@@ -32,12 +33,23 @@ object LanguageService {
 
   def store(site: SiteLanguage): IO[Unit] = Browser.write(Key, site.language.code)
 
-  /** A screen reader needs the language of the page. The loading screen is not a part of the application. */
+  /** The style that has the hand-written fonts of the page, see `main.css`. */
+  private val HandWrittenFont: String = "--font-hand"
+
+  /** A screen reader needs the language of the page. The page also has the direction and the fonts of the language. The loading
+    * screen is not a part of the application.
+    */
   def show(site: SiteLanguage): IO[Unit] = IO {
     def write(id: String, text: String): Unit =
       Option(dom.document.getElementById(id)).foreach(_.textContent = text)
-    dom.document.documentElement.setAttribute("lang", site.language.code)
+    val page                                  = dom.document.documentElement
+    page.setAttribute("lang", site.language.code)
+    page.setAttribute("dir", site.language.direction.code)
+    page match {
+      case html: dom.HTMLElement => html.style.setProperty(HandWrittenFont, MessageFont.of(site).stack)
+      case _ => ()
+    }
     write(Site.LoadingTitleId, site.texts.page.loadingTitle)
     write(Site.LoadingNoteId, site.texts.page.loadingNote)
-  }
+  } *> FontService.load(MessageFont.of(site))
 }

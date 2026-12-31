@@ -45,6 +45,73 @@
     "again": "Féach arís",
     "sendYourOwn": "Seol do chárta féin"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "Fan nóiméad",
+      "loadingNote": "Tá an roicéad beagnach réidh…",
+      "language": "Teanga"
+    },
+    "form": {
+      "title": "Seol cárta athbhliana",
+      "lead": "Eitlíonn an cárta ó Sydney go Súl agus go Londain, agus críochnaíonn an turas le céad éirí gréine na bliana.",
+      "brokenLink": "Níl an nasc seo iomlán. Iarr go seolfar chugat arís é nó cruthaigh cárta nua anseo.",
+      "from": "Ó",
+      "fromHint": "D’ainm",
+      "fromHintAsTyped": "Do shíniú",
+      "fromMissing": "Cuir d’ainm isteach.",
+      "to": "Chuig",
+      "toHint": "Ainm an fhaighteora",
+      "toMissing": "Cuir ainm isteach nó roghnaigh “Seol gan ainm”.",
+      "withoutName": "Seol gan ainm",
+      "messageLanguage": "Teanga na teachtaireachta",
+      "searchLanguage": "Cuardaigh teanga",
+      "noLanguage": "Níor aimsíodh aon teanga.",
+      "greeting": "Tús na teachtaireachta",
+      "submit": "Cruthaigh an cárta"
+    },
+    "link": {
+      "ready": "Tá an cárta chuig {name} réidh",
+      "readyForAnyone": "Tá do chárta réidh",
+      "lead": "Seol an nasc nó taispeáin an cód ionas gur féidir leis an bhfaighteoir é a scanadh.",
+      "leadWithoutQrCode": "Seol an nasc. Tá sé rófhada le cód QR a dhéanamh de. Bain úsáid as ainmneacha níos giorra chun cód a fháil.",
+      "qrCode": "Cód QR an naisc",
+      "address": "Nasc le roinnt",
+      "copy": "Cóipeáil an nasc",
+      "copied": "Cóipeáilte",
+      "selected": "Roghnaithe",
+      "copiedStatus": "Cóipeáladh an nasc.",
+      "selectedStatus": "Níorbh fhéidir an nasc a chóipeáil. Tá sé roghnaithe agus is féidir leat é a chóipeáil de láimh.",
+      "saveQrCode": "Sábháil an cód QR",
+      "share": "Comhroinn",
+      "shareTitle": "Cárta athbhliana chuig {name}",
+      "shareTitleForAnyone": "Cárta athbhliana duit",
+      "visit": "Réamhamharc ar an gcárta",
+      "changeNames": "Athraigh na hainmneacha",
+      "previewOnly": "Do LinkedIn nó Discord amháin",
+      "previewNote": "Faigheann an comhlacht a óstálann an suíomh seo na hainmneacha atá sa nasc seo."
+    },
+    "card": {
+      "tabTitle": "Cárta athbhliana chuig {name}",
+      "tabTitleForAnyone": "Cárta athbhliana duit",
+      "heading": "Tá cárta athbhliana tagtha chuig {name}",
+      "headingForAnyone": "Tá cárta athbhliana tagtha duit",
+      "picture": "Turas athbhliana i stíl páipéir ghearrtha: tinte ealaíne i Sydney, clog Bosingak i Súl, Big Ben i Londain, féilire a bhogann ar aghaidh go dtí an 1 Eanáir agus céad éirí gréine na bliana",
+      "backToLink": "Ar ais chuig an nasc"
+    },
+    "builtWith": {
+      "name": "Cruthaithe le Scala",
+      "hint": "Cruthaithe le Scala. Féach na leabharlanna a úsáideadh ar an suíomh.",
+      "intro": "Scríobhadh an suíomh seo i Scala 3. Seo iad na teangacha, na leabharlanna agus na huirlisí a úsáideadh lena chruthú. Osclaíonn gach nasc i gcluaisín nua.",
+      "source": "Cód foinseach ar GitHub",
+      "close": "Dún",
+      "languages": "Teangacha ríomhchlárúcháin",
+      "scalaLibraries": "Leabharlanna Scala",
+      "tests": "Tástálacha",
+      "buildTools": "Uirlisí tiomsaithe",
+      "webLibraries": "Leabharlanna JavaScript agus clónna",
+      "sounds": "Fuaimeanna"
+    }
+  },
   "backTranslation": {
     "newYear": "A prosperous/blessed New Year!",
     "wish": "May the health of today bring happiness tomorrow, and may every day of the new year be full of hope that warms the heart.",
@@ -53,7 +120,74 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send your own card"
+    "sendYourOwn": "Send your own card",
+    "site": {
+      "page": {
+        "loadingTitle": "Wait a minute",
+        "loadingNote": "The rocket is nearly ready…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "The card flies from Sydney to Seoul and to London, and the journey ends with the first sunrise of the year.",
+        "brokenLink": "This link is incomplete. Ask for it to be sent to you again or create a new card here.",
+        "from": "From",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "Your signature",
+        "fromMissing": "Enter your name.",
+        "to": "To",
+        "toHint": "The recipient's name",
+        "toMissing": "Enter a name or choose “Send without a name”.",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Language of the message",
+        "searchLanguage": "Search for a language",
+        "noLanguage": "No language was found.",
+        "greeting": "Beginning of the message",
+        "submit": "Create the card"
+      },
+      "link": {
+        "ready": "The card to {name} is ready",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send the link or show the code so the recipient can scan it.",
+        "leadWithoutQrCode": "Send the link. It is too long to make a QR code out of it. Use shorter names to get a code.",
+        "qrCode": "QR code of the link",
+        "address": "Link to share",
+        "copy": "Copy the link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "The link was copied.",
+        "selectedStatus": "It was not possible to copy the link. It is selected and you can copy it by hand.",
+        "saveQrCode": "Save the QR code",
+        "share": "Share",
+        "shareTitle": "New Year card to {name}",
+        "shareTitleForAnyone": "New Year card for you",
+        "visit": "Preview of the card",
+        "changeNames": "Change the names",
+        "previewOnly": "For LinkedIn or Discord only",
+        "previewNote": "The company that hosts this site receives the names in this link."
+      },
+      "card": {
+        "tabTitle": "New Year card to {name}",
+        "tabTitleForAnyone": "New Year card for you",
+        "heading": "A New Year card has arrived for {name}",
+        "headingForAnyone": "A New Year card has arrived for you",
+        "picture": "A New Year journey in cut-paper style: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar that moves forward to January 1 and the first sunrise of the year",
+        "backToLink": "Back to the link"
+      },
+      "builtWith": {
+        "name": "Created with Scala",
+        "hint": "Created with Scala. See the libraries used on the site.",
+        "intro": "This site was written in Scala 3. These are the languages, libraries and tools used to create it. Each link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Compilation tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "medium",
   "notes": ""

@@ -3,7 +3,7 @@ package kevinlee.newyear.message
 import cats.syntax.all.*
 import hedgehog.*
 import hedgehog.runner.*
-import kevinlee.newyear.i18n.{Language, Languages, Template}
+import kevinlee.newyear.i18n.{Language, Languages, SiteLanguage, Template}
 import kevinlee.newyear.model.PersonName
 
 object MessageFontSpec extends Properties {
@@ -15,6 +15,7 @@ object MessageFontSpec extends Properties {
     example("a name can change the font of the whole message", names),
     example("a letter in the calendar, a place or a button changes the font of the whole card", wholeCard),
     example("the languages with such letters get the other font", ofLanguages),
+    example("the site has 1 font for its hand-written texts", ofSites),
     example("Japanese, China, and Taiwan and Hong Kong each have their font for Chinese characters", han),
     example("a Japanese or Chinese name in another language gets a font too", hanNames),
     example("the scripts with joined letters and from right to left have their fonts", joined),
@@ -78,6 +79,22 @@ object MessageFontSpec extends Properties {
   def ofLanguages: Result =
     Languages.all.filter(MessageFont.of(_).alphabet === AlphabetFont.Playful).map(_.code) ====
       "az bg hr cs el hu is kk lv lt mk mn-Cyrl pl ro ru sr-Cyrl sk sl tr uk uz-Latn vi".split(' ').toList
+
+  def ofSites: Result = {
+    def fontOf(code: String): Option[MessageFont] = SiteLanguage.parse(code).map(MessageFont.of)
+    val english                                   = Languages.English
+    val special                                   =
+      english.copy(texts = english.texts.copy(form = english.texts.form.copy(toHint = "Jméno příjemce")))
+    Result.all(
+      List(
+        List("en", "ko", "ar").map(fontOf) ==== List.fill(3)(MessageFont.Default.some),
+        MessageFont.of(special) ==== MessageFont(AlphabetFont.Playful, none),
+        List("ja", "zh-Hans", "zh-Hant-TW").map(fontOf(_).flatMap(_.han)) ====
+          List(HanFont.Japanese, HanFont.Simplified, HanFont.Traditional).map(_.some),
+        fontOf("ru") ==== MessageFont(AlphabetFont.Playful, none).some,
+      )
+    )
+  }
 
   def names: Result = Result.all(
     List(

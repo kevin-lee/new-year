@@ -18,6 +18,11 @@ object LanguageFileSpec extends Properties {
     example("a new line is in the place of a space, but not in a language with no spaces between the words", newLines),
     example("a language with no spaces between the words can have a space before a new line, and not after it", spaces),
     example("each language needs its texts for the buttons", buttons),
+    example(
+      "the texts about the libraries can be only in English, and no other part of the site",
+      onlyEnglishLibraries
+    ),
+    example("only a language that shows the sender as typed has the example of a signature", signatureExample),
   )
 
   private val greetings: String =
@@ -140,6 +145,43 @@ object LanguageFileSpec extends Properties {
       )
     )
   }
+
+  /** The errors of `ko.json` with this signature and this part `site`, next to an English file with 2 parts. */
+  private def koreanSite(signature: String, site: String): List[String] = {
+    def file(code: String, signature: String, site: String): (String, String) =
+      s"$code.json" -> content(code, message.replace("{sender}", signature), rest, s""", "site": $site""")
+    problems(
+      file(
+        "en",
+        "{sender}",
+        """{ "form": { "hint": "Name", "fromHintExample": "Love, Noah" }, "libraries": { "cats": "Types" } }""",
+      ),
+      file("ko", signature, site),
+    )
+  }
+
+  private val ownExample: String = """"fromHintExample": "Noah""""
+
+  def onlyEnglishLibraries: Result = Result.all(
+    List(
+      koreanSite("{sender}", s"""{ "form": { "hint": "H", $ownExample } }""") ==== Nil,
+      koreanSite("{sender}", s"""{ "form": { "hint": "H", $ownExample }, "libraries": { "cats": "T" } }""") ==== Nil,
+      koreanSite("{sender}", s"""{ "form": { "hint": "H", $ownExample }, "libraries": {} }""") ====
+        List("ko.json: site.libraries.cats is missing"),
+      koreanSite("{sender}", """{ "libraries": { "cats": "T" } }""") ==== List("ko.json: site.form is missing"),
+    )
+  )
+
+  /** In the other languages, the card adds the closing words, so an example with such words would be wrong. */
+  def signatureExample: Result = Result.all(
+    List(
+      koreanSite("{sender}", """{ "form": { "hint": "H" } }""") ====
+        List("ko.json: site.form.fromHintExample is missing"),
+      koreanSite("From {sender}", """{ "form": { "hint": "H" } }""") ==== Nil,
+      koreanSite("From {sender}", s"""{ "form": { "hint": "H", $ownExample } }""") ====
+        List("ko.json: site.form.fromHintExample is only for a language whose signature is {sender}"),
+    )
+  )
 
   def allFiles: Result =
     problems(english, "ko.json" -> "[]", "ja.json" -> "[]") ====

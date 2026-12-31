@@ -19,6 +19,8 @@
   gap: 12px;
   align-items: flex-start;
   justify-content: space-between;
+  /* The places of the name and the buttons fit the picture, so they are the same in each language. Each text has its own direction. */
+  direction: ltr;
   padding: max(4vh, env(safe-area-inset-top)) max(3vw, env(safe-area-inset-right)) 0 max(4vw, env(safe-area-inset-left));
   pointer-events: none;
 }

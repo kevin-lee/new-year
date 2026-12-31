@@ -1,6 +1,7 @@
 /* The letter: a browser that cannot draw the animation shows this paper card, with the animal of the year in a window. */
 
 .letter {
+  direction: ltr;
   position: fixed;
   inset: 0;
   display: flex;

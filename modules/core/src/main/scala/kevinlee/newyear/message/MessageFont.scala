@@ -3,7 +3,7 @@ package kevinlee.newyear.message
 import cats.derived.*
 import cats.syntax.all.*
 import cats.{Eq, Show}
-import kevinlee.newyear.i18n.Language
+import kevinlee.newyear.i18n.{Language, SiteLanguage}
 import kevinlee.newyear.model.{Graphemes, PersonName}
 
 /** The font of the Latin, Greek and Cyrillic letters. The whole message has one of them, because a word with letters of
@@ -123,6 +123,9 @@ object MessageFont {
     * letter in one of the texts of the card changes the font of all of them, so that the whole card looks the same.
     */
   def of(language: Language): MessageFont = of(language, textsOf(language).mkString)
+
+  /** The fonts for the hand-written texts of the site. */
+  def of(site: SiteLanguage): MessageFont = of(site.language, site.texts.handWritten.mkString)
 
   /** The fonts for a message in `language` with these names. */
   def of(language: Language, names: List[PersonName]): MessageFont =

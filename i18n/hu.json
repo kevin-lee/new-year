@@ -50,6 +50,74 @@
     "again": "Újranézés",
     "sendYourOwn": "Saját képeslap küldése"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "Egy pillanat",
+      "loadingNote": "A rakéta indulásra készül…",
+      "language": "Nyelv"
+    },
+    "form": {
+      "title": "Küldjön újévi képeslapot",
+      "lead": "A képeslap Sydneyből Szöulon és Londonon át repül, útja pedig az év első napfelkeltéjével ér véget.",
+      "brokenLink": "A link hiányos. Kérje meg a feladót, hogy küldje el újra, vagy készítsen itt új képeslapot.",
+      "from": "Feladó",
+      "fromHint": "Az Ön neve",
+      "fromHintAsTyped": "Aláírás a képeslapon",
+      "fromHintExample": "Pl. Szeretettel, Éva",
+      "fromMissing": "Adja meg a nevét.",
+      "to": "Címzett",
+      "toHint": "Címzett neve",
+      "toMissing": "Adjon meg egy nevet, vagy jelölje be a „Küldés név nélkül” lehetőséget.",
+      "withoutName": "Küldés név nélkül",
+      "messageLanguage": "Az üzenet nyelve",
+      "searchLanguage": "Nyelv keresése",
+      "noLanguage": "Nincs ilyen nevű nyelv.",
+      "greeting": "Az üzenet első sora",
+      "submit": "Képeslap készítése"
+    },
+    "link": {
+      "ready": "Elkészült a képeslap! Címzett: {name}",
+      "readyForAnyone": "Elkészült a képeslapja",
+      "lead": "Küldje el a linket, vagy mutassa meg a QR-kódot, hogy a címzett beolvashassa.",
+      "leadWithoutQrCode": "Küldje el a linket. Túl hosszú a QR-kódhoz. Rövidítse le a neveket, és megjelenik a kód.",
+      "qrCode": "A link QR-kódja",
+      "address": "Megosztható link",
+      "copy": "Link másolása",
+      "copied": "Másolva",
+      "selected": "Kijelölve",
+      "copiedStatus": "A linket sikerült másolni.",
+      "selectedStatus": "Nem sikerült másolni a linket. A link ki van jelölve, így kézzel is másolható.",
+      "saveQrCode": "QR-kód mentése",
+      "share": "Megosztás",
+      "shareTitle": "Újévi képeslap. Címzett: {name}",
+      "shareTitleForAnyone": "Újévi képeslap Önnek",
+      "visit": "Megtekintés címzettként",
+      "changeNames": "Nevek módosítása",
+      "previewOnly": "Csak LinkedInhez vagy Discordhoz",
+      "previewNote": "A webhely tárhelyszolgáltatója megkapja az ebben a linkben szereplő neveket."
+    },
+    "card": {
+      "tabTitle": "Újévi képeslap. Címzett: {name}",
+      "tabTitleForAnyone": "Újévi képeslap Önnek",
+      "heading": "Újévi képeslap érkezett! Címzett: {name}",
+      "headingForAnyone": "Újévi képeslapja érkezett",
+      "picture": "Újévi utazás papírkivágásos stílusban: tűzijáték Sydneyben, a Bosingak harangja Szöulban, a Big Ben Londonban, egy január 1-jére lapozott naptár és az év első napfelkeltéje",
+      "backToLink": "Vissza a linkhez"
+    },
+    "builtWith": {
+      "name": "Scala nyelven készült",
+      "hint": "Scala nyelven készült: a webhelyhez használt könyvtárak megtekintése",
+      "intro": "Ez a webhely Scala 3 nyelven készült. Itt láthatók a készítéséhez használt nyelvek, könyvtárak és eszközök. Minden link új lapon nyílik meg.",
+      "source": "Forráskód a GitHubon",
+      "close": "Bezárás",
+      "languages": "Programozási nyelvek",
+      "scalaLibraries": "Scala-könyvtárak",
+      "tests": "Tesztek",
+      "buildTools": "Összeállítási eszközök",
+      "webLibraries": "JavaScript-könyvtárak és betűtípusok",
+      "sounds": "Hangok"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May the health of today bring a happy tomorrow, and may the warmth of hope fill every day of the new year.",
@@ -58,7 +126,75 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send your own greeting card"
+    "sendYourOwn": "Send your own greeting card",
+    "site": {
+      "page": {
+        "loadingTitle": "One moment",
+        "loadingNote": "The rocket is getting ready to depart…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "The card flies from Sydney through Seoul and London, and its journey ends with the year's first sunrise.",
+        "brokenLink": "The link is incomplete. Ask the sender to send it again or make a new card here.",
+        "from": "Sender",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "Signature on the card",
+        "fromHintExample": "E.g. With love, Éva",
+        "fromMissing": "Enter your name.",
+        "to": "Recipient",
+        "toHint": "Recipient's name",
+        "toMissing": "Enter a name or tick the “Sending without a name” option.",
+        "withoutName": "Sending without a name",
+        "messageLanguage": "Language of the message",
+        "searchLanguage": "Language search",
+        "noLanguage": "There is no language by that name.",
+        "greeting": "First line of the message",
+        "submit": "Making a card"
+      },
+      "link": {
+        "ready": "The card is ready! Recipient: {name}",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send the link or show the QR code so the recipient can scan it.",
+        "leadWithoutQrCode": "Send the link. It is too long for a QR code. Shorten the names and the code will appear.",
+        "qrCode": "QR code of the link",
+        "address": "Shareable link",
+        "copy": "Copying the link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "The link was successfully copied.",
+        "selectedStatus": "The link could not be copied. The link is selected, so it can also be copied manually.",
+        "saveQrCode": "Saving the QR code",
+        "share": "Sharing",
+        "shareTitle": "New Year card. Recipient: {name}",
+        "shareTitleForAnyone": "New Year card for you",
+        "visit": "Viewing as recipient",
+        "changeNames": "Editing names",
+        "previewOnly": "Only for LinkedIn or Discord",
+        "previewNote": "The site's hosting provider gets the names contained in this link."
+      },
+      "card": {
+        "tabTitle": "New Year card. Recipient: {name}",
+        "tabTitleForAnyone": "New Year card for you",
+        "heading": "A New Year card arrived! Recipient: {name}",
+        "headingForAnyone": "A New Year card arrived for you",
+        "picture": "A New Year journey in paper-cutout style: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar turned to 1 January, and the first sunrise of the year",
+        "backToLink": "Back to the link"
+      },
+      "builtWith": {
+        "name": "Made in the Scala language",
+        "hint": "Made in the Scala language: viewing the libraries used for the website",
+        "intro": "This website was made in the Scala 3 language. The languages, libraries and tools used to make it can be seen here. Every link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Closing",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Assembly tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": ""

@@ -36,17 +36,39 @@ object LanguagesSource {
       else fields(List(text), indent)
     }.mkString
 
-  private def siteCode(sections: List[Section]): String = {
-    val parts = sections
-      .map(section => s"""      ${section.name} = SiteTexts.${capitalized(section.name)}(
-           |${fields(section.texts, "        ")}      ),
-           |""".stripMargin)
-      .mkString
+  /** A language can have no example of a signature, so this text is an `Option`. */
+  private def siteFields(texts: List[NamedText], english: List[NamedText], indent: String): String = {
+    def isExample(text: NamedText): Boolean = text.name === LanguageFile.SignatureExample
+    val example                             = english
+      .find(isExample)
+      .fold("") { model =>
+        val value = texts.find(isExample).fold("none[String]")(text => literal(text.text) + ".some")
+        s"$indent${model.name} = $value,\n"
+      }
+    fields(texts.filterNot(isExample), indent) + example
+  }
+
+  /** `english` is the part `site` of the English file. A language with no texts about the libraries takes the English ones. */
+  private def siteCode(sections: List[Section], english: List[Section]): String = {
+    def isLibraries(section: Section): Boolean = section.name === LanguageFile.LibrariesPart
+    val takesEnglish                           = english.exists(isLibraries) && !sections.exists(isLibraries)
+    val own                                    = sections.map { section =>
+      val model = english.find(_.name === section.name).fold(List.empty[NamedText])(_.texts)
+      s"""      ${section.name} = SiteTexts.${capitalized(section.name)}(
+           |${siteFields(section.texts, model, "        ")}      ),
+           |""".stripMargin
+    }.mkString
+    val englishObject                          = objectName(LanguageFile.EnglishCode)
+    val taken                                  =
+      if (takesEnglish) s"      libraries = $englishObject.site.texts.libraries,\n" else ""
+    val parts                                  = own + taken
+    val librariesLanguage                      = if (takesEnglish) s"$englishObject.language" else "language"
     s"""
        |  val site: SiteLanguage = SiteLanguage(
        |    language,
        |    SiteTexts(
        |$parts    ),
+       |    librariesLanguage = $librariesLanguage,
        |  )
        |""".stripMargin
   }
@@ -56,7 +78,7 @@ object LanguagesSource {
        |${fields(part.texts, "      ")}    ),
        |""".stripMargin
 
-  private def languageCode(language: LanguageFile): String = {
+  private def languageCode(language: LanguageFile, english: List[Section]): String = {
     val greetings = language
       .greetings
       .map(greeting => s"        Greeting(${literal(greeting.name)}, ${valueOf(greeting.text)}),\n")
@@ -73,7 +95,7 @@ object LanguagesSource {
        |$greetings      ),
        |${messageFields(language.message, "      ")}    ),
        |${language.parts.map(partCode).mkString}       |  )
-       |${language.site.fold("")(siteCode)}}
+       |${language.site.fold("")(siteCode(_, english))}}
        |""".stripMargin
   }
 
@@ -86,8 +108,9 @@ object LanguagesSource {
        |package kevinlee.newyear.i18n
        |
        |import cats.data.NonEmptyList
+       |import cats.syntax.all.*
        |
-       |${languages.toList.map(languageCode).mkString("\n")}
+       |${languages.toList.map(languageCode(_, languages.head.site.getOrElse(Nil))).mkString("\n")}
        |/** The languages of the files in the folder `i18n`. */
        |object Languages {
        |

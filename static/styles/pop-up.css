@@ -14,6 +14,8 @@
     0 0 0 9px var(--red),
     0 24px 70px rgba(0, 0, 0, 0.6);
   overscroll-behavior: contain;
+  /* Some languages have very long words. */
+  overflow-wrap: anywhere;
 }
 
 .pop-up::backdrop {
@@ -38,7 +40,8 @@
 
 .pop-up h2 {
   flex: 1;
-  font: 400 32px / 1.1 var(--font-hand);
+  min-width: 0;
+  font: 400 32px / var(--title-lines) var(--font-hand);
   color: var(--red);
   word-break: keep-all;
 }

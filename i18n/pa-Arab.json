@@ -60,6 +60,73 @@
     "again": "دوبارہ ویکھو",
     "sendYourOwn": "تسیں وی بھیجو"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "ذرا ٹھہرو",
+      "loadingNote": "راکٹ تیار ہو رہیا اے…",
+      "language": "بولی"
+    },
+    "form": {
+      "title": "نویں سال دا کارڈ بھیجو",
+      "lead": "کارڈ سڈنی توں اُڈ کے سیول تے لندن وچوں لنگھدا اے تے سفر نویں سال دی پہلی سویر سورج چڑھدیاں مک جاندا اے۔",
+      "brokenLink": "ایہہ لنک ادھورا اے۔ جیہناں نے بھیجیا اے، اوہناں کولوں لنک فیر منگو، یا ایتھے ای نواں کارڈ بناؤ۔",
+      "from": "کس ولوں",
+      "fromHint": "تہاڈا ناں",
+      "fromHintAsTyped": "آخری سطر تے ناں",
+      "fromMissing": "اپنا ناں لکھو۔",
+      "to": "کس لئی",
+      "toHint": "اوہناں دا ناں",
+      "toMissing": "ناں لکھو یا «ناں توں بناں بھیجو» چُنو۔",
+      "withoutName": "ناں توں بناں بھیجو",
+      "messageLanguage": "سنیہے دی بولی",
+      "searchLanguage": "بولی لبھو",
+      "noLanguage": "ایس ناں دی کوئی بولی نئیں لبھی۔",
+      "greeting": "سنیہے دی پہلی سطر",
+      "submit": "کارڈ بناؤ"
+    },
+    "link": {
+      "ready": "کارڈ تیار اے! کس لئی: {name}",
+      "readyForAnyone": "تہاڈا کارڈ تیار اے",
+      "lead": "لنک بھیجو یا کوڈ وکھاؤ تاں جو اوہ سکین کر سکن۔",
+      "leadWithoutQrCode": "لنک بھیجو۔ لنک اینا لمّا اے کہ ایہدا QR کوڈ نئیں بن سکدا۔ ناں نکے کرن نال کوڈ بن جائے گا۔",
+      "qrCode": "لنک دا QR کوڈ",
+      "address": "شیئر کرن لئی لنک",
+      "copy": "لنک کاپی کرو",
+      "copied": "کاپی ہو گیا",
+      "selected": "چُنیا ہویا اے",
+      "copiedStatus": "لنک کاپی ہو گیا اے۔",
+      "selectedStatus": "لنک کاپی نئیں ہویا۔ لنک چُنیا ہویا اے، ہُن تسیں ایہنوں آپ کاپی کر لو۔",
+      "saveQrCode": "QR کوڈ سیو کرو",
+      "share": "شیئر کرو",
+      "shareTitle": "{name}، تہاڈے لئی نویں سال دا کارڈ",
+      "shareTitleForAnyone": "تہاڈے لئی نویں سال دا کارڈ",
+      "visit": "ویکھو کارڈ اوہناں نوں کیویں دِسّے گا",
+      "changeNames": "ناں بدلو",
+      "previewOnly": "صرف LinkedIn یا Discord لئی",
+      "previewNote": "ایہہ لنک ورتن تے سائٹ ہوسٹ کرن والی کمپنی ایس وچلے ناں ویکھ سکدی اے۔"
+    },
+    "card": {
+      "tabTitle": "{name}، تہاڈے لئی نویں سال دا کارڈ",
+      "tabTitleForAnyone": "تہاڈے لئی نویں سال دا کارڈ",
+      "heading": "{name}، تہاڈے لئی نویں سال دا کارڈ آیا اے",
+      "headingForAnyone": "تہاڈے لئی نویں سال دا کارڈ آیا اے",
+      "picture": "کاغذ کٹ کے بنائیاں تصویراں وچ نویں سال دا سفر: سڈنی دی آتش بازی، سیول دا بوسنگاک گھنٹا، لندن دا بگ بین، ورق پلٹ کے یکم جنوری وکھاندا کیلنڈر تے نویں سال دی پہلی سویر چڑھدا سورج",
+      "backToLink": "لنک تے واپس جاؤ"
+    },
+    "builtWith": {
+      "name": "Scala نال بنائی گئی",
+      "hint": "Scala نال بنائی گئی: سائٹ بناؤن لئی ورتیاں لائبریریاں ویکھو",
+      "intro": "ایہہ سائٹ Scala 3 وچ لکھی گئی اے۔ ایہنوں بناؤن لئی ایہہ بولیاں، لائبریریاں تے اوزار ورتے گئے نیں۔ ہر لنک نویں ٹیب وچ کھلے گا۔",
+      "source": "GitHub تے سورس کوڈ",
+      "close": "بند کرو",
+      "languages": "پروگرامنگ دیاں بولیاں",
+      "scalaLibraries": "Scala دیاں لائبریریاں",
+      "tests": "ٹیسٹ",
+      "buildTools": "بلڈ دے اوزار",
+      "webLibraries": "JavaScript دیاں لائبریریاں تے فونٹ",
+      "sounds": "آوازاں"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May today's good health bring tomorrow's joys, and may every day of the new year stay filled with the warmth of hope.",
@@ -68,7 +135,74 @@
     "tap": "Tap on the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "You send too"
+    "sendYourOwn": "You send too",
+    "site": {
+      "page": {
+        "loadingTitle": "Wait a moment",
+        "loadingNote": "The rocket is getting ready…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "The card flies from Sydney through Seoul and London, and the journey ends as the sun rises on the first morning of the new year.",
+        "brokenLink": "This link is incomplete. Ask those who sent it for the link again, or make a new card right here.",
+        "from": "From whom",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "Closing line and name",
+        "fromMissing": "Write your own name.",
+        "to": "For whom",
+        "toHint": "Their name",
+        "toMissing": "Write a name or choose «Send without a name».",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Language of the message",
+        "searchLanguage": "Find a language",
+        "noLanguage": "No language with this name was found.",
+        "greeting": "First line of the message",
+        "submit": "Make a card"
+      },
+      "link": {
+        "ready": "The card is ready! For whom: {name}",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send the link or show the code so they can scan it.",
+        "leadWithoutQrCode": "Send the link. The link is so long that its QR code cannot be made. Shortening the names will make a code.",
+        "qrCode": "QR code for the link",
+        "address": "Link to share",
+        "copy": "Copy the link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "The link was copied.",
+        "selectedStatus": "The link was not copied. The link is selected, so now copy it yourself.",
+        "saveQrCode": "Save the QR code",
+        "share": "Share",
+        "shareTitle": "{name}, a New Year card for you",
+        "shareTitleForAnyone": "A New Year card for you",
+        "visit": "See how the card will look to them",
+        "changeNames": "Change the names",
+        "previewOnly": "Only for LinkedIn or Discord",
+        "previewNote": "When this link is used, the company hosting the site can see the names in it."
+      },
+      "card": {
+        "tabTitle": "{name}, a New Year card for you",
+        "tabTitleForAnyone": "A New Year card for you",
+        "heading": "{name}, a New Year card has arrived for you",
+        "headingForAnyone": "A New Year card has arrived for you",
+        "picture": "A New Year journey in pictures made by cutting paper: Sydney's fireworks, Seoul's Bosingak bell, London's Big Ben, a calendar turning a page to show 1 January, and the sun rising on the first morning of the new year",
+        "backToLink": "Go back to the link"
+      },
+      "builtWith": {
+        "name": "Built with Scala",
+        "hint": "Built with Scala: see the libraries used to make the site",
+        "intro": "This site is written in Scala 3. These languages, libraries, and tools were used to make it. Each link will open in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "medium",
   "notes": "The names of the days are the ones of wall calendars in Pakistan."

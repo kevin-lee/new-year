@@ -1,6 +1,6 @@
 // Clicks through the built site in headless Chrome, as a sender and as a receiver.
 //
-// node tools/flow.mjs <dist folder> <out folder> <flow|focus|lost|broken|kept|silent|away|links|long|memory|languages|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
+// node tools/flow.mjs <dist folder> <out folder> <flow|focus|lost|broken|kept|silent|away|links|long|memory|languages|site|speed> <width> <height> [calm] [--lang ko] [--slow <n>]
 //
 // flow:  the form, the link, the card, Skip, Watch again and Send your own. It checks each step and writes screenshots.
 // focus: the keyboard focus after Skip, at the end of the card and after a copy, and what a screen reader hears about the copy.
@@ -17,6 +17,9 @@
 // languages: a card in each language of the folder `i18n`: the words, the direction and the fonts of the message, the places and the
 //        buttons, in the card and in the letter. Each text is inside of the page, and covers no other one. The lines of the letter do
 //        not touch each other. It writes 2 pictures for each language: the rocket and the letter.
+// site: the site in each language: the form, the page with the link and the pop-ups. The language and the direction of the page, the
+//        fonts of the hand-written texts, and the hints, which must fit in their inputs. No text is wider than its place. It writes
+//        2 pictures for each language: the form and the link.
 // speed: plays the whole card, and tells the frames per second of each part.
 // --slow makes the processor n times slower. The graphics chip keeps its speed, so this is not the speed of a phone. See `tools/speed`.
 // calm:  the visitor asked the device for less motion. The card moves also then.
@@ -28,7 +31,7 @@ const args = process.argv.slice(2), at = args.indexOf("--lang"), lang = at < 0 ?
 const slowAt = args.indexOf("--slow"), slow = slowAt < 0 ? 1 : +args.splice(slowAt, 2)[1];
 const [dist, out, what, w, h, calm] = args, width = +w, height = +h, phone = width < 500;
 mkdirSync(out, { recursive: true });
-const { open, end, site } = await start(path => join(resolve(dist), path === "/" ? "index.html" : path === "/card" ? "card.html" : path), what === "languages" ? 290000 : 58000);
+const { open, end, site } = await start(path => join(resolve(dist), path === "/" ? "index.html" : path === "/card" ? "card.html" : path), { languages: 290000, site: 150000 }[what] ?? 58000);
 const first = await open(), { send, run, errors } = first;
 await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: phone ? 3 : 2, mobile: phone });
 await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: calm ? "reduce" : "no-preference" }] });
@@ -559,6 +562,73 @@ if (what === "flow") {
   await look("in Seoul"); await sleep(12000);
   await look("at the calendar"); await sleep(16000);
   await look("after the end");
+} else if (what === "site") {
+  const folder = resolve(import.meta.dirname, "../i18n"), all = readdirSync(folder).filter(file => file.endsWith(".json")).map(file => JSON.parse(readFileSync(join(folder, file), "utf8"))).filter(l => l.site);
+  const rightToLeft = ["ar", "fa", "he", "ur", "pa-Arab"], todo = [...all];
+  const one = async (tab, l) => {
+    const wrong = [], say = (ok, text) => { if (!ok) wrong.push(text); }, { form, link, builtWith } = l.site;
+    const until = code => tab.run(`const end = performance.now() + 15000; while (performance.now() < end) { const x = (() => { ${code} })(); if (x) return x; await new Promise(r => setTimeout(r, 20)); } throw new Error(${JSON.stringify(code)});`);
+    const picture = async label => writeFileSync(join(out, `${name}-${label}-${l.code}.jpg`), Buffer.from((await tab.send("Page.captureScreenshot", { format: "jpeg", quality: 80 })).result.data, "base64"));
+    const press = async code => { await tab.run(`${code}.click()`); };
+    const fonts = async selector => {
+      const { result: { root } } = await tab.send("DOM.getDocument"), { result: { nodeId } } = await tab.send("DOM.querySelector", { nodeId: root.nodeId, selector });
+      const found = (await tab.send("CSS.getPlatformFontsForNode", { nodeId })).result.fonts.filter(f => !f.isCustomFont).map(f => f.familyName);
+      say(!found.length, `${selector}: a font of the device: ${found}`);
+    };
+    // The texts that are cut, and the ones that are outside of the page or of their box.
+    const cut = async (box, part) => {
+      const found = await tab.run(`const box = document.querySelector(${JSON.stringify(box)}), b = box.getBoundingClientRect(), bad = [];
+        if (box.scrollWidth > box.clientWidth) bad.push("the box scrolls to the side");
+        if (b.x < 0 || b.right > innerWidth + .5) bad.push("the box is outside of the page");
+        for (const e of box.querySelectorAll("h1, h2, h3, p, label, legend, button, li, span:not(.piece)")) {
+          // The addresses of the libraries are cut on purpose.
+          if (e.closest(".sr") || !e.textContent.trim() || e.querySelector(".built-with-host") || e.matches(".built-with-host")) continue;
+          const range = document.createRange(); range.selectNodeContents(e); const r = range.getBoundingClientRect();
+          if (r.width && (r.x < b.x || r.right > b.right + .5 || e.tagName === "BUTTON" && (r.width > e.clientWidth + 1 || r.height > e.clientHeight + 1))) bad.push(e.textContent.slice(0, 40));
+        } return bad;`);
+      say(!found.length, `${part}: ${found.join(", ")}`);
+    };
+    await tab.send("DOM.enable"); await tab.send("CSS.enable");
+    await tab.send("Page.navigate", { url: "about:blank" }); await tab.send("Page.navigate", { url: `${site}/?visitor=${l.code}` });
+    await until(`const e = document.getElementById("loading"); return e?.classList.contains("gone") && getComputedStyle(e).opacity === "0" && document.querySelector("h1")`);
+    const page = await tab.run(`await document.fonts.ready; const e = document.documentElement; return { lang: e.lang, dir: e.dir, title: document.querySelector("h1").textContent, tab: document.title, loading: document.getElementById("loading-title").textContent,
+      from: document.getElementById("card-from").placeholder, to: document.getElementById("card-to").placeholder };`);
+    say(page.lang === l.code && page.dir === (rightToLeft.includes(l.code) ? "rtl" : "ltr"), `the page has ${page.lang} and ${page.dir}`);
+    say(page.title === form.title && page.tab === form.title && page.loading === l.site.page.loadingTitle, `the titles are ${page.title}, ${page.tab} and ${page.loading}`);
+    say(page.from === (l.message.signature === "{sender}" ? form.fromHintExample : form.fromHint) && page.to === form.toHint, `the hints are ${page.from} and ${page.to}`);
+    // The browser tells nothing about a hint, so each one is on the page as a text for a moment, with the font of the input.
+    for (const hint of ["fromHint", "fromHintAsTyped", "fromHintExample", "toHint"].filter(h => form[h])) {
+      const [wide, place, high, line] = await tab.run(`const input = document.getElementById("card-from"), s = getComputedStyle(input), e = document.createElement("span"); e.id = "hint"; e.textContent = ${JSON.stringify(form[hint])};
+        e.style.cssText = "position:fixed;top:0;left:0;white-space:pre;font:" + s.font; document.body.append(e); await document.fonts.load(s.font, e.textContent); await document.fonts.ready; await new Promise(r => requestAnimationFrame(r));
+        const c = document.createElement("canvas").getContext("2d"); c.font = s.font; const m = c.measureText(e.textContent);
+        return [e.getBoundingClientRect().width, input.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, input.clientHeight];`);
+      await fonts("#hint"); await tab.run(`document.getElementById("hint").remove()`);
+      say(wide <= place, `${hint} is ${wide.toFixed(0)} px wide, and the input has ${place} px`); say(high <= line, `${hint} is ${high.toFixed(0)} px high, and the input has ${line} px`);
+    }
+    await fonts("h1"); await cut("form.card", "the form");
+    say(await tab.run(`const [a, b] = ["#site-language", "#built-with-button"].map(s => document.querySelector(s).getBoundingClientRect()); return a.right <= innerWidth && b.x >= 0 && (b.right <= a.x || a.right <= b.x || a.bottom <= b.y || b.bottom <= a.y)`), "the language of the site and the badge are over each other");
+    await press(`document.getElementById("make-card")`); await sleep(60); await cut("form.card", "the errors");
+    await tab.run(`for (const [id, text] of [["card-from", "Noah"], ["card-to", "Emma"]]) { const e = document.getElementById(id); e.value = text; e.dispatchEvent(new Event("input", { bubbles: true })); }`); await sleep(80);
+    await picture("form"); await press(`document.getElementById("message-language")`); await until(`return document.getElementById("languages-dialog")?.open`); await sleep(60);
+    await cut("#languages-dialog", "the pop-up with the languages"); await fonts("#languages-title");
+    say(await tab.run(`const e = document.getElementById("language-search"), c = document.createElement("canvas").getContext("2d"), s = getComputedStyle(e); c.font = s.font; return c.measureText(e.placeholder).width <= e.clientWidth - 24`), "the hint of the search is too wide");
+    await tab.run(`document.getElementById("languages-dialog").close()`); await until(`return !document.getElementById("languages-dialog")`);
+    await press(`document.getElementById("built-with-button")`); await until(`return document.getElementById("built-with")?.open`); await sleep(60); await cut("#built-with", "the pop-up with the libraries"); await fonts("#built-with-title");
+    say(await tab.run(`return document.querySelector(".built-with-about").closest("[lang]").lang`) === (l.site.libraries ? l.code : "en"), "the language of the texts about the libraries is wrong");
+    await tab.run(`document.getElementById("built-with").close()`); await until(`return !document.getElementById("built-with")`);
+    await press(`document.getElementById("make-card")`); await until(`return document.querySelector("img.qr")?.naturalWidth > 100`); await sleep(60);
+    await cut("section.card", "the page with the link"); await fonts("h1");
+    say(await tab.run(`return document.querySelector("h1").textContent`) === link.ready.replace("{name}", "Emma"), "the title of the link");
+    const free = await tab.run(`return document.getElementById("share-url").clientWidth`); say(free >= 90, `the link has only ${free} px next to its button`);
+    await picture("link"); return wrong;
+  };
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    const tab = await open(first);
+    await tab.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: phone });
+    await tab.send("Page.addScriptToEvaluateOnNewDocument", { source: `Object.defineProperty(navigator, "languages", { get: () => [new URLSearchParams(location.search).get("visitor") ?? "en"] });` });
+    for (let l; (l = todo.shift());) { const wrong = await one(tab, l).catch(error => [error.message.slice(0, 300)]); check(`${l.code} ${l.englishName}`, !wrong.length, wrong.join("\n       ")); }
+    check("no errors on the page", tab.errors.length === 0);
+  }));
 } else if (what === "languages") {
   const folder = resolve(import.meta.dirname, "../i18n"), all = readdirSync(folder).filter(file => file.endsWith(".json")).map(file => JSON.parse(readFileSync(join(folder, file), "utf8")));
   // Languages with no spaces between the words, as in `WordSpacing`.

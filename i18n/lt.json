@@ -45,6 +45,73 @@
     "again": "Žiūrėti dar kartą",
     "sendYourOwn": "Siųsti savo atviruką"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "Truputį palaukite",
+      "loadingNote": "Raketa ruošiasi kilti…",
+      "language": "Kalba"
+    },
+    "form": {
+      "title": "Siųskite naujametinį atviruką",
+      "lead": "Atvirukas skrenda iš Sidnėjaus per Seulą ir Londoną, o kelionė baigiasi pirmuoju naujųjų metų saulėtekiu.",
+      "brokenLink": "Nuoroda ne visa. Paprašykite siuntėjo atsiųsti ją dar kartą arba čia sukurkite naują atviruką.",
+      "from": "Nuo",
+      "fromHint": "Jūsų vardas",
+      "fromHintAsTyped": "Kaip pasirašote",
+      "fromMissing": "Įrašykite savo vardą.",
+      "to": "Kam",
+      "toHint": "Gavėjo vardas",
+      "toMissing": "Įrašykite vardą arba pasirinkite „Siųsti be vardo“.",
+      "withoutName": "Siųsti be vardo",
+      "messageLanguage": "Žinutės kalba",
+      "searchLanguage": "Ieškoti kalbos",
+      "noLanguage": "Kalbos tokiu pavadinimu nerasta.",
+      "greeting": "Pirmoji žinutės eilutė",
+      "submit": "Sukurti atviruką"
+    },
+    "link": {
+      "ready": "Atvirukas paruoštas! Kam: {name}",
+      "readyForAnyone": "Jūsų atvirukas paruoštas",
+      "lead": "Nusiųskite nuorodą arba parodykite QR kodą, kad jį būtų galima nuskaityti.",
+      "leadWithoutQrCode": "Nusiųskite nuorodą. Ji per ilga QR kodui. Sutrumpinus vardus, kodas bus rodomas.",
+      "qrCode": "QR kodas su nuoroda",
+      "address": "Bendrinimo nuoroda",
+      "copy": "Kopijuoti nuorodą",
+      "copied": "Nukopijuota",
+      "selected": "Pažymėta",
+      "copiedStatus": "Nuoroda nukopijuota.",
+      "selectedStatus": "Nuorodos nepavyko nukopijuoti. Ji pažymėta, todėl galite nukopijuoti ją rankiniu būdu.",
+      "saveQrCode": "Išsaugoti QR kodą",
+      "share": "Bendrinti",
+      "shareTitle": "Naujametinis atvirukas. Kam: {name}",
+      "shareTitleForAnyone": "Naujametinis atvirukas jums",
+      "visit": "Peržiūrėti gavėjo akimis",
+      "changeNames": "Keisti vardus",
+      "previewOnly": "Tik „LinkedIn“ arba „Discord“",
+      "previewNote": "Šios svetainės prieglobos paslaugos teikėjas gauna šioje nuorodoje esančius vardus."
+    },
+    "card": {
+      "tabTitle": "Naujametinis atvirukas. Kam: {name}",
+      "tabTitleForAnyone": "Naujametinis atvirukas jums",
+      "heading": "Atkeliavo naujametinis atvirukas! Kam: {name}",
+      "headingForAnyone": "Jums atkeliavo naujametinis atvirukas",
+      "picture": "Naujametė kelionė popieriaus karpinių stiliumi: fejerverkai Sidnėjuje, Bosingako varpas Seule, Big Benas Londone, kalendorius, atverčiamas į sausio 1-ąją, ir pirmasis naujųjų metų saulėtekis",
+      "backToLink": "Grįžti prie nuorodos"
+    },
+    "builtWith": {
+      "name": "Sukurta „Scala“ kalba",
+      "hint": "Sukurta „Scala“ kalba: peržiūrėti svetainėje naudotas bibliotekas",
+      "intro": "Ši svetainė parašyta „Scala 3“ kalba. Čia rasite kalbas, bibliotekas ir įrankius, naudotus ją kuriant. Kiekviena nuoroda atsidaro naujame skirtuke.",
+      "source": "Pirminis kodas svetainėje „GitHub“",
+      "close": "Uždaryti",
+      "languages": "Programavimo kalbos",
+      "scalaLibraries": "„Scala“ bibliotekos",
+      "tests": "Testai",
+      "buildTools": "Projekto surinkimo įrankiai",
+      "webLibraries": "„JavaScript“ bibliotekos ir šriftai",
+      "sounds": "Garsai"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May today's health lead to a happy tomorrow, and may every new day of the year be full of warm hope.",
@@ -53,7 +120,74 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send your own card"
+    "sendYourOwn": "Send your own card",
+    "site": {
+      "page": {
+        "loadingTitle": "Wait a little",
+        "loadingNote": "The rocket is preparing to take off…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "The card flies from Sydney via Seoul and London, and the journey ends with the first sunrise of the new year.",
+        "brokenLink": "The link is incomplete. Ask the sender to send it again or create a new card here.",
+        "from": "From",
+        "fromHint": "Your first name",
+        "fromHintAsTyped": "How you sign",
+        "fromMissing": "Write your first name.",
+        "to": "To whom",
+        "toHint": "Recipient's first name",
+        "toMissing": "Write a name or choose “Send without a name”.",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Message language",
+        "searchLanguage": "Search for a language",
+        "noLanguage": "A language with that name was not found.",
+        "greeting": "First line of the message",
+        "submit": "Create a card"
+      },
+      "link": {
+        "ready": "The card is ready! To: {name}",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send the link or show the QR code so it can be scanned.",
+        "leadWithoutQrCode": "Send the link. It is too long for a QR code. When the names are shortened, the code will be shown.",
+        "qrCode": "QR code with the link",
+        "address": "Sharing link",
+        "copy": "Copy the link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "The link is copied.",
+        "selectedStatus": "Could not copy the link. It is selected, so you can copy it manually.",
+        "saveQrCode": "Save the QR code",
+        "share": "Share",
+        "shareTitle": "New Year card. To: {name}",
+        "shareTitleForAnyone": "New Year card for you",
+        "visit": "Preview through the recipient's eyes",
+        "changeNames": "Change the names",
+        "previewOnly": "Only LinkedIn or Discord",
+        "previewNote": "This site's hosting service provider receives the names contained in this link."
+      },
+      "card": {
+        "tabTitle": "New Year card. To: {name}",
+        "tabTitleForAnyone": "New Year card for you",
+        "heading": "A New Year card has arrived! To: {name}",
+        "headingForAnyone": "A New Year card has arrived for you",
+        "picture": "A New Year journey in the style of paper cutouts: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar turned to 1 January, and the first sunrise of the new year",
+        "backToLink": "Return to the link"
+      },
+      "builtWith": {
+        "name": "Created in the Scala language",
+        "hint": "Created in the Scala language: view the libraries used on the site",
+        "intro": "This site is written in the Scala 3 language. Here you will find the languages, libraries and tools used to create it. Each link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Project build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "medium",
   "notes": "`Kam:` keeps the name in its basic form. A direct address needs another form of the name."

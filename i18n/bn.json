@@ -50,6 +50,73 @@
     "again": "আবার দেখুন",
     "sendYourOwn": "আপনিও পাঠান"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "একটু অপেক্ষা করুন",
+      "loadingNote": "রকেট তৈরি হচ্ছে…",
+      "language": "ভাষা"
+    },
+    "form": {
+      "title": "নতুন বছরের কার্ড পাঠান",
+      "lead": "কার্ডটি সিডনি থেকে সিউল আর লন্ডন ঘুরে উড়ে যাবে নতুন বছরের প্রথম সূর্যোদয় পর্যন্ত।",
+      "brokenLink": "লিংকটি অসম্পূর্ণ। যিনি পাঠিয়েছেন, তাঁর কাছ থেকে আবার লিংকটি নিন, অথবা এখানেই নতুন কার্ড বানান।",
+      "from": "প্রেরক",
+      "fromHint": "আপনার নাম",
+      "fromHintAsTyped": "কার্ডের শেষে যা লিখবেন",
+      "fromMissing": "আপনার নাম লিখুন।",
+      "to": "প্রাপক",
+      "toHint": "প্রাপকের নাম",
+      "toMissing": "একটি নাম লিখুন অথবা ‘নাম ছাড়া পাঠান’ বেছে নিন।",
+      "withoutName": "নাম ছাড়া পাঠান",
+      "messageLanguage": "বার্তার ভাষা",
+      "searchLanguage": "ভাষা খুঁজুন",
+      "noLanguage": "এই নামে কোনো ভাষা পাওয়া যায়নি।",
+      "greeting": "বার্তার প্রথম লাইন",
+      "submit": "কার্ড বানান"
+    },
+    "link": {
+      "ready": "কার্ড তৈরি হয়ে গেছে! প্রাপক: {name}",
+      "readyForAnyone": "আপনার কার্ড তৈরি হয়ে গেছে",
+      "lead": "লিংকটি পাঠান, অথবা প্রাপককে কোডটি স্ক্যান করতে দিন।",
+      "leadWithoutQrCode": "লিংকটি পাঠান। লিংকটি এত লম্বা যে QR কোড তৈরি করা যাচ্ছে না। নাম ছোট করলে কোড তৈরি হবে।",
+      "qrCode": "লিংকের QR কোড",
+      "address": "শেয়ার করার লিংক",
+      "copy": "লিংক কপি করুন",
+      "copied": "কপি হয়েছে",
+      "selected": "নির্বাচিত",
+      "copiedStatus": "লিংকটি কপি হয়েছে।",
+      "selectedStatus": "লিংকটি কপি হয়নি। লিংকটি নির্বাচন করা আছে, তাই নিজেই কপি করতে পারবেন।",
+      "saveQrCode": "QR কোড সেভ করুন",
+      "share": "শেয়ার করুন",
+      "shareTitle": "{name}, আপনার জন্য নতুন বছরের কার্ড",
+      "shareTitleForAnyone": "আপনার জন্য নতুন বছরের কার্ড",
+      "visit": "প্রাপক যেভাবে দেখবেন",
+      "changeNames": "নাম বদলান",
+      "previewOnly": "শুধু LinkedIn বা Discord-এর জন্য",
+      "previewNote": "এই লিংকটি ব্যবহার করলে সাইটের হোস্টিং প্রতিষ্ঠান লিংকে থাকা নামগুলো দেখতে পাবে।"
+    },
+    "card": {
+      "tabTitle": "{name}, আপনার জন্য নতুন বছরের কার্ড",
+      "tabTitleForAnyone": "আপনার জন্য নতুন বছরের কার্ড",
+      "heading": "{name}, আপনার জন্য নতুন বছরের কার্ড এসেছে",
+      "headingForAnyone": "আপনার জন্য নতুন বছরের কার্ড এসেছে",
+      "picture": "কাগজ কেটে বানানো ছবিতে নতুন বছরের যাত্রা: সিডনির আতশবাজি, সিউলের বোসিংগাকের ঘণ্টা, লন্ডনের বিগ বেন, পাতা উল্টে ১ জানুয়ারিতে পৌঁছানো ক্যালেন্ডার আর নতুন বছরের প্রথম সূর্যোদয়",
+      "backToLink": "লিংকে ফিরে যান"
+    },
+    "builtWith": {
+      "name": "Scala দিয়ে তৈরি",
+      "hint": "Scala দিয়ে তৈরি: সাইট তৈরিতে যে লাইব্রেরিগুলো ব্যবহার হয়েছে, সেগুলো দেখুন",
+      "intro": "এই সাইটটি Scala 3-এ লেখা। সাইটটি তৈরিতে এই ভাষা, লাইব্রেরি ও টুলগুলো ব্যবহার করা হয়েছে। প্রতিটি লিংক নতুন ট্যাবে খুলবে।",
+      "source": "GitHub-এ সোর্স কোড",
+      "close": "বন্ধ করুন",
+      "languages": "প্রোগ্রামিং ভাষা",
+      "scalaLibraries": "Scala লাইব্রেরি",
+      "tests": "টেস্ট",
+      "buildTools": "বিল্ড টুল",
+      "webLibraries": "JavaScript লাইব্রেরি ও ফন্ট",
+      "sounds": "শব্দ"
+    }
+  },
   "backTranslation": {
     "newYear": "Greetings for the new year!",
     "wish": "May today's health bring a happy tomorrow, and may every day of the new year fill with the warmth of hope.",
@@ -58,7 +125,74 @@
     "tap": "Tap on the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "You send too"
+    "sendYourOwn": "You send too",
+    "site": {
+      "page": {
+        "loadingTitle": "Wait a little",
+        "loadingNote": "The rocket is getting ready…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "The card will fly from Sydney, passing through Seoul and London, up to the first sunrise of the new year.",
+        "brokenLink": "The link is incomplete. Get the link again from the person who sent it, or make a new card right here.",
+        "from": "Sender",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "What you will write at the end of the card",
+        "fromMissing": "Write your name.",
+        "to": "Recipient",
+        "toHint": "Recipient's name",
+        "toMissing": "Write a name or choose ‘Send without a name’.",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Language of the message",
+        "searchLanguage": "Find a language",
+        "noLanguage": "No language with this name was found.",
+        "greeting": "First line of the message",
+        "submit": "Make a card"
+      },
+      "link": {
+        "ready": "Card ready! Recipient: {name}",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send the link, or let the recipient scan the code.",
+        "leadWithoutQrCode": "Send the link. The link is so long that a QR code cannot be made. If you shorten the names, the code will be made.",
+        "qrCode": "QR code for the link",
+        "address": "Link for sharing",
+        "copy": "Copy the link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "The link has been copied.",
+        "selectedStatus": "The link was not copied. The link is selected, so you can copy it yourself.",
+        "saveQrCode": "Save the QR code",
+        "share": "Share",
+        "shareTitle": "{name}, a New Year card for you",
+        "shareTitleForAnyone": "A New Year card for you",
+        "visit": "As the recipient will see it",
+        "changeNames": "Change the names",
+        "previewOnly": "Only for LinkedIn or Discord",
+        "previewNote": "If this link is used, the site's hosting company will be able to see the names in the link."
+      },
+      "card": {
+        "tabTitle": "{name}, a New Year card for you",
+        "tabTitleForAnyone": "A New Year card for you",
+        "heading": "{name}, a New Year card has arrived for you",
+        "headingForAnyone": "A New Year card has arrived for you",
+        "picture": "A New Year journey in pictures made from cut paper: Sydney's fireworks, Seoul's Bosingak bell, London's Big Ben, a calendar flipping to 1 January, and the first sunrise of the new year",
+        "backToLink": "Go back to the link"
+      },
+      "builtWith": {
+        "name": "Made with Scala",
+        "hint": "Made with Scala: see the libraries used to make the site",
+        "intro": "This site is written in Scala 3. These languages, libraries, and tools were used to make the site. Each link will open in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": ""

@@ -65,6 +65,74 @@
     "again": "Ver novamente",
     "sendYourOwn": "Envie o seu postal"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "Aguarde um momento",
+      "loadingNote": "O foguetão prepara-se para descolar…",
+      "language": "Idioma"
+    },
+    "form": {
+      "title": "Envie um postal de Ano Novo",
+      "lead": "O postal descola de Sydney, passa por Seul e Londres e termina a viagem com o primeiro nascer do sol do ano.",
+      "brokenLink": "Esta ligação está incompleta. Peça que lhe enviem a ligação novamente ou crie aqui um novo postal.",
+      "from": "De",
+      "fromHint": "O seu nome",
+      "fromHintAsTyped": "Como vai assinar",
+      "fromHintExample": "Ex.: Um abraço, Inês",
+      "fromMissing": "Introduza o seu nome.",
+      "to": "Para",
+      "toHint": "Nome da pessoa",
+      "toMissing": "Introduza um nome ou selecione «Enviar sem nome».",
+      "withoutName": "Enviar sem nome",
+      "messageLanguage": "Idioma da mensagem",
+      "searchLanguage": "Pesquisar um idioma",
+      "noLanguage": "Não foi encontrado nenhum idioma com esse nome.",
+      "greeting": "A mensagem começa por",
+      "submit": "Criar postal"
+    },
+    "link": {
+      "ready": "O postal para {name} está pronto",
+      "readyForAnyone": "O seu postal está pronto",
+      "lead": "Envie a ligação ou mostre o código para que o possam ler.",
+      "leadWithoutQrCode": "Envie a ligação. É demasiado longa para criar um código QR. Utilize nomes mais curtos para obter um código.",
+      "qrCode": "Código QR da ligação",
+      "address": "Ligação para partilhar",
+      "copy": "Copiar ligação",
+      "copied": "Copiada",
+      "selected": "Selecionada",
+      "copiedStatus": "A ligação foi copiada.",
+      "selectedStatus": "Não foi possível copiar a ligação. Está selecionada para que a possa copiar manualmente.",
+      "saveQrCode": "Guardar código QR",
+      "share": "Partilhar",
+      "shareTitle": "Um postal de Ano Novo para {name}",
+      "shareTitleForAnyone": "Um postal de Ano Novo para si",
+      "visit": "Ver como vai aparecer",
+      "changeNames": "Alterar os nomes",
+      "previewOnly": "Apenas para LinkedIn ou Discord",
+      "previewNote": "O serviço de alojamento deste site recebe os nomes que constam desta ligação."
+    },
+    "card": {
+      "tabTitle": "Postal de Ano Novo para {name}",
+      "tabTitleForAnyone": "Postal de Ano Novo para si",
+      "heading": "{name}, chegou um postal de Ano Novo para si",
+      "headingForAnyone": "Chegou um postal de Ano Novo para si",
+      "picture": "Uma viagem de Ano Novo em recortes de papel: fogo de artifício em Sydney, o sino de Bosingak em Seul, o Big Ben em Londres, um calendário que passa para 1 de janeiro e o primeiro nascer do sol do ano",
+      "backToLink": "Voltar à ligação"
+    },
+    "builtWith": {
+      "name": "Feito com Scala",
+      "hint": "Feito com Scala. Ver as bibliotecas usadas neste site.",
+      "intro": "Este site foi escrito em Scala 3. Aqui estão as linguagens, bibliotecas e ferramentas utilizadas para o criar. Cada ligação abre num novo separador.",
+      "source": "Código-fonte no GitHub",
+      "close": "Fechar",
+      "languages": "Linguagens de programação",
+      "scalaLibraries": "Bibliotecas de Scala",
+      "tests": "Testes",
+      "buildTools": "Ferramentas de compilação",
+      "webLibraries": "Bibliotecas JavaScript e tipos de letra",
+      "sounds": "Sons"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May today's health lead to a happy tomorrow, and may hope warm every new day of the year that is beginning.",
@@ -73,7 +141,75 @@
     "tap": "Touch the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send your card"
+    "sendYourOwn": "Send your card",
+    "site": {
+      "page": {
+        "loadingTitle": "Wait a moment",
+        "loadingNote": "The rocket is getting ready to take off…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "The card takes off from Sydney, passes through Seoul and London and ends the journey with the first sunrise of the year.",
+        "brokenLink": "This link is incomplete. Ask them to send you the link again or create a new card here.",
+        "from": "From",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "How you will sign",
+        "fromHintExample": "E.g.: A hug, Inês",
+        "fromMissing": "Enter your name.",
+        "to": "For",
+        "toHint": "Name of the person",
+        "toMissing": "Enter a name or select «Send without a name».",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Language of the message",
+        "searchLanguage": "Search for a language",
+        "noLanguage": "No language with that name was found.",
+        "greeting": "The message starts with",
+        "submit": "Create card"
+      },
+      "link": {
+        "ready": "The card for {name} is ready",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send the link or show the code so they can read it.",
+        "leadWithoutQrCode": "Send the link. It is too long to create a QR code. Use shorter names to get a code.",
+        "qrCode": "QR code of the link",
+        "address": "Link to share",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "The link was copied.",
+        "selectedStatus": "It was not possible to copy the link. It is selected so you can copy it manually.",
+        "saveQrCode": "Save QR code",
+        "share": "Share",
+        "shareTitle": "A New Year card for {name}",
+        "shareTitleForAnyone": "A New Year card for you",
+        "visit": "See how it will appear",
+        "changeNames": "Change the names",
+        "previewOnly": "Only for LinkedIn or Discord",
+        "previewNote": "This site's hosting service receives the names listed in this link."
+      },
+      "card": {
+        "tabTitle": "New Year card for {name}",
+        "tabTitleForAnyone": "New Year card for you",
+        "heading": "{name}, a New Year card has arrived for you",
+        "headingForAnyone": "A New Year card has arrived for you",
+        "picture": "A New Year journey in paper cutouts: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar that moves to January 1 and the first sunrise of the year",
+        "backToLink": "Return to the link"
+      },
+      "builtWith": {
+        "name": "Made with Scala",
+        "hint": "Made with Scala. View the libraries used on this site.",
+        "intro": "This site was written in Scala 3. Here are the languages, libraries and tools used to create it. Each link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Compilation tools",
+        "webLibraries": "JavaScript libraries and typefaces",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": ""

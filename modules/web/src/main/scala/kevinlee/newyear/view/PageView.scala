@@ -5,7 +5,7 @@ import kevinlee.newyear.app.*
 import kevinlee.newyear.card.{CardPlace, CardStage}
 import kevinlee.newyear.i18n.{Language, Languages, SiteLanguage, SiteTexts}
 import kevinlee.newyear.message.{LineRole, MessageFont, MessageLayout}
-import kevinlee.newyear.model.{NewYearCard, PersonName}
+import kevinlee.newyear.model.{NewYearCard, PersonName, TextDirection}
 import kevinlee.newyear.util.{CardPlayer, EnterKey, LinkCopier}
 import org.scalajs.dom
 import tyrian.{Elem, Html}
@@ -27,6 +27,7 @@ object PageView {
            tag("canvas")(
              id := Ids.Picture,
              attribute("role", "img"),
+             leftToRight,
              attribute("aria-label", texts.card.picture),
            )()
          )).setKey("stage"),
@@ -44,6 +45,11 @@ object PageView {
       LanguagesView.popUp(model).getOrElse(tyrian.Empty),
     )
   }
+
+  /** The page has the direction of the language of the site. A link has no language, and the picture gives its direction to the
+    * texts in it, so both always go from left to right.
+    */
+  private val leftToRight: tyrian.Attr[Msg] = attribute("dir", TextDirection.LeftToRight.code)
 
   // --- the languages ---------------------------------------------------------------------------------
 
@@ -74,7 +80,7 @@ object PageView {
   private def fromHint(site: SiteLanguage, message: Language): String = {
     val texts = site.texts.form
     if (!message.showsSenderAsTyped) texts.fromHint
-    else if (message === site.language) texts.fromHintExample
+    else if (message === site.language) texts.fromHintExample.getOrElse(texts.fromHintAsTyped)
     else texts.fromHintAsTyped
   }
 
@@ -250,6 +256,7 @@ object PageView {
     div(cls := "other-link")(
       input(
         id := Ids.OtherUrl,
+        leftToRight,
         cls := (other.copy match {
           case LinkCopy.Selected => "other-url"
           case LinkCopy.Ready | LinkCopy.Copied => "sr"
@@ -292,6 +299,7 @@ object PageView {
         div(cls := "link")(
           input(
             id := Ids.ShareUrl,
+            leftToRight,
             attribute("type", "text"),
             attribute("readonly", ""),
             attribute("aria-label", texts.address),
@@ -317,12 +325,16 @@ object PageView {
   private def cardButton(card: NewYearCard, attributes: tyrian.Attr[Msg]*)(content: Elem[Msg]): Html[Msg] =
     button((attribute("type", "button") :: attributes.toList) ++ writtenIn(card.language))(content)
 
+  /** The button that brings the sender back to the link, in the language of the titles of the card. */
+  private def backToLink(site: SiteLanguage, classes: String): Html[Msg] =
+    button(
+      List[tyrian.Attr[Msg]](cls := classes, attribute("type", "button"), onClick(Msg.BackToLink)) ++
+        writtenWith(site.language, MessageFont.of(site))
+    )(text(site.texts.card.backToLink))
+
   /** The way back to the link for the sender, and to the form for everybody else. */
   private def nextStep(model: Model, card: NewYearCard): Html[Msg] =
-    if (model.preview.isDefined)
-      button(cls := "own", attribute("type", "button"), onClick(Msg.BackToLink))(
-        text(model.siteOf(card).texts.card.backToLink)
-      )
+    if (model.preview.isDefined) backToLink(model.siteOf(card), "own")
     else cardButton(card, cls := "own", onClick(Msg.SendYourOwn))(text(card.language.buttons.sendYourOwn))
 
   /** The name of the place and its clock, in the language of the card. */
@@ -353,11 +365,7 @@ object PageView {
             onClick(Msg.RocketTapped),
           )(span(text(buttons.tap))).setKey("rocket")
         ) ++ Option
-          .when(model.preview.isDefined)(
-            button(cls := "corner", attribute("type", "button"), onClick(Msg.BackToLink))(
-              text(site.texts.card.backToLink)
-            ).setKey("back")
-          )
+          .when(model.preview.isDefined)(backToLink(site, "corner").setKey("back"))
           .toList
       case CardStage.Journey =>
         List(

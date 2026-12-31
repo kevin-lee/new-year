@@ -45,6 +45,74 @@
     "again": "Přehrát znovu",
     "sendYourOwn": "Poslat vlastní přání"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "Chvilku strpení",
+      "loadingNote": "Raketa se chystá ke startu…",
+      "language": "Jazyk"
+    },
+    "form": {
+      "title": "Pošlete novoroční přání",
+      "lead": "Přání vyletí ze Sydney, proletí Soulem a Londýnem a svou cestu zakončí při prvním východu slunce v novém roce.",
+      "brokenLink": "Odkaz je neúplný. Požádejte odesílatele, ať vám ho pošle znovu, nebo si tady vytvořte nové přání.",
+      "from": "Od",
+      "fromHint": "Vaše jméno",
+      "fromHintAsTyped": "Jak se podepíšete",
+      "fromHintExample": "Např. S láskou, Eva",
+      "fromMissing": "Zadejte své jméno.",
+      "to": "Pro",
+      "toHint": "Jméno příjemce",
+      "toMissing": "Zadejte jméno nebo vyberte „Poslat bez jména“.",
+      "withoutName": "Poslat bez jména",
+      "messageLanguage": "Jazyk zprávy",
+      "searchLanguage": "Vyhledat jazyk",
+      "noLanguage": "Žádný jazyk s tímto názvem.",
+      "greeting": "První řádek zprávy",
+      "submit": "Vytvořit přání"
+    },
+    "link": {
+      "ready": "Přání je hotové! Pro: {name}",
+      "readyForAnyone": "Vaše přání je hotové",
+      "lead": "Pošlete odkaz nebo ukažte QR kód ke skenování.",
+      "leadWithoutQrCode": "Pošlete odkaz. Pro QR kód je příliš dlouhý. Kód se zobrazí, když zkrátíte jména.",
+      "qrCode": "QR kód s odkazem",
+      "address": "Odkaz ke sdílení",
+      "copy": "Kopírovat odkaz",
+      "copied": "Zkopírováno",
+      "selected": "Označeno",
+      "copiedStatus": "Odkaz byl zkopírován.",
+      "selectedStatus": "Odkaz se nepodařilo zkopírovat. Je označený, takže ho můžete zkopírovat ručně.",
+      "saveQrCode": "Uložit QR kód",
+      "share": "Sdílet",
+      "shareTitle": "Novoroční přání. Pro: {name}",
+      "shareTitleForAnyone": "Novoroční přání pro vás",
+      "visit": "Zobrazit očima příjemce",
+      "changeNames": "Upravit jména",
+      "previewOnly": "Pouze pro LinkedIn nebo Discord",
+      "previewNote": "Poskytovatel hostingu tohoto webu získá jména uvedená v tomto odkazu."
+    },
+    "card": {
+      "tabTitle": "Novoroční přání. Pro: {name}",
+      "tabTitleForAnyone": "Novoroční přání pro vás",
+      "heading": "Přišlo novoroční přání. Pro: {name}",
+      "headingForAnyone": "Přišlo vám novoroční přání",
+      "picture": "Novoroční putování ve stylu papírových vystřihovánek: ohňostroj v Sydney, zvon Bosingak v Soulu, Big Ben v Londýně, kalendář, který se přelistuje na 1. ledna, a první východ slunce v novém roce",
+      "backToLink": "Zpět k odkazu"
+    },
+    "builtWith": {
+      "name": "Vytvořeno v jazyce Scala",
+      "hint": "Vytvořeno v jazyce Scala: zobrazit knihovny použité na tomto webu",
+      "intro": "Tento web je napsaný v jazyce Scala 3. Tady najdete jazyky, knihovny a nástroje, které jsme při jeho tvorbě použili. Každý odkaz se otevře na nové kartě.",
+      "source": "Zdrojový kód na GitHubu",
+      "close": "Zavřít",
+      "languages": "Programovací jazyky",
+      "scalaLibraries": "Knihovny pro jazyk Scala",
+      "tests": "Testy",
+      "buildTools": "Nástroje pro sestavení",
+      "webLibraries": "Knihovny pro JavaScript a písma",
+      "sounds": "Zvuky"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May today's health bring tomorrow's happiness, and may warm hope fill every day of the new year.",
@@ -53,7 +121,75 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Play again",
-    "sendYourOwn": "Send your own greeting"
+    "sendYourOwn": "Send your own greeting",
+    "site": {
+      "page": {
+        "loadingTitle": "A moment of patience",
+        "loadingNote": "The rocket is getting ready for launch…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year greeting",
+        "lead": "The greeting takes off from Sydney, flies through Seoul and London, and ends its journey at the first sunrise of the new year.",
+        "brokenLink": "The link is incomplete. Ask the sender to send it to you again or create a new greeting here.",
+        "from": "From",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "How you will sign",
+        "fromHintExample": "E.g. With love, Eva",
+        "fromMissing": "Enter your name.",
+        "to": "For",
+        "toHint": "Recipient's name",
+        "toMissing": "Enter a name or choose “Send without a name”.",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Message language",
+        "searchLanguage": "Find a language",
+        "noLanguage": "No language with this name.",
+        "greeting": "First line of the message",
+        "submit": "Create a greeting"
+      },
+      "link": {
+        "ready": "The greeting is ready! For: {name}",
+        "readyForAnyone": "Your greeting is ready",
+        "lead": "Send the link or show the QR code for scanning.",
+        "leadWithoutQrCode": "Send the link. It is too long for a QR code. The code will appear when you shorten the names.",
+        "qrCode": "QR code with the link",
+        "address": "Link for sharing",
+        "copy": "Copy the link",
+        "copied": "Copied",
+        "selected": "Highlighted",
+        "copiedStatus": "The link was copied.",
+        "selectedStatus": "The link could not be copied. It is highlighted, so you can copy it manually.",
+        "saveQrCode": "Save QR code",
+        "share": "Share",
+        "shareTitle": "New Year greeting. For: {name}",
+        "shareTitleForAnyone": "New Year greeting for you",
+        "visit": "View through recipient's eyes",
+        "changeNames": "Edit the names",
+        "previewOnly": "Only for LinkedIn or Discord",
+        "previewNote": "This site's hosting provider gets the names given in this link."
+      },
+      "card": {
+        "tabTitle": "New Year greeting. For: {name}",
+        "tabTitleForAnyone": "New Year greeting for you",
+        "heading": "A New Year greeting arrived. For: {name}",
+        "headingForAnyone": "A New Year greeting arrived for you",
+        "picture": "A New Year journey in the style of paper cutouts: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar that flips to 1 January, and the first sunrise of the new year",
+        "backToLink": "Back to the link"
+      },
+      "builtWith": {
+        "name": "Created in the Scala language",
+        "hint": "Created in the Scala language: show the libraries used on this site",
+        "intro": "This site is written in the Scala 3 language. Here you will find the languages, libraries and tools we used to make it. Each link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Libraries for the Scala language",
+        "tests": "Tests",
+        "buildTools": "Build tools",
+        "webLibraries": "Libraries for JavaScript and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": "`Pro:` keeps the name in its basic form. A direct address needs another form of the name."

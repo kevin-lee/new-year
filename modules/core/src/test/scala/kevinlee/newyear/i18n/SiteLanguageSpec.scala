@@ -7,11 +7,12 @@ import hedgehog.runner.*
 object SiteLanguageSpec extends Properties {
 
   override def tests: List[Test] = List(
-    example("the site has English first, and Korean", languages),
+    example("the site has English first, and its languages can be the ones of a message", languages),
     example("the languages of a message are in the alphabetical order of their English names", order),
     example("the choice of the visitor comes before the languages of the browser", stored),
     example("with no choice, the site takes the first language of the browser that it has, or English", browser),
     example("the closest language has the most parts in common", closest),
+    example("the site knows the other codes that browsers use for a language", otherCodes),
     example("a greeting changes to the one with the same id, or to the default one", greetings),
     example("a template takes any text as it is", templates),
   )
@@ -70,6 +71,28 @@ object SiteLanguageSpec extends Properties {
       none,
     )
   }
+
+  /** Old codes, Norwegian, and the regions that tell the script. */
+  def otherCodes: Result = Result.all(
+    List(
+      "no"         -> "nb",
+      "nn-NO"      -> "nb",
+      "nb-NO"      -> "nb",
+      "tl"         -> "fil",
+      "iw-IL"      -> "he",
+      "in"         -> "id",
+      "pa"         -> "pa-Guru",
+      "pa-IN"      -> "pa-Guru",
+      "pa-PK"      -> "pa-Arab",
+      "pa-Arab-PK" -> "pa-Arab",
+      "zh-CN"      -> "zh-Hans",
+      "zh-SG"      -> "zh-Hans",
+      "zh-MO"      -> "zh-Hant-HK",
+      "zh-TW"      -> "zh-Hant-TW",
+      "sr"         -> "sr-Cyrl",
+      "fr-CA"      -> "fr",
+    ).map { case (code, expected) => (code -> chosen(none, code, "en")) ==== (code -> expected) }
+  )
 
   def greetings: Result = Language.parse("ko").fold(Result.failure) { korean =>
     val english = Languages.English.language

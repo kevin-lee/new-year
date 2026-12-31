@@ -3,7 +3,7 @@ package kevinlee.newyear.view
 import cats.syntax.all.*
 import kevinlee.newyear.app.{Model, Msg, Page}
 import kevinlee.newyear.card.CardStage
-import kevinlee.newyear.i18n.SiteTexts
+import kevinlee.newyear.i18n.{SiteLanguage, SiteTexts}
 import kevinlee.newyear.site.{BuiltWith, Site, StackGroup, StackItem, StackLogo}
 import tyrian.Html
 import tyrian.Html.*
@@ -61,7 +61,7 @@ object BuiltWithView {
         List(
           p(text(texts.intro)),
           sourceLink(texts),
-          div(BuiltWith.byGroup.map { case (group, items) => groupView(model.site.texts, group, items) }),
+          div(BuiltWith.byGroup.map { case (group, items) => groupView(model.site, group, items) }),
         )
       )
     )
@@ -73,10 +73,15 @@ object BuiltWithView {
       span(text(texts.source)),
     )
 
-  private def groupView(texts: SiteTexts, group: StackGroup, items: List[StackItem]): Html[Msg] = {
-    val titleId = Ids.BuiltWithDialog + "-" + group.code
+  private def groupView(site: SiteLanguage, group: StackGroup, items: List[StackItem]): Html[Msg] = {
+    val titleId  = Ids.BuiltWithDialog + "-" + group.code
+    // Most languages have no texts about the libraries, and the site shows the English ones.
+    val language =
+      Option.when(site.librariesLanguage =!= site.language)(site.librariesLanguage).toList.flatMap { other =>
+        List[tyrian.Attr[Msg]](attribute("lang", other.code), attribute("dir", other.direction.code))
+      }
     section(attribute("aria-labelledby", titleId))(
-      h3(id := titleId)(text(group.label(texts.builtWith))),
+      h3(id := titleId)(text(group.label(site.texts.builtWith))),
       ul(items.map { item =>
         li(
           a(NewTabLink.to(item.link))(
@@ -84,7 +89,7 @@ object BuiltWithView {
             span(cls := "built-with-name")(text(item.name)),
             span(cls := "built-with-host")(text(item.host)),
           ),
-          span(cls := "built-with-about")(text(item.about(texts.libraries))),
+          span((cls := "built-with-about") :: language)(text(item.about(site.texts.libraries))),
         )
       }),
     )

@@ -45,6 +45,73 @@
     "again": "Skatīties vēlreiz",
     "sendYourOwn": "Nosūtīt savu kartīti"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "Lūdzu, uzgaidiet",
+      "loadingNote": "Raķete gatavojas startam…",
+      "language": "Valoda"
+    },
+    "form": {
+      "title": "Nosūtiet Jaungada kartīti",
+      "lead": "Kartīte lido no Sidnejas caur Seulu un Londonu, un ceļojums noslēdzas ar jaunā gada pirmo saullēktu.",
+      "brokenLink": "Saite nav pilnīga. Palūdziet sūtītājam to atsūtīt vēlreiz vai izveidojiet šeit jaunu kartīti.",
+      "from": "No",
+      "fromHint": "Jūsu vārds",
+      "fromHintAsTyped": "Paraksts kartītē",
+      "fromMissing": "Ierakstiet savu vārdu.",
+      "to": "Kam",
+      "toHint": "Saņēmēja vārds",
+      "toMissing": "Ierakstiet vārdu vai izvēlieties “Sūtīt bez vārda”.",
+      "withoutName": "Sūtīt bez vārda",
+      "messageLanguage": "Ziņas valoda",
+      "searchLanguage": "Meklēt valodu",
+      "noLanguage": "Valoda ar šādu nosaukumu nav atrasta.",
+      "greeting": "Ziņas pirmā rinda",
+      "submit": "Izveidot kartīti"
+    },
+    "link": {
+      "ready": "Kartīte ir gatava! Kam: {name}",
+      "readyForAnyone": "Jūsu kartīte ir gatava",
+      "lead": "Nosūtiet saiti vai parādiet QR kodu, lai to varētu noskenēt.",
+      "leadWithoutQrCode": "Nosūtiet saiti. Tā ir par garu QR kodam. Saīsiniet vārdus, un kods parādīsies.",
+      "qrCode": "QR kods ar saiti",
+      "address": "Saite kopīgošanai",
+      "copy": "Kopēt saiti",
+      "copied": "Nokopēts",
+      "selected": "Atlasīts",
+      "copiedStatus": "Saite ir nokopēta.",
+      "selectedStatus": "Saiti neizdevās nokopēt. Tā ir atlasīta, un varat to nokopēt manuāli.",
+      "saveQrCode": "Saglabāt QR kodu",
+      "share": "Kopīgot",
+      "shareTitle": "Jaungada kartīte. Kam: {name}",
+      "shareTitleForAnyone": "Jaungada kartīte jums",
+      "visit": "Saņēmēja skats",
+      "changeNames": "Mainīt vārdus",
+      "previewOnly": "Tikai lietošanai LinkedIn vai Discord",
+      "previewNote": "Šīs vietnes mitināšanas pakalpojuma sniedzējs saņem šajā saitē iekļautos vārdus."
+    },
+    "card": {
+      "tabTitle": "Jaungada kartīte. Kam: {name}",
+      "tabTitleForAnyone": "Jaungada kartīte jums",
+      "heading": "Pienākusi Jaungada kartīte! Kam: {name}",
+      "headingForAnyone": "Jums pienākusi Jaungada kartīte",
+      "picture": "Jaungada ceļojums papīra izgriezumu stilā: uguņošana Sidnejā, Bosingakas zvans Seulā, Bigbens Londonā, kalendārs, kas pāršķiras uz 1. janvāri, un jaunā gada pirmais saullēkts",
+      "backToLink": "Atpakaļ pie saites"
+    },
+    "builtWith": {
+      "name": "Veidots valodā Scala",
+      "hint": "Veidots valodā Scala: skatīt vietnē izmantotās bibliotēkas",
+      "intro": "Šī vietne ir rakstīta valodā Scala 3. Te atradīsiet valodas, bibliotēkas un rīkus, kas izmantoti tās izveidē. Katra saite atveras jaunā cilnē.",
+      "source": "Pirmkods vietnē GitHub",
+      "close": "Aizvērt",
+      "languages": "Programmēšanas valodas",
+      "scalaLibraries": "Scala bibliotēkas",
+      "tests": "Testi",
+      "buildTools": "Būvēšanas rīki",
+      "webLibraries": "JavaScript bibliotēkas un fonti",
+      "sounds": "Skaņas"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May today's health lead to a happy tomorrow, and may every day in the new year be full of warm hope.",
@@ -53,7 +120,74 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send your own card"
+    "sendYourOwn": "Send your own card",
+    "site": {
+      "page": {
+        "loadingTitle": "Please wait",
+        "loadingNote": "The rocket is preparing for launch…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "The card flies from Sydney via Seoul and London, and the journey ends with the first sunrise of the new year.",
+        "brokenLink": "The link is not complete. Ask the sender to send it again or make a new card here.",
+        "from": "From",
+        "fromHint": "Your first name",
+        "fromHintAsTyped": "Signature in the card",
+        "fromMissing": "Write your first name.",
+        "to": "To whom",
+        "toHint": "Recipient's first name",
+        "toMissing": "Write a name or choose “Send without a name”.",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Message language",
+        "searchLanguage": "Search for a language",
+        "noLanguage": "A language with that title was not found.",
+        "greeting": "First line of the message",
+        "submit": "Make a card"
+      },
+      "link": {
+        "ready": "The card is ready! To: {name}",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send the link or show the QR code so it can be scanned.",
+        "leadWithoutQrCode": "Send the link. It is too long for a QR code. Shorten the names and the code will appear.",
+        "qrCode": "QR code with the link",
+        "address": "Link for sharing",
+        "copy": "Copy the link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "The link is copied.",
+        "selectedStatus": "The link could not be copied. It is selected, and you can copy it manually.",
+        "saveQrCode": "Save the QR code",
+        "share": "Share",
+        "shareTitle": "New Year card. To: {name}",
+        "shareTitleForAnyone": "New Year card for you",
+        "visit": "Recipient's view",
+        "changeNames": "Change the names",
+        "previewOnly": "Only for use on LinkedIn or Discord",
+        "previewNote": "This site's hosting service provider receives the names included in this link."
+      },
+      "card": {
+        "tabTitle": "New Year card. To: {name}",
+        "tabTitleForAnyone": "New Year card for you",
+        "heading": "A New Year card has arrived! To: {name}",
+        "headingForAnyone": "A New Year card has arrived for you",
+        "picture": "A New Year journey in paper-cutout style: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar that turns to 1 January, and the first sunrise of the new year",
+        "backToLink": "Back to the link"
+      },
+      "builtWith": {
+        "name": "Made in the Scala language",
+        "hint": "Made in the Scala language: view the libraries used on the site",
+        "intro": "This site is written in the Scala 3 language. Here you will find the languages, libraries and tools used to make it. Each link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "medium",
   "notes": "`Kam:` keeps the name in its basic form. A direct address needs another form of the name."

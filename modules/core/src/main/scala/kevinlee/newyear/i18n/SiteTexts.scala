@@ -23,7 +23,7 @@ object SiteTexts {
 
   /** `fromHintAsTyped` is in the place of `fromHint` when the card adds no words to the name of the sender, see
     * `Language.showsSenderAsTyped`. `fromHintExample` is in its place when the message is in the language of the site, because
-    * the example is in this language.
+    * the example is in this language. A language whose card adds words has no example, because the card adds the closing.
     */
   final case class Form(
     title: String,
@@ -32,7 +32,7 @@ object SiteTexts {
     from: String,
     fromHint: String,
     fromHintAsTyped: String,
-    fromHintExample: String,
+    fromHintExample: Option[String],
     fromMissing: String,
     to: String,
     toHint: String,
@@ -134,10 +134,30 @@ object SiteTexts {
     bigBenSound: String,
     paperSound: String,
   )
+
+  extension (texts: SiteTexts) {
+
+    /** The texts in the hand-written font: the titles, the hints in the inputs and the loading screen. */
+    def handWritten: List[String] = List(
+      texts.page.loadingTitle,
+      texts.page.loadingNote,
+      texts.form.title,
+      texts.form.fromHint,
+      texts.form.fromHintAsTyped,
+      texts.form.toHint,
+      texts.form.messageLanguage,
+      texts.link.ready.value,
+      texts.link.readyForAnyone,
+      texts.card.backToLink,
+      texts.builtWith.name,
+    ) ++ texts.form.fromHintExample.toList
+  }
 }
 
-/** A language that the site itself can use, and not only a message. */
-final case class SiteLanguage(language: Language, texts: SiteTexts)
+/** A language that the site itself can use, and not only a message. `librariesLanguage` is the language of `texts.libraries`. It is
+  * English when the language has no texts about the libraries.
+  */
+final case class SiteLanguage(language: Language, texts: SiteTexts, librariesLanguage: Language)
 
 object SiteLanguage {
 
@@ -147,7 +167,23 @@ object SiteLanguage {
 
   def parse(code: String): Option[SiteLanguage] = Languages.sites.find(_.language.code === code)
 
-  private def parts(code: String): List[String] = code.toLowerCase.split('-').toList
+  /** The first parts of other codes that a browser can have for a language: old codes, and Norwegian. The site has only Bokmål, and
+    * everybody who writes Nynorsk reads it.
+    */
+  private val OtherNames: Map[String, String] =
+    Map("no" -> "nb", "nn" -> "nb", "tl" -> "fil", "iw" -> "he", "in" -> "id")
+
+  /** The parts that a code means but does not have. In these regions, people write the language in another script. */
+  private def scriptOf(parts: List[String]): List[String] = parts match {
+    case "pa" :: more if more.contains("pk") => List("arab")
+    case "zh" :: more if more.contains("mo") => List("hant", "hk")
+    case _ => Nil
+  }
+
+  private def parts(code: String): List[String] = {
+    val found = code.toLowerCase.split('-').toList
+    found.headOption.toList.map(first => OtherNames.getOrElse(first, first)) ++ found.drop(1) ++ scriptOf(found)
+  }
 
   /** The language of `languages` with the same first part as `wanted` and the most other parts in common. So `zh-TW` gets
     * `zh-Hant-TW` before `zh-Hans`.

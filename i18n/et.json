@@ -50,6 +50,73 @@
     "again": "Vaata uuesti",
     "sendYourOwn": "Saada oma kaart"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "Palun oota",
+      "loadingNote": "Rakett valmistub stardiks…",
+      "language": "Keel"
+    },
+    "form": {
+      "title": "Saada uusaastakaart",
+      "lead": "Kaart lendab Sydneyst Souli ja Londoni kaudu aasta esimese päikesetõusuni.",
+      "brokenLink": "Link on puudulik. Palu saatjal link uuesti saata või tee siin uus kaart.",
+      "from": "Saatja",
+      "fromHint": "Sinu nimi",
+      "fromHintAsTyped": "Allkiri kaardil",
+      "fromMissing": "Sisesta oma nimi.",
+      "to": "Saaja",
+      "toHint": "Saaja nimi",
+      "toMissing": "Sisesta nimi või vali „Saada ilma nimeta“.",
+      "withoutName": "Saada ilma nimeta",
+      "messageLanguage": "Sõnumi keel",
+      "searchLanguage": "Otsi keelt",
+      "noLanguage": "Sellise nimega keelt ei leitud.",
+      "greeting": "Sõnumi esimene rida",
+      "submit": "Tee kaart"
+    },
+    "link": {
+      "ready": "Kaart on valmis! Saaja: {name}",
+      "readyForAnyone": "Sinu kaart on valmis",
+      "lead": "Saada link või näita skannimiseks QR-koodi.",
+      "leadWithoutQrCode": "Saada link. See on QR-koodi jaoks liiga pikk. Lühenda nimesid ja kood ilmub.",
+      "qrCode": "Lingi QR-kood",
+      "address": "Jagamislink",
+      "copy": "Kopeeri link",
+      "copied": "Kopeeritud",
+      "selected": "Valitud",
+      "copiedStatus": "Link on kopeeritud.",
+      "selectedStatus": "Linki ei õnnestunud kopeerida. See on valitud, nii et saad selle ise kopeerida.",
+      "saveQrCode": "Salvesta QR-kood",
+      "share": "Jaga",
+      "shareTitle": "Uusaastakaart. Saaja: {name}",
+      "shareTitleForAnyone": "Uusaastakaart sulle",
+      "visit": "Vaata kaarti saajana",
+      "changeNames": "Muuda nimesid",
+      "previewOnly": "Ainult LinkedIni või Discordi jaoks",
+      "previewNote": "Selle veebisaidi majutusteenuse pakkuja saab selles lingis olevad nimed."
+    },
+    "card": {
+      "tabTitle": "Uusaastakaart. Saaja: {name}",
+      "tabTitleForAnyone": "Uusaastakaart sulle",
+      "heading": "Saabus uusaastakaart! Saaja: {name}",
+      "headingForAnyone": "Sulle saabus uusaastakaart",
+      "picture": "Paberilõigete stiilis uusaastarännak: ilutulestik Sydneys, Bosingaki kell Soulis, Big Ben Londonis, kalendri keeramine 1. jaanuari peale ja aasta esimene päikesetõus",
+      "backToLink": "Tagasi lingi juurde"
+    },
+    "builtWith": {
+      "name": "Tehtud Scala keeles",
+      "hint": "Tehtud Scala keeles: vaata veebisaidil kasutatud teeke",
+      "intro": "See veebisait on kirjutatud Scala 3 keeles. Siit leiad selle loomiseks kasutatud keeled, teegid ja tööriistad. Iga link avaneb uuel vahekaardil.",
+      "source": "Lähtekood GitHubis",
+      "close": "Sulge",
+      "languages": "Programmeerimiskeeled",
+      "scalaLibraries": "Scala teegid",
+      "tests": "Testid",
+      "buildTools": "Koostetööriistad",
+      "webLibraries": "JavaScripti teegid ja fondid",
+      "sounds": "Helid"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May today's health bring tomorrow's happiness, and may every day of the new year be full of warm hope.",
@@ -58,7 +125,74 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send your own card"
+    "sendYourOwn": "Send your own card",
+    "site": {
+      "page": {
+        "loadingTitle": "Please wait",
+        "loadingNote": "The rocket is preparing for launch…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "The card flies from Sydney via Seoul and London to the first sunrise of the year.",
+        "brokenLink": "The link is incomplete. Ask the sender to send the link again or make a new card here.",
+        "from": "Sender",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "Signature on the card",
+        "fromMissing": "Enter your name.",
+        "to": "Recipient",
+        "toHint": "Recipient's name",
+        "toMissing": "Enter a name or select “Send without a name”.",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Message language",
+        "searchLanguage": "Search for a language",
+        "noLanguage": "No language with such a name was found.",
+        "greeting": "First line of the message",
+        "submit": "Make a card"
+      },
+      "link": {
+        "ready": "The card is ready! Recipient: {name}",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send the link or show the QR code for scanning.",
+        "leadWithoutQrCode": "Send the link. It is too long for a QR code. Shorten the names and the code will appear.",
+        "qrCode": "QR code of the link",
+        "address": "Sharing link",
+        "copy": "Copy the link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "The link is copied.",
+        "selectedStatus": "The link could not be copied. It is selected, so you can copy it yourself.",
+        "saveQrCode": "Save the QR code",
+        "share": "Share",
+        "shareTitle": "New Year card. Recipient: {name}",
+        "shareTitleForAnyone": "New Year card for you",
+        "visit": "View the card as recipient",
+        "changeNames": "Change the names",
+        "previewOnly": "Only for LinkedIn or Discord",
+        "previewNote": "This website's hosting provider gets the names in this link."
+      },
+      "card": {
+        "tabTitle": "New Year card. Recipient: {name}",
+        "tabTitleForAnyone": "New Year card for you",
+        "heading": "A New Year card arrived! Recipient: {name}",
+        "headingForAnyone": "A New Year card arrived for you",
+        "picture": "A New Year journey in the style of paper cutouts: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar turning to 1 January, and the first sunrise of the year",
+        "backToLink": "Back to the link"
+      },
+      "builtWith": {
+        "name": "Made in the Scala language",
+        "hint": "Made in the Scala language: see the libraries used on the website",
+        "intro": "This website is written in the Scala 3 language. Here you will find the languages, libraries and tools used to create it. Every link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": ""

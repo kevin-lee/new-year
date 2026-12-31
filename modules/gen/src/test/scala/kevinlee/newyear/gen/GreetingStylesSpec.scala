@@ -16,11 +16,16 @@ object GreetingStylesSpec extends Properties {
     example("nothing hides the end of a greeting", nothingHidden),
     example("a greeting that is wider than the card goes on in the next line", wraps),
     example("a greeting has half of a row, or its own row when its text needs more", ownRow),
+    example(
+      "the titles and the inputs have the distance between the lines that the letters of the language need",
+      lines
+    ),
     example("a piece of a text with no spaces between the words stays on 1 line", pieces),
   )
 
-  /** The tests run in the root folder of the repository. */
-  private val css: String = Files.readString(Paths.get("static", "styles", "main.css"))
+  /** The style sheet with no comments. The tests run in the root folder of the repository. */
+  private val css: String =
+    Files.readString(Paths.get("static", "styles", "main.css")).replaceAll("(?s)/\\*.*?\\*/", "")
 
   /** The properties of the first rule with exactly this selector. It is empty when there is no such rule. */
   private def rule(selector: String): Map[String, String] =
@@ -63,6 +68,16 @@ object GreetingStylesSpec extends Properties {
       )
     )
   }
+
+  /** Many scripts have marks above and below the letters, so the page has values for the language of the site. */
+  def lines: Result = Result.all(
+    List(
+      rule(".card h1").get("font").exists(_.contains("var(--title-lines)")) ==== true,
+      rule(".field input[type=\"text\"]").get("font").exists(_.contains("var(--input-lines)")) ==== true,
+      rule(":root").get("--title-lines") ==== "1.25".some,
+      rule(":root").get("--input-lines") ==== "1.4".some,
+    )
+  )
 
   /** The form and the letter have such pieces, for example `あけまして` in Japanese. A piece that is wider than its place can still
     * break, so `white-space: nowrap` is wrong here.
