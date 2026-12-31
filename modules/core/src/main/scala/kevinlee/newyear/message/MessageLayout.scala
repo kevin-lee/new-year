@@ -23,6 +23,17 @@ enum LineRole derives Eq, Show {
   case Signature
 }
 
+object LineRole {
+  extension (role: LineRole) {
+
+    /** How far the light edge around a letter goes out from it, as a part of the size of the letter. */
+    def edge: Double = role match {
+      case LineRole.NewYear => 0.075
+      case LineRole.Greeting | LineRole.Wish | LineRole.Signature => 0.1
+    }
+  }
+}
+
 /** A line of the message. `scale` is the size of its letters, and `gap` is the distance from the line above it, both in
   * units of the largest letters. A script with high letters gets a larger distance, see [[MessageLayout.of]].
   */
@@ -155,12 +166,22 @@ object MessageLayout {
       if (widest > width) row.scaled(width / widest) else row
     }
 
+  /** The free place that a letter needs at its sides, up to the letters of the other line. A short name can be above or below
+    * a space of the other line, and without this place it goes down between 2 words, where the light edges meet. The lines
+    * with no name are the same in each card of a language, and their light edges can meet.
+    */
+  private def sidesOf(upper: Row, lower: Row): Double =
+    if (upper.line.role === LineRole.Greeting || lower.line.role === LineRole.Signature)
+      upper.size * upper.line.role.edge + lower.size * lower.line.role.edge
+    else 0.0
+
   /** The smallest distance between the base lines of 2 lines, so that no letter touches a letter above it. */
   private def nearest(upper: Row, lower: Row): Double = {
+    val sides  = sidesOf(upper, lower)
     val depths = for {
       one   <- upper.pieces
       other <- lower.pieces
-      if one.left < other.left + other.box.width && other.left < one.left + one.box.width
+      if one.left < other.left + other.box.width + sides && other.left < one.left + one.box.width + sides
     } yield one.box.below + other.box.above
     depths.maxOption.fold(0.0)(_ + FreePlace * math.min(upper.size, lower.size))
   }
