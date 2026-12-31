@@ -123,10 +123,18 @@
   .rocket span {
     left: calc(100% + 18px);
     top: 50%;
-    max-width: calc(50vw - var(--r, 40px) * 1.1 - 18px - max(3vw, 2vw + env(safe-area-inset-right)));
+    --place: calc(50vw - var(--r, 40px) * 1.1 - 18px - max(3vw, 2vw + env(safe-area-inset-right)));
+    max-width: var(--place);
     transform: translateY(-50%);
     font-size: min(27px, 5vw);
     text-align: left;
+  }
+
+  /* These languages have a long word that is wider than the place on a small page that is almost square. The longest one, in Tamil,
+   * is just under 7 times as wide as the size of its letters.
+   */
+  .rocket span:is(:lang(ta), :lang(kk), :lang(lv)) {
+    font-size: min(27px, 5vw, var(--place) / 7);
   }
 }
 
