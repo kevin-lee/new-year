@@ -32,7 +32,8 @@ final case class LanguageFile(
       Show
 
 /** Reads and checks the language files. The English file is the model: each other file must have the same texts with the
-  * same placeholders, and only the greetings can be different. The compiler checks the English file, because the
+  * same placeholders. Only the greetings can be different, and the part `site` can have fewer texts, see
+  * [[LanguageFile.LibrariesPart]] and [[LanguageFile.SignatureExample]]. The compiler checks the English file, because the
   * generated code gives each text by its name to the types of `core`.
   *
   * A `|` in a file is the place where a new line starts. It is in the place of a space. In a language with no spaces between
@@ -66,6 +67,15 @@ object LanguageFile {
 
   /** The parts of the card that have texts, other than the message. */
   private[languages] val Parts: List[String] = List("places", "calendar", "buttons")
+
+  /** The part of the site that a language can leave out. The site then shows its English texts. */
+  private[languages] val LibrariesPart: String = "libraries"
+
+  /** The hint with an example of a whole signature. Only a language whose card adds no words to the sender has it. */
+  private[languages] val SignatureExample: String = "fromHintExample"
+
+  /** The signature of a card that shows the sender as typed. */
+  private val SenderOnly: String = "{sender}"
 
   /** The texts of the message that have a `|` at each place where a new line starts. */
   private[languages] val Lined: Set[String] = Set("newYear", "newYearTall", "wish", "wishTall")
@@ -270,6 +280,29 @@ object LanguageFile {
     )
   }
 
+  /** Whether the part `site` has all texts of the English one, other than the ones that this language can or must leave out. */
+  private def sameSite(language: LanguageFile, sections: List[Section], english: List[Section]): Checked[Unit] = {
+    val file          = language.code + Extension
+    val senderAsTyped = language.message.exists(text => text.name === "signature" && text.text === SenderOnly)
+    val names         = sections.map(_.name)
+    val models        = english.filter(model => model.name =!= LibrariesPart || names.contains(model.name))
+    def withoutExample(texts: List[NamedText]): List[NamedText] =
+      if (senderAsTyped) texts else texts.filterNot(_.name === SignatureExample)
+    sameNames(file, "site", names, models.map(_.name)) *>
+      sections.traverse_ { section =>
+        val place = "site." + section.name
+        ensure(
+          file,
+          place + "." + SignatureExample,
+          senderAsTyped || !section.texts.exists(_.name === SignatureExample),
+          s"is only for a language whose signature is $SenderOnly",
+        ) *>
+          models
+            .find(_.name === section.name)
+            .traverse_(model => sameAs(file, place, withoutExample(section.texts), withoutExample(model.texts)))
+      }
+  }
+
   private def matches(language: LanguageFile, english: LanguageFile): Checked[Unit] = {
     val file = language.code + Extension
     sameAs(file, "message", language.message, english.message) *>
@@ -278,15 +311,7 @@ object LanguageFile {
         .parts
         .zip(english.parts)
         .traverse_ { case (part, model) => sameAs(file, part.name, part.texts, model.texts) } *>
-      language.site.traverse_ { sections =>
-        val models = english.site.getOrElse(Nil)
-        sameNames(file, "site", sections.map(_.name), models.map(_.name)) *>
-          sections.traverse_(section =>
-            models
-              .find(_.name === section.name)
-              .traverse_(model => sameAs(file, "site." + section.name, section.texts, model.texts))
-          )
-      }
+      language.site.traverse_(sameSite(language, _, english.site.getOrElse(Nil)))
   }
 
   /** The alphabetical order of the English names. */

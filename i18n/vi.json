@@ -50,6 +50,74 @@
     "again": "Xem lại",
     "sendYourOwn": "Gửi thiệp"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "Vui lòng đợi",
+      "loadingNote": "Tên lửa đang chuẩn bị…",
+      "language": "Ngôn ngữ"
+    },
+    "form": {
+      "title": "Gửi thiệp năm mới",
+      "lead": "Tấm thiệp bay từ Sydney qua Seoul đến London, rồi khép lại bằng bình minh đầu năm.",
+      "brokenLink": "Liên kết này không đầy đủ. Hãy nhờ người gửi chia sẻ lại liên kết, hoặc tạo thiệp mới tại đây.",
+      "from": "Người gửi",
+      "fromHint": "Tên của bạn",
+      "fromHintAsTyped": "Cách bạn ký tên",
+      "fromHintExample": "VD: Thân mến, An",
+      "fromMissing": "Vui lòng nhập tên của bạn.",
+      "to": "Người nhận",
+      "toHint": "Tên người nhận",
+      "toMissing": "Hãy nhập tên, hoặc chọn “Gửi không ghi tên”.",
+      "withoutName": "Gửi không ghi tên",
+      "messageLanguage": "Ngôn ngữ lời chúc",
+      "searchLanguage": "Tìm ngôn ngữ",
+      "noLanguage": "Không có ngôn ngữ nào mang tên này.",
+      "greeting": "Dòng mở đầu lời chúc",
+      "submit": "Tạo thiệp"
+    },
+    "link": {
+      "ready": "Thiệp gửi {name} đã sẵn sàng",
+      "readyForAnyone": "Thiệp của bạn đã sẵn sàng",
+      "lead": "Hãy gửi liên kết hoặc đưa mã QR để người nhận quét.",
+      "leadWithoutQrCode": "Hãy gửi liên kết này. Liên kết quá dài để tạo mã QR. Rút ngắn tên để tạo được mã QR.",
+      "qrCode": "Mã QR của liên kết",
+      "address": "Liên kết chia sẻ",
+      "copy": "Sao chép liên kết",
+      "copied": "Đã sao chép",
+      "selected": "Đã chọn",
+      "copiedStatus": "Đã sao chép liên kết.",
+      "selectedStatus": "Chưa sao chép được liên kết. Liên kết đã được chọn sẵn để bạn tự sao chép.",
+      "saveQrCode": "Lưu mã QR",
+      "share": "Chia sẻ",
+      "shareTitle": "Thiệp năm mới gửi {name}",
+      "shareTitleForAnyone": "Thiệp năm mới gửi bạn",
+      "visit": "Xem trước dưới góc nhìn người nhận",
+      "changeNames": "Đổi tên",
+      "previewOnly": "Chỉ dành cho LinkedIn hoặc Discord",
+      "previewNote": "Bên lưu trữ trang web này sẽ nhận được các tên trong liên kết này."
+    },
+    "card": {
+      "tabTitle": "Thiệp năm mới gửi {name}",
+      "tabTitleForAnyone": "Thiệp năm mới gửi bạn",
+      "heading": "{name}, bạn có một tấm thiệp năm mới",
+      "headingForAnyone": "Bạn có một tấm thiệp năm mới",
+      "picture": "Hành trình năm mới theo phong cách cắt giấy: pháo hoa ở Sydney, chuông Bosingak ở Seoul, tháp Big Ben ở London, tờ lịch lật sang ngày 1 tháng 1 và ánh bình minh đầu tiên",
+      "backToLink": "Quay lại liên kết"
+    },
+    "builtWith": {
+      "name": "Xây dựng bằng Scala",
+      "hint": "Xây dựng bằng Scala: xem các thư viện tạo nên trang web này",
+      "intro": "Trang web này được viết bằng Scala 3. Dưới đây là các ngôn ngữ, thư viện và công cụ tạo nên trang web. Mỗi liên kết sẽ mở trong thẻ mới.",
+      "source": "Mã nguồn trên GitHub",
+      "close": "Đóng",
+      "languages": "Ngôn ngữ lập trình",
+      "scalaLibraries": "Thư viện Scala",
+      "tests": "Kiểm thử",
+      "buildTools": "Công cụ xây dựng",
+      "webLibraries": "Thư viện JavaScript và phông chữ",
+      "sounds": "Âm thanh"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May today's good health bring tomorrow's happiness. May hope warm every day of the new year.",
@@ -58,7 +126,75 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send a card"
+    "sendYourOwn": "Send a card",
+    "site": {
+      "page": {
+        "loadingTitle": "Please wait",
+        "loadingNote": "The rocket is preparing…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "The card flies from Sydney via Seoul to London, then closes with the first sunrise of the year.",
+        "brokenLink": "This link is not complete. Please ask the sender to share the link again, or create a new card here.",
+        "from": "Sender",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "How you sign your name",
+        "fromHintExample": "E.g.: Affectionately, An",
+        "fromMissing": "Please enter your name.",
+        "to": "Recipient",
+        "toHint": "Recipient's name",
+        "toMissing": "Please enter a name, or choose “Send without writing a name”.",
+        "withoutName": "Send without writing a name",
+        "messageLanguage": "Language of the wish",
+        "searchLanguage": "Search language",
+        "noLanguage": "There is no language bearing this name.",
+        "greeting": "Opening line of the wish",
+        "submit": "Create card"
+      },
+      "link": {
+        "ready": "The card sent to {name} is ready",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Please send the link or show the QR code for the recipient to scan.",
+        "leadWithoutQrCode": "Send this link. The link is too long to create a QR code. Shorten the names so a QR code can be created.",
+        "qrCode": "QR code of the link",
+        "address": "Sharing link",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "Copied the link.",
+        "selectedStatus": "Could not copy the link. The link is already selected for you to copy yourself.",
+        "saveQrCode": "Save QR code",
+        "share": "Share",
+        "shareTitle": "New Year card sent to {name}",
+        "shareTitleForAnyone": "New Year card sent to you",
+        "visit": "Preview from the recipient's perspective",
+        "changeNames": "Change names",
+        "previewOnly": "Only for LinkedIn or Discord",
+        "previewNote": "The host of this website will receive the names in this link."
+      },
+      "card": {
+        "tabTitle": "New Year card sent to {name}",
+        "tabTitleForAnyone": "New Year card sent to you",
+        "heading": "{name}, you have a New Year card",
+        "headingForAnyone": "You have a New Year card",
+        "picture": "A New Year journey in paper-cut style: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben tower in London, a calendar page turning to January 1, and the first sunrise",
+        "backToLink": "Return to link"
+      },
+      "builtWith": {
+        "name": "Built with Scala",
+        "hint": "Built with Scala: see the libraries that make this website",
+        "intro": "This website is written in Scala 3. Below are the languages, libraries and tools that make the website. Each link will open in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Testing",
+        "buildTools": "Build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": "The zodiac animal is a goat in Vietnam. `Đinh Mùi` is the traditional name of the year, so it does not contradict the sheep in the picture."

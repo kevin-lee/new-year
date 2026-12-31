@@ -50,6 +50,74 @@
     "again": "ເບິ່ງອີກຄັ້ງ",
     "sendYourOwn": "ສົ່ງບັດອວຍພອນ"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "ກະລຸນາລໍຖ້າ",
+      "loadingNote": "ກຳລັງກຽມຈະຫຼວດ…",
+      "language": "ພາສາ"
+    },
+    "form": {
+      "title": "ສົ່ງບັດອວຍພອນປີໃໝ່",
+      "lead": "ບັດນີ້ຈະບິນຈາກຊິດນີໄປໂຊລ ແລະ ລອນດອນ ແລ້ວຈົບລົງດ້ວຍຕາເວັນຂຶ້ນທຳອິດຂອງປີໃໝ່",
+      "brokenLink": "ລິ້ງນີ້ບໍ່ຄົບຖ້ວນ. ກະລຸນາຂໍລິ້ງຈາກຜູ້ສົ່ງອີກຄັ້ງ ຫຼື ສ້າງບັດໃໝ່ຢູ່ບ່ອນນີ້.",
+      "from": "ຈາກ",
+      "fromHint": "ຊື່ຂອງທ່ານ",
+      "fromHintAsTyped": "ຂໍ້ຄວາມທ້າຍບັດ",
+      "fromHintExample": "ເຊັ່ນ: ດ້ວຍຮັກ, ມາລີ",
+      "fromMissing": "ກະລຸນາປ້ອນຊື່ຂອງທ່ານ",
+      "to": "ເຖິງ",
+      "toHint": "ຊື່ຜູ້ຮັບ",
+      "toMissing": "ກະລຸນາປ້ອນຊື່ ຫຼື ເລືອກ “ສົ່ງແບບບໍ່ໃສ່ຊື່”",
+      "withoutName": "ສົ່ງແບບບໍ່ໃສ່ຊື່",
+      "messageLanguage": "ພາສາຂອງຂໍ້ຄວາມ",
+      "searchLanguage": "ຄົ້ນຫາພາສາ",
+      "noLanguage": "ບໍ່ພົບພາສາທີ່ມີຊື່ນີ້",
+      "greeting": "ຄຳຂຶ້ນຕົ້ນຂໍ້ຄວາມ",
+      "submit": "ສ້າງບັດ"
+    },
+    "link": {
+      "ready": "ບັດສຳລັບ {name} ພ້ອມແລ້ວ",
+      "readyForAnyone": "ບັດຂອງທ່ານພ້ອມແລ້ວ",
+      "lead": "ສົ່ງລິ້ງນີ້ ຫຼື ໃຫ້ຜູ້ຮັບສະແກນລະຫັດ QR",
+      "leadWithoutQrCode": "ກະລຸນາສົ່ງລິ້ງນີ້. ລິ້ງຍາວເກີນໄປສຳລັບລະຫັດ QR. ຖ້າໃຊ້ຊື່ສັ້ນລົງຈະສາມາດສ້າງລະຫັດ QR ໄດ້.",
+      "qrCode": "ລະຫັດ QR ຂອງລິ້ງ",
+      "address": "ລິ້ງສຳລັບແບ່ງປັນ",
+      "copy": "ສຳເນົາລິ້ງ",
+      "copied": "ສຳເນົາແລ້ວ",
+      "selected": "ເລືອກແລ້ວ",
+      "copiedStatus": "ສຳເນົາລິ້ງແລ້ວ",
+      "selectedStatus": "ບໍ່ສາມາດສຳເນົາລິ້ງໄດ້. ລິ້ງຖືກເລືອກໄວ້ແລ້ວ ເພື່ອໃຫ້ທ່ານສຳເນົາເອງ.",
+      "saveQrCode": "ບັນທຶກລະຫັດ QR",
+      "share": "ແບ່ງປັນ",
+      "shareTitle": "ບັດອວຍພອນປີໃໝ່ສຳລັບ {name}",
+      "shareTitleForAnyone": "ບັດອວຍພອນປີໃໝ່ສຳລັບທ່ານ",
+      "visit": "ເບິ່ງໃນມຸມມອງຜູ້ຮັບ",
+      "changeNames": "ປ່ຽນຊື່",
+      "previewOnly": "ສະເພາະ LinkedIn ຫຼື Discord ເທົ່ານັ້ນ",
+      "previewNote": "ຜູ້ໃຫ້ບໍລິການໂຮສຕິ້ງຂອງເວັບໄຊນີ້ຈະໄດ້ຮັບຊື່ທີ່ຢູ່ໃນລິ້ງນີ້"
+    },
+    "card": {
+      "tabTitle": "ບັດອວຍພອນປີໃໝ່ສຳລັບ {name}",
+      "tabTitleForAnyone": "ບັດອວຍພອນປີໃໝ່ສຳລັບທ່ານ",
+      "heading": "{name}, ມີບັດອວຍພອນປີໃໝ່ສົ່ງມາໃຫ້ທ່ານ",
+      "headingForAnyone": "ມີບັດອວຍພອນປີໃໝ່ສົ່ງມາໃຫ້ທ່ານ",
+      "picture": "ການເດີນທາງຕ້ອນຮັບປີໃໝ່ແບບສິລະປະຕັດເຈ້ຍ: ດອກໄມ້ໄຟຢູ່ຊິດນີ, ລະຄັງໂພຊິນກັກຢູ່ໂຊລ, ຫໍໂມງບິກເບັນຢູ່ລອນດອນ, ປະຕິທິນທີ່ປ່ຽນເປັນວັນທີ 1 ມັງກອນ ແລະ ຕາເວັນຂຶ້ນທຳອິດຂອງປີໃໝ່",
+      "backToLink": "ກັບໄປທີ່ລິ້ງ"
+    },
+    "builtWith": {
+      "name": "ສ້າງດ້ວຍ Scala",
+      "hint": "ສ້າງດ້ວຍ Scala: ສະແດງໄລບຣາຣີທີ່ໃຊ້ສ້າງເວັບໄຊນີ້",
+      "intro": "ເວັບໄຊນີ້ຂຽນດ້ວຍ Scala 3. ນີ້ແມ່ນພາສາ, ໄລບຣາຣີ ແລະ ເຄື່ອງມືທີ່ໃຊ້ສ້າງເວັບໄຊນີ້. ແຕ່ລະລິ້ງຈະເປີດໃນແຖບໃໝ່.",
+      "source": "ຊອສໂຄດຢູ່ GitHub",
+      "close": "ປິດ",
+      "languages": "ພາສາໂປຣແກຣມ",
+      "scalaLibraries": "ໄລບຣາຣີ Scala",
+      "tests": "ການທົດສອບ",
+      "buildTools": "ເຄື່ອງມືສ້າງໂປຣເຈັກ",
+      "webLibraries": "ໄລບຣາຣີ JavaScript ແລະ ຟອນ",
+      "sounds": "ສຽງ"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May good health today bring happiness to tomorrow, and may every day in the new year be brimming with warm hope.",
@@ -58,7 +126,75 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send a greeting card"
+    "sendYourOwn": "Send a greeting card",
+    "site": {
+      "page": {
+        "loadingTitle": "Please wait",
+        "loadingNote": "Preparing the rocket…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year greeting card",
+        "lead": "This card will fly from Sydney to Seoul and London, then end with the first sunrise of the new year.",
+        "brokenLink": "This link is incomplete. Please ask the sender for the link again or create a new card here.",
+        "from": "From",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "Text at the end of the card",
+        "fromHintExample": "Example: With love, Mali",
+        "fromMissing": "Please enter your name.",
+        "to": "To",
+        "toHint": "Recipient's name",
+        "toMissing": "Please enter a name or choose “Send without putting a name”.",
+        "withoutName": "Send without putting a name",
+        "messageLanguage": "Language of the message",
+        "searchLanguage": "Search language",
+        "noLanguage": "No language with this name was found.",
+        "greeting": "Opening words of the message",
+        "submit": "Create card"
+      },
+      "link": {
+        "ready": "The card for {name} is ready",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send this link or let the recipient scan the QR code.",
+        "leadWithoutQrCode": "Please send this link. The link is too long for a QR code. If shorter names are used, a QR code can be created.",
+        "qrCode": "QR code of the link",
+        "address": "Link for sharing",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "Link copied.",
+        "selectedStatus": "Cannot copy the link. The link is already selected so you can copy it yourself.",
+        "saveQrCode": "Save QR code",
+        "share": "Share",
+        "shareTitle": "New Year greeting card for {name}",
+        "shareTitleForAnyone": "New Year greeting card for you",
+        "visit": "View in the recipient's perspective",
+        "changeNames": "Change names",
+        "previewOnly": "Only for LinkedIn or Discord",
+        "previewNote": "This website's hosting provider will receive the names inside this link."
+      },
+      "card": {
+        "tabTitle": "New Year greeting card for {name}",
+        "tabTitleForAnyone": "New Year greeting card for you",
+        "heading": "{name}, there is a New Year greeting card sent to you",
+        "headingForAnyone": "There is a New Year greeting card sent to you",
+        "picture": "A New Year journey in paper-cut art style: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben clock tower in London, a calendar changing to January 1, and the first sunrise of the new year",
+        "backToLink": "Go back to the link"
+      },
+      "builtWith": {
+        "name": "Built with Scala",
+        "hint": "Built with Scala: display the libraries used to build this website",
+        "intro": "This website is written with Scala 3. These are the languages, libraries and tools used to build this website. Each link will open in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Testing",
+        "buildTools": "Project build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "low",
   "notes": "`ປີມະແມ` is the Lao name of this year of the zodiac, and `ທາດໄຟ` is its element, fire."

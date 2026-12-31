@@ -50,6 +50,73 @@
     "again": "Tonton semula",
     "sendYourOwn": "Hantar kad juga"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "Sila tunggu",
+      "loadingNote": "Roket sedang disediakan…",
+      "language": "Bahasa"
+    },
+    "form": {
+      "title": "Hantar kad Tahun Baharu",
+      "lead": "Kad ini terbang dari Sydney ke Seoul dan London, lalu berakhir dengan matahari terbit pertama.",
+      "brokenLink": "Pautan ini tidak lengkap. Minta penghantar berkongsi pautan sekali lagi, atau buat kad baharu di sini.",
+      "from": "Daripada",
+      "fromHint": "Nama anda",
+      "fromHintAsTyped": "Teks penutup kad",
+      "fromMissing": "Masukkan nama anda.",
+      "to": "Kepada",
+      "toHint": "Nama penerima",
+      "toMissing": "Masukkan nama, atau pilih “Hantar tanpa nama”.",
+      "withoutName": "Hantar tanpa nama",
+      "messageLanguage": "Bahasa mesej",
+      "searchLanguage": "Cari bahasa",
+      "noLanguage": "Tiada bahasa dengan nama ini.",
+      "greeting": "Baris pembuka mesej",
+      "submit": "Buat kad"
+    },
+    "link": {
+      "ready": "Kad untuk {name} sudah sedia",
+      "readyForAnyone": "Kad anda sudah sedia",
+      "lead": "Hantar pautan ini, atau tunjukkan kod QR untuk diimbas.",
+      "leadWithoutQrCode": "Hantar pautan ini. Pautan terlalu panjang untuk kod QR. Pendekkan nama supaya kod QR dapat dijana.",
+      "qrCode": "Kod QR bagi pautan",
+      "address": "Pautan untuk dikongsi",
+      "copy": "Salin pautan",
+      "copied": "Disalin",
+      "selected": "Dipilih",
+      "copiedStatus": "Pautan telah disalin.",
+      "selectedStatus": "Pautan tidak disalin. Pautan telah dipilih supaya anda boleh menyalinnya sendiri.",
+      "saveQrCode": "Simpan kod QR",
+      "share": "Kongsi",
+      "shareTitle": "Kad Tahun Baharu untuk {name}",
+      "shareTitleForAnyone": "Kad Tahun Baharu untuk anda",
+      "visit": "Lihat paparan untuk penerima",
+      "changeNames": "Tukar nama",
+      "previewOnly": "Untuk LinkedIn atau Discord sahaja",
+      "previewNote": "Syarikat pengehosan laman ini akan menerima nama yang terkandung dalam pautan ini."
+    },
+    "card": {
+      "tabTitle": "Kad Tahun Baharu untuk {name}",
+      "tabTitleForAnyone": "Kad Tahun Baharu untuk anda",
+      "heading": "{name}, ada kad Tahun Baharu untuk anda",
+      "headingForAnyone": "Ada kad Tahun Baharu untuk anda",
+      "picture": "Perjalanan Tahun Baharu bergaya potongan kertas: bunga api di Sydney, loceng Bosingak di Seoul, Big Ben di London, kalendar yang bertukar ke 1 Januari, dan matahari terbit pertama",
+      "backToLink": "Kembali ke pautan"
+    },
+    "builtWith": {
+      "name": "Dibina dengan Scala",
+      "hint": "Dibina dengan Scala: paparkan pustaka yang membina laman ini",
+      "intro": "Laman ini ditulis menggunakan Scala 3. Berikut ialah bahasa, pustaka dan alat yang membinanya. Setiap pautan dibuka dalam tab baharu.",
+      "source": "Kod sumber di GitHub",
+      "close": "Tutup",
+      "languages": "Bahasa pengaturcaraan",
+      "scalaLibraries": "Pustaka Scala",
+      "tests": "Ujian",
+      "buildTools": "Alat binaan",
+      "webLibraries": "Pustaka JavaScript dan fon",
+      "sounds": "Bunyi"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May today's health bring happiness tomorrow, and may every day in the new year be filled with the warmth of hope.",
@@ -58,7 +125,74 @@
     "tap": "Touch the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send a card too"
+    "sendYourOwn": "Send a card too",
+    "site": {
+      "page": {
+        "loadingTitle": "Please wait",
+        "loadingNote": "The rocket is being prepared…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "This card flies from Sydney to Seoul and London, then ends with the first sunrise.",
+        "brokenLink": "This link is incomplete. Ask the sender to share the link once again, or make a new card here.",
+        "from": "From",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "Closing text for the card",
+        "fromMissing": "Enter your name.",
+        "to": "To",
+        "toHint": "Recipient's name",
+        "toMissing": "Enter a name, or choose “Send without a name”.",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Message language",
+        "searchLanguage": "Search language",
+        "noLanguage": "No language with this name.",
+        "greeting": "Opening line of the message",
+        "submit": "Make card"
+      },
+      "link": {
+        "ready": "The card for {name} is ready",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send this link, or show the QR code to be scanned.",
+        "leadWithoutQrCode": "Send this link. The link is too long for a QR code. Shorten the names so that a QR code can be generated.",
+        "qrCode": "QR code of the link",
+        "address": "Link to be shared",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "The link has been copied.",
+        "selectedStatus": "The link was not copied. The link has been selected so you can copy it yourself.",
+        "saveQrCode": "Save QR code",
+        "share": "Share",
+        "shareTitle": "New Year card for {name}",
+        "shareTitleForAnyone": "New Year card for you",
+        "visit": "View the display for the recipient",
+        "changeNames": "Change names",
+        "previewOnly": "For LinkedIn or Discord only",
+        "previewNote": "The company hosting this site will receive the names contained in this link."
+      },
+      "card": {
+        "tabTitle": "New Year card for {name}",
+        "tabTitleForAnyone": "New Year card for you",
+        "heading": "{name}, there is a New Year card for you",
+        "headingForAnyone": "There is a New Year card for you",
+        "picture": "A New Year journey in paper-cut style: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar changing to 1 January, and the first sunrise",
+        "backToLink": "Back to the link"
+      },
+      "builtWith": {
+        "name": "Built with Scala",
+        "hint": "Built with Scala: display the libraries that build this site",
+        "intro": "This site is written using Scala 3. Here are the languages, libraries and tools that build it. Each link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": "The zodiac animal is often a goat (`kambing`) in Malaysia. The picture shows a sheep, so the text has `biri-biri`."

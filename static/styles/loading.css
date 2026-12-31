@@ -32,7 +32,7 @@
 
 .wait-title {
   margin-top: 14px;
-  font: 400 clamp(34px, 7vw, 50px) / 1.1 var(--font-hand);
+  font: 400 clamp(34px, 7vw, 50px) / var(--title-lines) var(--font-hand);
 }
 
 .wait-note {

@@ -45,6 +45,73 @@
     "again": "Погледај поново",
     "sendYourOwn": "Пошаљи честитку"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "Само тренутак",
+      "loadingNote": "Ракета се спрема за полетање…",
+      "language": "Језик"
+    },
+    "form": {
+      "title": "Пошаљи новогодишњу честитку",
+      "lead": "Честитка лети из Сиднеја преко Сеула и Лондона, а пут се завршава првим изласком сунца у новој години.",
+      "brokenLink": "Линк није потпун. Замоли пошиљаоца да ти га поново пошаље или овде направи нову честитку.",
+      "from": "Од",
+      "fromHint": "Твоје име",
+      "fromHintAsTyped": "Твој потпис",
+      "fromMissing": "Унеси своје име.",
+      "to": "За",
+      "toHint": "Име примаоца",
+      "toMissing": "Унеси име или изабери „Пошаљи без имена“.",
+      "withoutName": "Пошаљи без имена",
+      "messageLanguage": "Језик поруке",
+      "searchLanguage": "Претражи језике",
+      "noLanguage": "Нема језика под тим називом.",
+      "greeting": "Први ред поруке",
+      "submit": "Направи честитку"
+    },
+    "link": {
+      "ready": "Честитка је спремна! За: {name}",
+      "readyForAnyone": "Твоја честитка је спремна",
+      "lead": "Пошаљи линк или покажи QR код за скенирање.",
+      "leadWithoutQrCode": "Пошаљи линк. Предугачак је за QR код. Скрати имена и код ће се појавити.",
+      "qrCode": "QR код за линк",
+      "address": "Линк за дељење",
+      "copy": "Копирај линк",
+      "copied": "Копирано",
+      "selected": "Означено",
+      "copiedStatus": "Линк је копиран.",
+      "selectedStatus": "Линк није копиран. Означен је, па можеш да га копираш ручно.",
+      "saveQrCode": "Сачувај QR код",
+      "share": "Подели",
+      "shareTitle": "Новогодишња честитка. За: {name}",
+      "shareTitleForAnyone": "Новогодишња честитка за тебе",
+      "visit": "Погледај како ће изгледати",
+      "changeNames": "Промени имена",
+      "previewOnly": "Само за LinkedIn или Discord",
+      "previewNote": "Фирма која хостује овај сајт добија имена из овог линка."
+    },
+    "card": {
+      "tabTitle": "Новогодишња честитка. За: {name}",
+      "tabTitleForAnyone": "Новогодишња честитка за тебе",
+      "heading": "Стигла је новогодишња честитка! За: {name}",
+      "headingForAnyone": "Стигла ти је новогодишња честитка",
+      "picture": "Новогодишње путовање у сликама од исеченог папира: ватромет у Сиднеју, звоно Босингак у Сеулу, Биг Бен у Лондону, календар који се прелистава на 1. јануар и први излазак сунца у новој години",
+      "backToLink": "Назад на линк"
+    },
+    "builtWith": {
+      "name": "Направљено у језику Scala",
+      "hint": "Направљено у језику Scala: погледај библиотеке коришћене за израду сајта",
+      "intro": "Овај сајт је написан у језику Scala 3. Овде су језици, библиотеке и алати којима је направљен. Сваки линк се отвара у новој картици.",
+      "source": "Изворни код на GitHub-у",
+      "close": "Затвори",
+      "languages": "Програмски језици",
+      "scalaLibraries": "Библиотеке за језик Scala",
+      "tests": "Тестови",
+      "buildTools": "Алати за изградњу пројекта",
+      "webLibraries": "Библиотеке за JavaScript и фонтови",
+      "sounds": "Звукови"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May health today bring happiness tomorrow, and may warm hope fill every new day of this year.",
@@ -53,7 +120,74 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send a greeting card"
+    "sendYourOwn": "Send a greeting card",
+    "site": {
+      "page": {
+        "loadingTitle": "Just a moment",
+        "loadingNote": "The rocket is getting ready for takeoff…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "The card flies from Sydney via Seoul and London, and the trip ends with the first sunrise in the new year.",
+        "brokenLink": "The link is incomplete. Ask the sender to send it to you again or make a new card here.",
+        "from": "From",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "Your signature",
+        "fromMissing": "Enter your name.",
+        "to": "For",
+        "toHint": "Recipient's name",
+        "toMissing": "Enter a name or choose “Send without a name”.",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Message language",
+        "searchLanguage": "Search languages",
+        "noLanguage": "There is no language by that name.",
+        "greeting": "First line of the message",
+        "submit": "Make a card"
+      },
+      "link": {
+        "ready": "The card is ready! For: {name}",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send the link or show the QR code for scanning.",
+        "leadWithoutQrCode": "Send the link. It is too long for a QR code. Shorten the names and the code will appear.",
+        "qrCode": "QR code for the link",
+        "address": "Link for sharing",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "selected": "Highlighted",
+        "copiedStatus": "The link is copied.",
+        "selectedStatus": "The link is not copied. It is highlighted, so you can copy it manually.",
+        "saveQrCode": "Save QR code",
+        "share": "Share",
+        "shareTitle": "New Year card. For: {name}",
+        "shareTitleForAnyone": "New Year card for you",
+        "visit": "See what it will look like",
+        "changeNames": "Change the names",
+        "previewOnly": "Only for LinkedIn or Discord",
+        "previewNote": "The company that hosts this site gets the names from this link."
+      },
+      "card": {
+        "tabTitle": "New Year card. For: {name}",
+        "tabTitleForAnyone": "New Year card for you",
+        "heading": "A New Year card arrived! For: {name}",
+        "headingForAnyone": "A New Year card arrived for you",
+        "picture": "A New Year journey in pictures made of cut paper: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar that flips to 1 January and the first sunrise in the new year",
+        "backToLink": "Back to the link"
+      },
+      "builtWith": {
+        "name": "Made in the Scala language",
+        "hint": "Made in the Scala language: see the libraries used to build the site",
+        "intro": "This site is written in the Scala 3 language. Here are the languages, libraries and tools it was made with. Each link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Libraries for the Scala language",
+        "tests": "Tests",
+        "buildTools": "Project build tools",
+        "webLibraries": "Libraries for JavaScript and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": "`За:` keeps the name in its basic form. A direct address needs another form of the name."

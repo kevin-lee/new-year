@@ -22,6 +22,10 @@ object BuiltWithViewSpec extends Properties {
     example("each item has its logo before its name, in the same link", itemLogos),
     example("the pop-up has a link to the source code, with the GitHub logo and its words", sourceLink),
     example("the badge and the pop-up are in the language of the site", korean),
+    example(
+      "a site with no texts about the libraries shows the English ones, and tells their language",
+      englishLibraries
+    ),
     example("a click outside the pop-up closes it, and a click in it does not", clicks),
   )
 
@@ -154,6 +158,20 @@ object BuiltWithViewSpec extends Properties {
     Result.all(
       List(has(html(start), ">Scala로 만들었어요<"), has(page, ">Scala로 만들었어요<"), has(page, "aria-label=\"닫기\"")) ++
         words.map(word => has(page, ">" + word + "<")) ++ old.map(word => hasNot(page, ">" + word + "<"))
+    )
+  }
+
+  /** The French site has no texts about the libraries, so a screen reader must read the English ones in English. */
+  def englishLibraries: Result = SiteLanguage.parse("fr").fold(Result.failure) { site =>
+    val start = after(form, Msg.SiteLanguageChosen(site))
+    val page  = BuiltWithView.popUp(after(start, Msg.OpenBuiltWith)).fold("")(_.toString)
+    Result.all(
+      StackGroup.all.map(group => has(page, ">" + group.label(site.texts.builtWith) + "<")) ++
+        BuiltWith
+          .all
+          .map(item =>
+            has(page, s"""<span class="built-with-about" lang="en" dir="ltr">${item.about(texts.libraries)}<""")
+          )
     )
   }
 

@@ -19,6 +19,7 @@ object PageViewSpec extends Properties {
       "the hint of From tells when the card shows the name as typed, with an example in the language of the site",
       fromHint
     ),
+    example("the picture and the links go from left to right in each language of the site", leftToRight),
     example("the form has its own address with no names, also after a link that nobody can read", formAddress),
     example("Enter goes from From to To and then to the language", enterOrder),
     example("To is off while the checkbox for a card with no name is selected", withoutName),
@@ -36,8 +37,8 @@ object PageViewSpec extends Properties {
     example("Watch again has the id that gets the focus", watchAgain),
     example("the place name stays in the language of the card", placeLanguage),
     example("the English and the Korean card have the approved buttons", approvedButtons),
-    example("a card in a language with no texts of the site has its own buttons and places", ownButtons),
-    example("the sender goes back to the link with a button in the language of the site", backToLink),
+    example("a card in another language than the site has its own buttons and places", ownButtons),
+    example("the sender goes back to the link with a button in the language of the card, or of the site", backToLink),
     example("a screen reader gets the message at the end, and not before", message),
     example("a browser that cannot draw shows the message as a text", letter),
     example("the letter keeps the words together in a language with no spaces between them", letterPieces),
@@ -109,8 +110,22 @@ object PageViewSpec extends Properties {
         hint("ko", "en") ==== "카드에 넣을 서명".some,
         hint("ko", "ja") ==== "카드에 넣을 서명".some,
         hint("ko", "fr") ==== "내 이름".some,
+        // The French card adds a closing, so the French site asks for the name also then. The German card adds nothing.
+        hint("fr", "fr") ==== SiteLanguage.parse("fr").map(_.texts.form.fromHint),
+        hint("fr", "de") ==== SiteLanguage.parse("fr").map(_.texts.form.fromHintAsTyped),
+        hint("de", "de") ==== SiteLanguage.parse("de").flatMap(_.texts.form.fromHintExample),
       )
     )
+  }
+
+  /** The page takes its direction from the language of the site. A canvas gives its direction to its texts, and the signs in the
+    * drawing are Korean. A link is wrong when its slashes and its `#` move.
+    */
+  def leftToRight: Result = SiteLanguage.parse("ar").fold(Result.failure) { arabic =>
+    val page     = sharePage(arabic)
+    val elements = "<(?:canvas|input)[^>]*>".r.findAllIn(page).toList
+    elements.map(element => (attributeOf("id")(element), attributeOf("dir")(element))) ====
+      List(Ids.Picture, Ids.ShareUrl, Ids.OtherUrl).map(id => (id.some, "ltr".some))
   }
 
   /** With no `action`, the address of the form is the address of the page, and the Google tag can send it. */
@@ -327,7 +342,7 @@ object PageViewSpec extends Properties {
     )
   }
 
-  /** A language that has only the texts of a card, as most languages, and goes from right to left. */
+  /** A language that goes from right to left. */
   private val arabic: Language = Languages
     .English
     .language
@@ -366,28 +381,44 @@ object PageViewSpec extends Properties {
         inArabic(page(CardTime.End), "button", buttons.sendYourOwn),
         inArabic(letter, "button", buttons.sendYourOwn),
         inArabic(page(1.0), "div", arabic.places.sydney),
-        // The other texts for a screen reader stay in the language of the site.
-        headingOf(page(1.0)) ==== List(("en", "Emma, a New Year card is here for you")),
+        // The heading for a screen reader is in the language of the card too.
+        headingOf(page(1.0)) ==== SiteLanguage
+          .parse("ar")
+          .toList
+          .map(site => ("ar", site.texts.card.heading.fill("Emma"))),
       ) ++ List(html(ready(Route.Card(shown))), page(1.0), page(CardTime.End), letter).flatMap(shownPage =>
         List("Tap the rocket", "Skip", "Watch again", "Send your own").map(text => hasNot(shownPage, ">" + text + "<"))
       )
     )
   }
 
-  def backToLink: Result = {
-    val chosen    = List(Msg.FromTyped("Noah"), Msg.ToTyped("Emma"), Msg.MessageLanguageChosen(arabic), Msg.MakeCard)
+  /** The button in the card and at its end, for a card in this language. */
+  private def backButtons(language: Language, text: String): Result = {
+    val chosen    = List(Msg.FromTyped("Noah"), Msg.ToTyped("Emma"), Msg.MessageLanguageChosen(language), Msg.MakeCard)
     val (sent, _) = Update.all(home, chosen :+ Msg.VisitCard)
-    val shown     = card.copy(language = arabic)
+    val greeting  = language.greetingLike(card.language.defaultGreeting)
+    val shown     = card.copy(language = language, to = card.to.map(_.copy(greeting = greeting)))
     val preview   = sent.copy(page = Page.Card(shown, CardMoment.Start))
-    def buttonsIn(page: String): List[Option[String]] =
-      elementsWith(page, "button", "Back to the link").map(attributeOf("lang"))
+    def buttonsIn(page: String): List[(Option[String], Option[String])] =
+      elementsWith(page, "button", text).map(button => (attributeOf("lang")(button), attributeOf("dir")(button)))
+    val site                                                            = home.siteOf(shown).language
+    val expected = List((site.code.some, site.direction.code.some))
     Result.all(
       List(
         preview.preview.isDefined ==== true,
-        // With no `lang`, it has the language of the page, which is the language of the site.
-        buttonsIn(html(preview)) ==== List(none),
-        buttonsIn(html(preview, Msg.CardMoved(CardMoment.at(CardTime.End)))) ==== List(none),
-        hasNot(html(preview, Msg.CardMoved(CardMoment.at(CardTime.End))), arabic.buttons.sendYourOwn),
+        buttonsIn(html(preview)) ==== expected,
+        buttonsIn(html(preview, Msg.CardMoved(CardMoment.at(CardTime.End)))) ==== expected,
+        hasNot(html(preview, Msg.CardMoved(CardMoment.at(CardTime.End))), language.buttons.sendYourOwn),
+      )
+    )
+  }
+
+  def backToLink: Result = SiteLanguage.parse("ar").fold(Result.failure) { site =>
+    Result.all(
+      List(
+        backButtons(site.language, site.texts.card.backToLink),
+        // The site has no texts in this language, so the button is in the language of the site.
+        backButtons(arabic.copy(code = "xx"), "Back to the link"),
       )
     )
   }
@@ -447,7 +478,7 @@ object PageViewSpec extends Properties {
   /** The page with the animation has the same heading and the same language. */
   def letterHeading: Result = Language.parse("ko").fold(Result.failure) { korean =>
     // The site has no texts in this language, so the heading and the button are in the language of the site.
-    val messageOnly = korean.copy(code = "ja")
+    val messageOnly = korean.copy(code = "xx")
 
     def check(shown: NewYearCard, lang: String, heading: String): List[Result] = {
       val model = ready(Route.Card(shown))

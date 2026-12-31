@@ -55,6 +55,74 @@
     "again": "צפייה חוזרת",
     "sendYourOwn": "שלחו ברכה משלכם"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "רק רגע",
+      "loadingNote": "החללית מתכוננת להמראה…",
+      "language": "שפה"
+    },
+    "form": {
+      "title": "שלחו ברכה לשנה האזרחית החדשה",
+      "lead": "הברכה ממריאה מסידני, עוברת בסיאול ובלונדון ומסיימת את המסע בזריחה הראשונה של השנה החדשה.",
+      "brokenLink": "הקישור הזה לא שלם. אפשר לבקש שישלחו אותו שוב, או להכין כאן ברכה חדשה.",
+      "from": "מאת",
+      "fromHint": "השם שלכם",
+      "fromHintAsTyped": "החתימה בברכה",
+      "fromHintExample": "למשל: באהבה, נועם",
+      "fromMissing": "הזינו את השם שלכם.",
+      "to": "אל",
+      "toHint": "למי הברכה?",
+      "toMissing": "הזינו שם או בחרו באפשרות ״שליחה בלי שם״.",
+      "withoutName": "שליחה בלי שם",
+      "messageLanguage": "שפת ההודעה",
+      "searchLanguage": "חיפוש שפה",
+      "noLanguage": "לא נמצאה שפה בשם הזה.",
+      "greeting": "השורה הראשונה בהודעה",
+      "submit": "הכנת הברכה"
+    },
+    "link": {
+      "ready": "הברכה מוכנה לשליחה אל {name}",
+      "readyForAnyone": "הברכה שלכם מוכנה",
+      "lead": "שלחו את הקישור, או הציגו את הקוד לסריקה.",
+      "leadWithoutQrCode": "שלחו את הקישור. הוא ארוך מדי ליצירת קוד QR. אם תקצרו את השמות, יהיה אפשר ליצור קוד.",
+      "qrCode": "קוד QR של הקישור",
+      "address": "קישור לשיתוף",
+      "copy": "העתקת קישור",
+      "copied": "הועתק",
+      "selected": "מסומן",
+      "copiedStatus": "הקישור הועתק.",
+      "selectedStatus": "הקישור לא הועתק. הוא מסומן, ואפשר להעתיק אותו ידנית.",
+      "saveQrCode": "שמירת קוד QR",
+      "share": "שיתוף",
+      "shareTitle": "ברכה לשנה האזרחית החדשה עבור {name}",
+      "shareTitleForAnyone": "ברכה לשנה האזרחית החדשה בשבילך",
+      "visit": "ככה הברכה תיראה כשיפתחו אותה",
+      "changeNames": "שינוי השמות",
+      "previewOnly": "רק ל־LinkedIn או ל־Discord",
+      "previewNote": "שימוש בקישור הזה יאפשר לחברה שמארחת את האתר לראות את השמות שמופיעים בו."
+    },
+    "card": {
+      "tabTitle": "ברכה לשנה האזרחית החדשה עבור {name}",
+      "tabTitleForAnyone": "ברכה לשנה האזרחית החדשה בשבילך",
+      "heading": "{name}, ברכה לשנה האזרחית החדשה מחכה לך",
+      "headingForAnyone": "ברכה לשנה האזרחית החדשה מחכה לך",
+      "picture": "מסע לשנה החדשה בסגנון מגזרות נייר: זיקוקים בסידני, פעמון בוסינגאק בסיאול, הביג בן בלונדון, דף בלוח שנה שמתחלף לאחד בינואר והזריחה הראשונה של השנה החדשה",
+      "backToLink": "חזרה לקישור"
+    },
+    "builtWith": {
+      "name": "נבנה עם Scala",
+      "hint": "נבנה עם Scala: הצגת הספריות ששימשו לבניית האתר",
+      "intro": "האתר הזה נכתב ב־Scala 3. אלו השפות, הספריות והכלים ששימשו לבנייתו. כל קישור נפתח בכרטיסייה חדשה.",
+      "source": "קוד המקור ב־GitHub",
+      "close": "סגירה",
+      "languages": "שפות תכנות",
+      "scalaLibraries": "ספריות Scala",
+      "tests": "בדיקות",
+      "buildTools": "כלי בנייה",
+      "webLibraries": "ספריות JavaScript וגופנים",
+      "sounds": "צלילים"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy Civil New Year!",
     "wish": "May the health of today lead to a happy tomorrow, and may every day in the new year be filled with warmth and hope.",
@@ -63,7 +131,75 @@
     "tap": "Press the spaceship",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send a greeting of your own"
+    "sendYourOwn": "Send a greeting of your own",
+    "site": {
+      "page": {
+        "loadingTitle": "Just a moment",
+        "loadingNote": "The spacecraft is preparing for takeoff…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a greeting for the civil New Year",
+        "lead": "The greeting takes off from Sydney, passes through Seoul and London, and ends the journey at the first sunrise of the new year.",
+        "brokenLink": "This link is incomplete. You can ask for it to be sent again, or make a new greeting here.",
+        "from": "From",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "The signature in the greeting",
+        "fromHintExample": "For example: With love, Noam",
+        "fromMissing": "Enter your name.",
+        "to": "To",
+        "toHint": "Who is the greeting for?",
+        "toMissing": "Enter a name or choose the option ‘Send without a name’.",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Language of the message",
+        "searchLanguage": "Search for a language",
+        "noLanguage": "No language with this name was found.",
+        "greeting": "The first line in the message",
+        "submit": "Make the greeting"
+      },
+      "link": {
+        "ready": "The greeting is ready to send to {name}",
+        "readyForAnyone": "Your greeting is ready",
+        "lead": "Send the link or show the code for scanning.",
+        "leadWithoutQrCode": "Send the link. It is too long to create a QR code. If you shorten the names, it will be possible to create a code.",
+        "qrCode": "QR code of the link",
+        "address": "Link for sharing",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "selected": "Highlighted",
+        "copiedStatus": "The link was copied.",
+        "selectedStatus": "The link was not copied. It is highlighted, and it can be copied manually.",
+        "saveQrCode": "Save the QR code",
+        "share": "Share",
+        "shareTitle": "A greeting for the civil New Year for {name}",
+        "shareTitleForAnyone": "A greeting for the civil New Year for you",
+        "visit": "This is how the greeting will look when opened",
+        "changeNames": "Change the names",
+        "previewOnly": "Only for LinkedIn or Discord",
+        "previewNote": "Using this link will allow the company hosting the site to see the names that appear in it."
+      },
+      "card": {
+        "tabTitle": "A greeting for the civil New Year for {name}",
+        "tabTitleForAnyone": "A greeting for the civil New Year for you",
+        "heading": "{name}, a greeting for the civil New Year is waiting for you",
+        "headingForAnyone": "A greeting for the civil New Year is waiting for you",
+        "picture": "A journey into the new year in paper cutout style: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar page changing to the first of January, and the first sunrise of the new year",
+        "backToLink": "Return to the link"
+      },
+      "builtWith": {
+        "name": "Built with Scala",
+        "hint": "Built with Scala: display the libraries used to build the site",
+        "intro": "This site was written in Scala 3. These are the languages, libraries, and tools used to build it. Each link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": "`שנה אזרחית טובה` is the wish for 1 January and not for Rosh Hashanah. The text below the rocket says `חללית` (spaceship), because `טיל` is also a missile."

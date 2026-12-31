@@ -50,6 +50,74 @@
     "again": "睇多次",
     "sendYourOwn": "我都送張卡"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "請等陣",
+      "loadingNote": "火箭準備緊…",
+      "language": "語言"
+    },
+    "form": {
+      "title": "送張新年卡",
+      "lead": "張卡會由悉尼飛去首爾同倫敦，最後睇埋新年第一個日出。",
+      "brokenLink": "呢條連結唔齊全。問寄卡嘅人攞過條連結，或者喺呢度整張新卡啦。",
+      "from": "送卡嗰位",
+      "fromHint": "你個名",
+      "fromHintAsTyped": "你想點署名",
+      "fromHintExample": "例：子軒、子軒敬上",
+      "fromMissing": "唔該輸入你個名。",
+      "to": "收卡嗰位",
+      "toHint": "對方個名",
+      "toMissing": "唔該輸入個名，或者剔「唔寫名直接送」。",
+      "withoutName": "唔寫名直接送",
+      "messageLanguage": "祝福語語言",
+      "searchLanguage": "搵語言",
+      "noLanguage": "搵唔到呢個名嘅語言。",
+      "greeting": "祝福語第一句",
+      "submit": "整張卡"
+    },
+    "link": {
+      "ready": "送畀{name}嘅卡整好喇",
+      "readyForAnyone": "你張卡整好喇",
+      "lead": "將條連結傳畀對方，或者畀佢掃 QR Code。",
+      "leadWithoutQrCode": "請直接傳條連結。條連結太長，整唔到 QR Code，將啲名寫短啲就整到。",
+      "qrCode": "條連結嘅 QR Code",
+      "address": "分享連結",
+      "copy": "複製連結",
+      "copied": "複製咗",
+      "selected": "選取咗",
+      "copiedStatus": "已經複製咗條連結。",
+      "selectedStatus": "複製唔到條連結。條連結嘅文字已經選取咗，你可以自己複製。",
+      "saveQrCode": "儲存 QR Code",
+      "share": "分享",
+      "shareTitle": "送畀{name}嘅新年卡",
+      "shareTitleForAnyone": "送畀你嘅新年卡",
+      "visit": "睇下對方見到嘅畫面",
+      "changeNames": "改過啲名",
+      "previewOnly": "只限 LinkedIn 或者 Discord 用",
+      "previewNote": "用呢條連結嘅話，呢個網站嘅寄存服務商會收到入面啲名。"
+    },
+    "card": {
+      "tabTitle": "送畀{name}嘅新年卡",
+      "tabTitleForAnyone": "送畀你嘅新年卡",
+      "heading": "{name}，呢度有張新年卡送畀你",
+      "headingForAnyone": "呢度有張新年卡送畀你",
+      "picture": "剪紙風格嘅新年旅程：悉尼嘅煙花、首爾嘅普信閣大鐘、倫敦嘅大笨鐘、揭到 1 月 1 號嘅日曆，仲有新年第一個日出",
+      "backToLink": "返去連結頁"
+    },
+    "builtWith": {
+      "name": "用 Scala 整嘅",
+      "hint": "用 Scala 整嘅：睇下整呢個網站用咗咩程式庫",
+      "intro": "呢個網站係用 Scala 3 寫嘅。下面係整呢個網站用嘅程式語言、程式庫同工具。每條連結都會喺新分頁開。",
+      "source": "GitHub 原始碼",
+      "close": "關閉",
+      "languages": "程式語言",
+      "scalaLibraries": "Scala 程式庫",
+      "tests": "測試",
+      "buildTools": "構建工具",
+      "webLibraries": "JavaScript 程式庫同字體",
+      "sounds": "聲音"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May today be healthy and tomorrow be happy as a result. May there be hope every day in the new year and may it feel all warm in the heart.",
@@ -58,7 +126,75 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Watch once more",
-    "sendYourOwn": "I'll send a card too"
+    "sendYourOwn": "I'll send a card too",
+    "site": {
+      "page": {
+        "loadingTitle": "Please wait a moment",
+        "loadingNote": "The rocket is preparing…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "The card will fly from Sydney to Seoul and London, and finally watch the new year's first sunrise too.",
+        "brokenLink": "This link is incomplete. Ask the card sender for the link again, or make a new card here.",
+        "from": "The person sending the card",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "How you want to sign",
+        "fromHintExample": "Example: Tsz-hin, Respectfully Tsz-hin",
+        "fromMissing": "Please enter your name.",
+        "to": "The person receiving the card",
+        "toHint": "The other person's name",
+        "toMissing": "Please enter a name, or tick 「Send directly without writing a name」.",
+        "withoutName": "Send directly without writing a name",
+        "messageLanguage": "Language of the blessing message",
+        "searchLanguage": "Find language",
+        "noLanguage": "Cannot find a language with this name.",
+        "greeting": "The first sentence of the greeting",
+        "submit": "Make the card"
+      },
+      "link": {
+        "ready": "The card for {name} is ready",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send the link to them, or let them scan the QR Code.",
+        "leadWithoutQrCode": "Please send the link directly. The link is too long to make a QR Code; writing the names shorter will make one.",
+        "qrCode": "QR Code of the link",
+        "address": "Share link",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "Already copied the link.",
+        "selectedStatus": "Couldn't copy the link. The text of the link is already selected, so you can copy it yourself.",
+        "saveQrCode": "Save QR Code",
+        "share": "Share",
+        "shareTitle": "New Year card for {name}",
+        "shareTitleForAnyone": "New Year card for you",
+        "visit": "Look at the screen the other person sees",
+        "changeNames": "Change the names again",
+        "previewOnly": "Only for LinkedIn or Discord use",
+        "previewNote": "If using this link, this website's hosting provider will receive the names inside."
+      },
+      "card": {
+        "tabTitle": "New Year card for {name}",
+        "tabTitleForAnyone": "New Year card for you",
+        "heading": "{name}, here is a New Year card for you",
+        "headingForAnyone": "Here is a New Year card for you",
+        "picture": "A New Year journey in paper-cut style: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar turned to January 1, and the first sunrise of the New Year",
+        "backToLink": "Go back to link page"
+      },
+      "builtWith": {
+        "name": "Made using Scala",
+        "hint": "Made using Scala: see what libraries were used to build this website",
+        "intro": "This website is written using Scala 3. Below are the programming languages, libraries and tools used to make this website. Each link will open in a new tab.",
+        "source": "GitHub source code",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "medium",
   "notes": "Spoken Cantonese. `丁未羊年` is the traditional name of the year. The text does not say `紅羊`, because `紅羊劫` is an old word for a disaster."

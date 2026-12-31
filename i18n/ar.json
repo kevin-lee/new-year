@@ -65,6 +65,74 @@
     "again": "إعادة المشاهدة",
     "sendYourOwn": "إرسال بطاقتك"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "لحظات من فضلك",
+      "loadingNote": "المركبة الفضائية تستعد للانطلاق…",
+      "language": "اللغة"
+    },
+    "form": {
+      "title": "إرسال بطاقة تهنئة بالعام الجديد",
+      "lead": "تنطلق البطاقة من سيدني وتمر بسول ولندن، وتنتهي رحلتها مع أول شروق للشمس في العام الجديد.",
+      "brokenLink": "هذا الرابط غير مكتمل. يمكنك طلب الرابط مرة أخرى ممن أرسله أو إنشاء بطاقة جديدة هنا.",
+      "from": "من",
+      "fromHint": "اسمك",
+      "fromHintAsTyped": "عبارة الختام واسمك",
+      "fromHintExample": "مثال: مع حبي، نور",
+      "fromMissing": "يرجى إدخال اسمك.",
+      "to": "إلى",
+      "toHint": "اسم المستلم",
+      "toMissing": "يرجى إدخال اسم أو اختيار «إرسال بدون اسم».",
+      "withoutName": "إرسال بدون اسم",
+      "messageLanguage": "لغة الرسالة",
+      "searchLanguage": "البحث عن لغة",
+      "noLanguage": "لا توجد لغة بهذا الاسم.",
+      "greeting": "أول سطر في الرسالة",
+      "submit": "إنشاء البطاقة"
+    },
+    "link": {
+      "ready": "البطاقة جاهزة للإرسال إلى {name}",
+      "readyForAnyone": "بطاقتك جاهزة",
+      "lead": "يمكنك إرسال الرابط أو عرض الرمز ليتم مسحه.",
+      "leadWithoutQrCode": "يمكنك إرسال الرابط. الرابط طويل جدًا ولا يمكن إنشاء رمز QR له. يمكن إنشاء الرمز باستخدام أسماء أقصر.",
+      "qrCode": "رمز QR للرابط",
+      "address": "رابط المشاركة",
+      "copy": "نسخ الرابط",
+      "copied": "تم النسخ",
+      "selected": "تم التحديد",
+      "copiedStatus": "تم نسخ الرابط.",
+      "selectedStatus": "تعذّر نسخ الرابط. تم تحديده ويمكنك نسخه يدويًا.",
+      "saveQrCode": "حفظ رمز QR",
+      "share": "مشاركة",
+      "shareTitle": "بطاقة تهنئة بالعام الجديد إلى {name}",
+      "shareTitleForAnyone": "بطاقة تهنئة لك بالعام الجديد",
+      "visit": "معاينة البطاقة كما ستظهر عند فتحها",
+      "changeNames": "تغيير الأسماء",
+      "previewOnly": "للاستخدام على LinkedIn أو Discord فقط",
+      "previewNote": "عند استخدام هذا الرابط، يمكن للشركة المستضيفة للموقع الاطّلاع على الأسماء الموجودة فيه."
+    },
+    "card": {
+      "tabTitle": "بطاقة تهنئة بالعام الجديد إلى {name}",
+      "tabTitleForAnyone": "بطاقة تهنئة لك بالعام الجديد",
+      "heading": "{name}، وصلتك بطاقة تهنئة بالعام الجديد",
+      "headingForAnyone": "وصلتك بطاقة تهنئة بالعام الجديد",
+      "picture": "رحلة إلى العام الجديد برسوم من قصاصات الورق: ألعاب نارية في سيدني، وجرس بوسينغاك في سول، وبيغ بن في لندن، وتقويم تُقلب صفحته ليظهر 1 يناير، وأول شروق للشمس في العام الجديد",
+      "backToLink": "العودة إلى الرابط"
+    },
+    "builtWith": {
+      "name": "صُنع باستخدام Scala",
+      "hint": "صُنع باستخدام Scala: عرض المكتبات المستخدمة في بناء الموقع",
+      "intro": "كُتب هذا الموقع بلغة Scala 3. هذه هي اللغات والمكتبات والأدوات المستخدمة في بنائه. يُفتح كل رابط في علامة تبويب جديدة.",
+      "source": "الشيفرة المصدرية على GitHub",
+      "close": "إغلاق",
+      "languages": "لغات البرمجة",
+      "scalaLibraries": "مكتبات Scala",
+      "tests": "الاختبارات",
+      "buildTools": "أدوات البناء",
+      "webLibraries": "مكتبات JavaScript والخطوط",
+      "sounds": "الأصوات"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May today's good health be the start of tomorrow's happiness, and may the warmth of hope fill all the days of the new year.",
@@ -73,7 +141,75 @@
     "tap": "Tap on the spaceship",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send your card"
+    "sendYourOwn": "Send your card",
+    "site": {
+      "page": {
+        "loadingTitle": "A few moments, please",
+        "loadingNote": "The spacecraft is preparing for launch…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year greeting card",
+        "lead": "The card takes off from Sydney and passes through Seoul and London, and its journey ends with the first sunrise in the new year.",
+        "brokenLink": "This link is incomplete. You can ask whoever sent it for the link again or create a new card here.",
+        "from": "From",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "Closing phrase and your name",
+        "fromHintExample": "Example: With my love, Noor",
+        "fromMissing": "Please enter your name.",
+        "to": "To",
+        "toHint": "Recipient's name",
+        "toMissing": "Please enter a name or select «Send without a name».",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Language of the message",
+        "searchLanguage": "Search for a language",
+        "noLanguage": "There is no language with this name.",
+        "greeting": "First line of the message",
+        "submit": "Create the card"
+      },
+      "link": {
+        "ready": "The card is ready to send to {name}",
+        "readyForAnyone": "Your card is ready",
+        "lead": "You can send the link or show the code so it can be scanned.",
+        "leadWithoutQrCode": "You can send the link. The link is very long and a QR code cannot be made for it. The code can be made using shorter names.",
+        "qrCode": "QR code for the link",
+        "address": "Sharing link",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "The link was copied.",
+        "selectedStatus": "The link could not be copied. It was selected and you can copy it manually.",
+        "saveQrCode": "Save the QR code",
+        "share": "Share",
+        "shareTitle": "A New Year greeting card to {name}",
+        "shareTitleForAnyone": "A greeting card for you for the New Year",
+        "visit": "Preview the card as it will appear when opened",
+        "changeNames": "Change the names",
+        "previewOnly": "For use on LinkedIn or Discord only",
+        "previewNote": "When this link is used, the company hosting the site can see the names it contains."
+      },
+      "card": {
+        "tabTitle": "A New Year greeting card to {name}",
+        "tabTitleForAnyone": "A greeting card for you for the New Year",
+        "heading": "{name}, a New Year greeting card has reached you",
+        "headingForAnyone": "A New Year greeting card has reached you",
+        "picture": "A journey into the new year in pictures made from paper cutouts: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar whose page is turned to show 1 January, and the first sunrise of the new year",
+        "backToLink": "Return to the link"
+      },
+      "builtWith": {
+        "name": "Made using Scala",
+        "hint": "Made using Scala: show the libraries used to build the site",
+        "intro": "This site was written in Scala 3. These are the languages, libraries, and tools used to build it. Each link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": "The names of the months are the ones that most Arabic countries know. Other names are usual in the Levant, in Iraq and in the Maghreb. The text below the rocket says spaceship, because `الصاروخ` is also a missile."

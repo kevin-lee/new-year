@@ -1,5 +1,6 @@
 package kevinlee.newyear.util
 
+import cats.Eval
 import cats.syntax.all.*
 import kevinlee.newyear.app.NamedLanguage
 import kevinlee.newyear.i18n.{Language, Languages, SiteLanguage}
@@ -31,9 +32,10 @@ object LanguageNames {
     Languages.all.map(language => NamedLanguage(language, nameOf(language).getOrElse(language.englishName)))
   }
 
-  private lazy val bySite: Map[String, List[NamedLanguage]] =
-    Languages.sites.map(site => site.language.code -> namesIn(site)).toMap
+  /** The browser needs time for the names, so each list is made only when the site shows it, and only once. */
+  private lazy val bySite: Map[String, Eval[List[NamedLanguage]]] =
+    Languages.sites.map(site => site.language.code -> Eval.later(namesIn(site))).toMap
 
   /** The languages of a message, in the order of the list. */
-  def in(site: SiteLanguage): List[NamedLanguage] = bySite.getOrElse(site.language.code, namesIn(site))
+  def in(site: SiteLanguage): List[NamedLanguage] = bySite.get(site.language.code).fold(namesIn(site))(_.value)
 }

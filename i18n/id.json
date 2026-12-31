@@ -50,6 +50,74 @@
     "again": "Tonton lagi",
     "sendYourOwn": "Kirim kartu juga"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "Mohon tunggu",
+      "loadingNote": "Roket sedang disiapkan…",
+      "language": "Bahasa"
+    },
+    "form": {
+      "title": "Kirim kartu Tahun Baru",
+      "lead": "Kartu ini terbang dari Sydney ke Seoul dan London, lalu berakhir di matahari terbit pertama.",
+      "brokenLink": "Tautan ini tidak lengkap. Minta pengirim mengirimkannya lagi, atau buat kartu baru di sini.",
+      "from": "Dari",
+      "fromHint": "Nama Anda",
+      "fromHintAsTyped": "Penutup kartu Anda",
+      "fromHintExample": "Mis. Salam sayang, Ayu",
+      "fromMissing": "Masukkan nama Anda.",
+      "to": "Untuk",
+      "toHint": "Nama penerima",
+      "toMissing": "Masukkan nama, atau pilih “Kirim tanpa nama”.",
+      "withoutName": "Kirim tanpa nama",
+      "messageLanguage": "Bahasa pesan",
+      "searchLanguage": "Cari bahasa",
+      "noLanguage": "Tidak ada bahasa dengan nama ini.",
+      "greeting": "Baris pembuka pesan",
+      "submit": "Buat kartu"
+    },
+    "link": {
+      "ready": "Kartu untuk {name} sudah siap",
+      "readyForAnyone": "Kartu Anda sudah siap",
+      "lead": "Kirim tautannya, atau tunjukkan kode QR untuk dipindai.",
+      "leadWithoutQrCode": "Kirim tautannya. Tautan ini terlalu panjang untuk kode QR. Persingkat nama agar kode QR bisa dibuat.",
+      "qrCode": "Kode QR tautan",
+      "address": "Tautan untuk dibagikan",
+      "copy": "Salin tautan",
+      "copied": "Tersalin",
+      "selected": "Terpilih",
+      "copiedStatus": "Tautan sudah disalin.",
+      "selectedStatus": "Tautan tidak tersalin. Tautan sudah dipilih agar Anda bisa menyalinnya sendiri.",
+      "saveQrCode": "Simpan kode QR",
+      "share": "Bagikan",
+      "shareTitle": "Kartu Tahun Baru untuk {name}",
+      "shareTitleForAnyone": "Kartu Tahun Baru untuk Anda",
+      "visit": "Lihat tampilan untuk penerima",
+      "changeNames": "Ubah nama",
+      "previewOnly": "Hanya untuk LinkedIn atau Discord",
+      "previewNote": "Penyedia hosting situs ini akan menerima nama-nama di dalam tautan ini."
+    },
+    "card": {
+      "tabTitle": "Kartu Tahun Baru untuk {name}",
+      "tabTitleForAnyone": "Kartu Tahun Baru untuk Anda",
+      "heading": "{name}, ada kartu Tahun Baru untuk Anda",
+      "headingForAnyone": "Ada kartu Tahun Baru untuk Anda",
+      "picture": "Perjalanan Tahun Baru bergaya potongan kertas: kembang api di Sydney, lonceng Bosingak di Seoul, Big Ben di London, kalender yang berganti ke 1 Januari, dan matahari terbit pertama",
+      "backToLink": "Kembali ke tautan"
+    },
+    "builtWith": {
+      "name": "Dibuat dengan Scala",
+      "hint": "Dibuat dengan Scala: lihat pustaka yang membangun situs ini",
+      "intro": "Situs ini ditulis dengan Scala 3. Berikut bahasa, pustaka, dan alat yang membangunnya. Setiap tautan terbuka di tab baru.",
+      "source": "Kode sumber di GitHub",
+      "close": "Tutup",
+      "languages": "Bahasa pemrograman",
+      "scalaLibraries": "Pustaka Scala",
+      "tests": "Pengujian",
+      "buildTools": "Alat build",
+      "webLibraries": "Pustaka JavaScript dan font",
+      "sounds": "Suara"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May being healthy today bear fruit as happiness tomorrow, and may every day in this new year be filled with hope that warms the heart.",
@@ -58,7 +126,75 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send a card too"
+    "sendYourOwn": "Send a card too",
+    "site": {
+      "page": {
+        "loadingTitle": "Please wait",
+        "loadingNote": "The rocket is being prepared…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "This card flies from Sydney to Seoul and London, then ends at the first sunrise.",
+        "brokenLink": "This link is incomplete. Ask the sender to send it again, or make a new card here.",
+        "from": "From",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "Your card closing",
+        "fromHintExample": "E.g.: With love, Ayu",
+        "fromMissing": "Enter your name.",
+        "to": "To",
+        "toHint": "Recipient's name",
+        "toMissing": "Enter a name, or choose “Send without a name”.",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Message language",
+        "searchLanguage": "Search language",
+        "noLanguage": "There is no language with this name.",
+        "greeting": "Opening line of the message",
+        "submit": "Make card"
+      },
+      "link": {
+        "ready": "The card for {name} is ready",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send the link, or show the QR code to be scanned.",
+        "leadWithoutQrCode": "Send the link. This link is too long for a QR code. Shorten the names so that a QR code can be made.",
+        "qrCode": "QR code of the link",
+        "address": "Link to be shared",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "The link has been copied.",
+        "selectedStatus": "The link was not copied. The link has been selected so you can copy it yourself.",
+        "saveQrCode": "Save QR code",
+        "share": "Share",
+        "shareTitle": "New Year card for {name}",
+        "shareTitleForAnyone": "New Year card for you",
+        "visit": "View the display for the recipient",
+        "changeNames": "Change names",
+        "previewOnly": "Only for LinkedIn or Discord",
+        "previewNote": "This site's hosting provider will receive the names inside this link."
+      },
+      "card": {
+        "tabTitle": "New Year card for {name}",
+        "tabTitleForAnyone": "New Year card for you",
+        "heading": "{name}, there is a New Year card for you",
+        "headingForAnyone": "There is a New Year card for you",
+        "picture": "A New Year journey in paper-cut style: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar changing to 1 January, and the first sunrise",
+        "backToLink": "Back to the link"
+      },
+      "builtWith": {
+        "name": "Built with Scala",
+        "hint": "Built with Scala: see the libraries that build this site",
+        "intro": "This site is written with Scala 3. Here are the languages, libraries, and tools that build it. Each link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Testing",
+        "buildTools": "Build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": "The zodiac animal is often a goat (`kambing`) in Indonesia. The picture shows a sheep, so the text has `domba`."

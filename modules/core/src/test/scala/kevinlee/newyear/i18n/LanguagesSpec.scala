@@ -9,7 +9,11 @@ object LanguagesSpec extends Properties {
 
   override def tests: List[Test] = List(
     example("each language keeps its code and the ids of its greetings, because the links have them", links),
-    example("only English and Korean have the texts of the site", sites),
+    example("the site has English first, and then each other language of a message", sites),
+    example("the hint of From has an example of a signature only where the sender types it", signatureExamples),
+    example("the error of To has the words of the checkbox", checkboxInError),
+    example("the label of the badge has the words of the badge", badgeLabel),
+    example("the texts about the libraries are in English, and in Korean", librariesLanguage),
     example("a message has few lines, so that it fits the picture", lines),
     example("10 languages have no space between the words", joined),
     example("32 languages show the sender as typed, and the others add their own words", senderAsTyped),
@@ -100,7 +104,28 @@ object LanguagesSpec extends Properties {
     )
   }
 
-  def sites: Result = Languages.sites.map(_.language.code) ==== List("en", "ko")
+  def sites: Result = Languages.sites.map(_.language.code) ====
+    Languages.English.language.code :: Languages.all.map(_.code).filter(_ =!= Languages.English.language.code)
+
+  /** The placeholder of an input shows in each language, and the example only where the card adds no words. */
+  def signatureExamples: Result =
+    Languages.sites.filter(_.texts.form.fromHintExample.isDefined).map(_.language) ====
+      Languages.sites.map(_.language).filter(_.showsSenderAsTyped)
+
+  /** The error names the checkbox, so that the sender finds it. */
+  def checkboxInError: Result = Languages
+    .sites
+    .filterNot(site => site.texts.form.toMissing.contains(site.texts.form.withoutName))
+    .map(_.language.code) ==== Nil
+
+  /** A person who controls the computer with the voice says the words that they see. */
+  def badgeLabel: Result = Languages
+    .sites
+    .filterNot(site => site.texts.builtWith.hint.contains(site.texts.builtWith.name))
+    .map(_.language.code) ==== Nil
+
+  def librariesLanguage: Result =
+    Languages.sites.filter(site => site.librariesLanguage === site.language).map(_.language.code) ==== List("en", "ko")
 
   def joined: Result = Languages.all.filter(_.spacing === WordSpacing.Joined).map(_.code).sorted ====
     List("ja", "km", "lo", "my", "nan-Hant-TW", "th", "yue-Hant-HK", "zh-Hans", "zh-Hant-HK", "zh-Hant-TW")

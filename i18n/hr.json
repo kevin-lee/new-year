@@ -45,6 +45,73 @@
     "again": "Pogledaj ponovno",
     "sendYourOwn": "Pošalji čestitku"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "Samo trenutak",
+      "loadingNote": "Raketa se sprema za polijetanje…",
+      "language": "Jezik"
+    },
+    "form": {
+      "title": "Pošalji novogodišnju čestitku",
+      "lead": "Čestitka leti iz Sydneyja preko Seula i Londona, a putovanje završava prvim izlaskom sunca u novoj godini.",
+      "brokenLink": "Poveznica nije potpuna. Zatraži je ponovno od pošiljatelja ili ovdje izradi novu čestitku.",
+      "from": "Od",
+      "fromHint": "Tvoje ime",
+      "fromHintAsTyped": "Potpis na čestitki",
+      "fromMissing": "Upiši svoje ime.",
+      "to": "Za",
+      "toHint": "Ime primatelja",
+      "toMissing": "Upiši ime ili odaberi „Pošalji bez imena”.",
+      "withoutName": "Pošalji bez imena",
+      "messageLanguage": "Jezik poruke",
+      "searchLanguage": "Pretraži jezike",
+      "noLanguage": "Nema jezika s tim nazivom.",
+      "greeting": "Prvi redak poruke",
+      "submit": "Izradi čestitku"
+    },
+    "link": {
+      "ready": "Čestitka je spremna! Za: {name}",
+      "readyForAnyone": "Tvoja je čestitka spremna",
+      "lead": "Pošalji poveznicu ili pokaži QR kod za skeniranje.",
+      "leadWithoutQrCode": "Pošalji poveznicu. Preduga je za QR kod. Skrati imena da se prikaže kod.",
+      "qrCode": "QR kod za poveznicu",
+      "address": "Poveznica za dijeljenje",
+      "copy": "Kopiraj poveznicu",
+      "copied": "Kopirano",
+      "selected": "Označeno",
+      "copiedStatus": "Poveznica je kopirana.",
+      "selectedStatus": "Poveznicu nije bilo moguće kopirati. Označena je pa je možeš kopirati ručno.",
+      "saveQrCode": "Spremi QR kod",
+      "share": "Podijeli",
+      "shareTitle": "Novogodišnja čestitka. Za: {name}",
+      "shareTitleForAnyone": "Novogodišnja čestitka za tebe",
+      "visit": "Prikaz za primatelja",
+      "changeNames": "Promijeni imena",
+      "previewOnly": "Samo za LinkedIn ili Discord",
+      "previewNote": "Pružatelj usluge hostinga ove stranice prima imena iz ove poveznice."
+    },
+    "card": {
+      "tabTitle": "Novogodišnja čestitka. Za: {name}",
+      "tabTitleForAnyone": "Novogodišnja čestitka za tebe",
+      "heading": "Stigla je novogodišnja čestitka! Za: {name}",
+      "headingForAnyone": "Stigla ti je novogodišnja čestitka",
+      "picture": "Novogodišnje putovanje u prizorima od izrezanog papira: vatromet u Sydneyju, zvono Bosingak u Seulu, Big Ben u Londonu, kalendar koji se prelistava na 1. siječnja i prvi izlazak sunca u novoj godini",
+      "backToLink": "Natrag na poveznicu"
+    },
+    "builtWith": {
+      "name": "Izrađeno u jeziku Scala",
+      "hint": "Izrađeno u jeziku Scala: pogledaj biblioteke korištene za izradu stranice",
+      "intro": "Ova je stranica napisana u jeziku Scala 3. Ovdje su jezici, biblioteke i alati korišteni za njezinu izradu. Svaka se poveznica otvara u novoj kartici.",
+      "source": "Izvorni kod na GitHubu",
+      "close": "Zatvori",
+      "languages": "Programski jezici",
+      "scalaLibraries": "Biblioteke za jezik Scala",
+      "tests": "Testovi",
+      "buildTools": "Alati za izgradnju",
+      "webLibraries": "Biblioteke za JavaScript i fontovi",
+      "sounds": "Zvukovi"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May health today lead into a happy tomorrow, and may warm hope fill every day of the new year.",
@@ -53,7 +120,74 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send a greeting card"
+    "sendYourOwn": "Send a greeting card",
+    "site": {
+      "page": {
+        "loadingTitle": "Just a moment",
+        "loadingNote": "The rocket is getting ready for takeoff…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "The card flies from Sydney via Seoul and London, and the journey ends with the first sunrise in the new year.",
+        "brokenLink": "The link is incomplete. Ask the sender for it again or make a new card here.",
+        "from": "From",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "Signature on the card",
+        "fromMissing": "Type your name.",
+        "to": "For",
+        "toHint": "Recipient's name",
+        "toMissing": "Type a name or choose “Send without a name”.",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Language of the message",
+        "searchLanguage": "Search languages",
+        "noLanguage": "There is no language with that name.",
+        "greeting": "First line of the message",
+        "submit": "Make a card"
+      },
+      "link": {
+        "ready": "The card is ready! For: {name}",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send the link or show the QR code for scanning.",
+        "leadWithoutQrCode": "Send the link. It is too long for a QR code. Shorten the names so the code will appear.",
+        "qrCode": "QR code for the link",
+        "address": "Link for sharing",
+        "copy": "Copy the link",
+        "copied": "Copied",
+        "selected": "Highlighted",
+        "copiedStatus": "The link is copied.",
+        "selectedStatus": "The link could not be copied. It is highlighted, so you can copy it manually.",
+        "saveQrCode": "Save the QR code",
+        "share": "Share",
+        "shareTitle": "New Year card. For: {name}",
+        "shareTitleForAnyone": "New Year card for you",
+        "visit": "Recipient view",
+        "changeNames": "Change the names",
+        "previewOnly": "Only for LinkedIn or Discord",
+        "previewNote": "This site's hosting service provider receives the names from this link."
+      },
+      "card": {
+        "tabTitle": "New Year card. For: {name}",
+        "tabTitleForAnyone": "New Year card for you",
+        "heading": "A New Year card arrived! For: {name}",
+        "headingForAnyone": "A New Year card arrived for you",
+        "picture": "A New Year journey in scenes of cut paper: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar that flips to 1 January and the first sunrise in the new year",
+        "backToLink": "Back to the link"
+      },
+      "builtWith": {
+        "name": "Made in the Scala language",
+        "hint": "Made in the Scala language: see the libraries used to make the site",
+        "intro": "This site is written in the Scala 3 language. Here are the languages, libraries and tools used to make it. Each link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Libraries for the Scala language",
+        "tests": "Tests",
+        "buildTools": "Build tools",
+        "webLibraries": "Libraries for JavaScript and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": "`Za:` keeps the name in its basic form. A direct address needs another form of the name."

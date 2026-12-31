@@ -11,6 +11,8 @@ object LanguagesSourceSpec extends Properties {
 
   override def tests: List[Test] = List(
     example("each language has an object with its texts, and a text with a placeholder is a template", code),
+    example("a language with no texts about the libraries takes the English ones", libraries),
+    example("the example of a signature is an option", signatureExample),
     example("each language tells whether it has a space between its words", spacing),
     example("the name of the object comes from the code of the language", names),
     example("a literal escapes the characters that have a meaning in Scala", literals),
@@ -53,6 +55,40 @@ object LanguagesSourceSpec extends Properties {
         has("val sites: List[SiteLanguage] = List(\n    LanguageEn.site,\n  )"),
       )
     )
+  }
+
+  private def sourceOf(first: List[Section], second: List[Section]): String = LanguagesSource.of(
+    NonEmptyList.of(english.copy(site = first.some), english.copy(code = "fr", site = second.some))
+  )
+
+  /** How often the source has a part. */
+  private def countOf(source: String, part: String): Int =
+    java.util.regex.Pattern.quote(part).r.findAllIn(source).length
+
+  def libraries: Result = {
+    val form           = Section("form", List(NamedText("title", "Send")))
+    val texts          = Section("libraries", List(NamedText("cats", "Types")))
+    val English        = "libraries = LanguageEn.site.texts.libraries,"
+    val EnglishIsUsed  = "librariesLanguage = LanguageEn.language,"
+    val OwnIsUsed      = "librariesLanguage = language,"
+    val withoutLibrary = sourceOf(List(form, texts), List(form))
+    val withLibrary    = sourceOf(List(form, texts), List(form, texts))
+    Result.all(
+      List(
+        List(English, EnglishIsUsed, OwnIsUsed).map(countOf(withoutLibrary, _)) ==== List(1, 1, 1),
+        List(English, EnglishIsUsed, OwnIsUsed).map(countOf(withLibrary, _)) ==== List(0, 0, 2),
+      )
+    )
+  }
+
+  def signatureExample: Result = {
+    val title  = NamedText("title", "Send")
+    val source = sourceOf(
+      List(Section("form", List(title, NamedText("fromHintExample", "Love, Noah")))),
+      List(Section("form", List(title))),
+    )
+    List("fromHintExample = \"Love, Noah\".some,", "fromHintExample = none[String],").map(countOf(source, _)) ====
+      List(1, 1)
   }
 
   def spacing: Result = Result.all(

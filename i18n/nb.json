@@ -50,6 +50,73 @@
     "again": "Se på nytt",
     "sendYourOwn": "Send ditt eget kort"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "Vent litt",
+      "loadingNote": "Raketten gjør seg klar til avgang…",
+      "language": "Språk"
+    },
+    "form": {
+      "title": "Send et nyttårskort",
+      "lead": "Kortet flyr fra Sydney via Seoul og London fram til årets første soloppgang.",
+      "brokenLink": "Denne lenken er ufullstendig. Be avsenderen sende lenken på nytt, eller lag et nytt kort her.",
+      "from": "Fra",
+      "fromHint": "Navnet ditt",
+      "fromHintAsTyped": "Slik signerer du",
+      "fromMissing": "Skriv inn navnet ditt.",
+      "to": "Til",
+      "toHint": "Navn på mottaker",
+      "toMissing": "Skriv inn et navn, eller velg «Send uten navn».",
+      "withoutName": "Send uten navn",
+      "messageLanguage": "Språk i meldingen",
+      "searchLanguage": "Søk etter språk",
+      "noLanguage": "Fant ingen språk som passer.",
+      "greeting": "Meldingen begynner med",
+      "submit": "Lag kortet"
+    },
+    "link": {
+      "ready": "Kortet til {name} er klart",
+      "readyForAnyone": "Kortet ditt er klart",
+      "lead": "Send lenken, eller la mottakeren skanne koden.",
+      "leadWithoutQrCode": "Send lenken. Den er for lang for en QR-kode. Bruk kortere navn for å få en kode.",
+      "qrCode": "QR-kode for lenken",
+      "address": "Lenke til deling",
+      "copy": "Kopier lenken",
+      "copied": "Kopiert",
+      "selected": "Markert",
+      "copiedStatus": "Lenken er kopiert.",
+      "selectedStatus": "Lenken kunne ikke kopieres. Den er markert, så du kan kopiere den selv.",
+      "saveQrCode": "Lagre QR-kode",
+      "share": "Del",
+      "shareTitle": "Et nyttårskort til {name}",
+      "shareTitleForAnyone": "Et nyttårskort til deg",
+      "visit": "Se hvordan mottakeren ser det",
+      "changeNames": "Endre navnene",
+      "previewOnly": "Bare for LinkedIn eller Discord",
+      "previewNote": "Leverandøren som drifter nettstedet, får se navnene i denne lenken."
+    },
+    "card": {
+      "tabTitle": "Nyttårskort til {name}",
+      "tabTitleForAnyone": "Nyttårskort til deg",
+      "heading": "{name}, her er et nyttårskort til deg",
+      "headingForAnyone": "Her er et nyttårskort til deg",
+      "picture": "En nyttårsreise i papirklipp: fyrverkeri i Sydney, Bosingak-klokken i Seoul, Big Ben i London, en kalender som blas fram til 1. januar, og årets første soloppgang",
+      "backToLink": "Tilbake til lenken"
+    },
+    "builtWith": {
+      "name": "Laget med Scala",
+      "hint": "Laget med Scala: vis bibliotekene som nettstedet er laget med",
+      "intro": "Dette nettstedet er skrevet i Scala 3. Her ser du språkene, bibliotekene og verktøyene som er brukt. Alle lenkene åpnes i en ny fane.",
+      "source": "Kildekode på GitHub",
+      "close": "Lukk",
+      "languages": "Programmeringsspråk",
+      "scalaLibraries": "Scala-biblioteker",
+      "tests": "Tester",
+      "buildTools": "Byggeverktøy",
+      "webLibraries": "JavaScript-biblioteker og skrifttyper",
+      "sounds": "Lyder"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year!",
     "wish": "May good health today give a happy tomorrow, and may every day in the new year be filled with warmth and hope.",
@@ -58,7 +125,74 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send your own card"
+    "sendYourOwn": "Send your own card",
+    "site": {
+      "page": {
+        "loadingTitle": "Wait a bit",
+        "loadingNote": "The rocket is getting ready for departure…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "The card flies from Sydney via Seoul and London to the first sunrise of the year.",
+        "brokenLink": "This link is incomplete. Ask the sender to send the link again, or make a new card here.",
+        "from": "From",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "How you sign",
+        "fromMissing": "Enter your name.",
+        "to": "To",
+        "toHint": "Name of recipient",
+        "toMissing": "Enter a name, or choose «Send without a name».",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Language in the message",
+        "searchLanguage": "Search for languages",
+        "noLanguage": "Found no matching languages.",
+        "greeting": "The message starts with",
+        "submit": "Make the card"
+      },
+      "link": {
+        "ready": "The card for {name} is ready",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send the link, or let the recipient scan the code.",
+        "leadWithoutQrCode": "Send the link. It is too long for a QR code. Use shorter names to get a code.",
+        "qrCode": "QR code for the link",
+        "address": "Link for sharing",
+        "copy": "Copy the link",
+        "copied": "Copied",
+        "selected": "Highlighted",
+        "copiedStatus": "The link is copied.",
+        "selectedStatus": "The link could not be copied. It is highlighted so you can copy it yourself.",
+        "saveQrCode": "Save QR code",
+        "share": "Share",
+        "shareTitle": "A New Year card for {name}",
+        "shareTitleForAnyone": "A New Year card for you",
+        "visit": "See how the recipient sees it",
+        "changeNames": "Change the names",
+        "previewOnly": "Only for LinkedIn or Discord",
+        "previewNote": "The provider that operates the website gets to see the names in this link."
+      },
+      "card": {
+        "tabTitle": "New Year card for {name}",
+        "tabTitleForAnyone": "New Year card for you",
+        "heading": "{name}, here is a New Year card for you",
+        "headingForAnyone": "Here is a New Year card for you",
+        "picture": "A New Year journey in paper cutouts: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar whose pages are turned forward to January 1, and the first sunrise of the year",
+        "backToLink": "Back to the link"
+      },
+      "builtWith": {
+        "name": "Made with Scala",
+        "hint": "Made with Scala: show the libraries that the website is made with",
+        "intro": "This website is written in Scala 3. Here you see the languages, libraries and tools that have been used. All the links open in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": "A greeting such as `Kjære {name}` has no comma at its end in Norwegian."

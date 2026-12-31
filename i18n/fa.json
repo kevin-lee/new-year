@@ -50,6 +50,73 @@
     "again": "تماشای دوباره",
     "sendYourOwn": "شما هم بفرستید"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "لطفاً صبر کنید",
+      "loadingNote": "سفینه دارد آماده می‌شود…",
+      "language": "زبان"
+    },
+    "form": {
+      "title": "کارت تبریک سال نو میلادی بفرستید",
+      "lead": "این کارت از سیدنی به سئول و لندن پرواز می‌کند و با نخستین طلوع آفتاب سال نو به پایان می‌رسد.",
+      "brokenLink": "این لینک ناقص است. دوباره لینک را از فرستنده بخواهید، یا همین‌جا کارت تازه‌ای بسازید.",
+      "from": "از طرف",
+      "fromHint": "نام شما",
+      "fromHintAsTyped": "خط پایانی و نام",
+      "fromMissing": "نام خود را بنویسید.",
+      "to": "برای",
+      "toHint": "نام گیرنده",
+      "toMissing": "نامی بنویسید، یا «ارسال بدون نام» را انتخاب کنید.",
+      "withoutName": "ارسال بدون نام",
+      "messageLanguage": "زبان پیام",
+      "searchLanguage": "جستجوی زبان",
+      "noLanguage": "زبانی با این نام وجود ندارد.",
+      "greeting": "خط اول پیام",
+      "submit": "ساخت کارت"
+    },
+    "link": {
+      "ready": "کارت شما برای {name} آماده است",
+      "readyForAnyone": "کارت شما آماده است",
+      "lead": "لینک را بفرستید، یا کد QR را برای اسکن نشان دهید.",
+      "leadWithoutQrCode": "لینک را بفرستید. این لینک برای کد QR بیش از حد طولانی است. با نام‌های کوتاه‌تر کد QR ساخته می‌شود.",
+      "qrCode": "کد QR لینک",
+      "address": "لینک برای اشتراک‌گذاری",
+      "copy": "کپی لینک",
+      "copied": "کپی شد",
+      "selected": "انتخاب شد",
+      "copiedStatus": "لینک کپی شد.",
+      "selectedStatus": "لینک کپی نشد. متن آن انتخاب شده است، می‌توانید خودتان کپی کنید.",
+      "saveQrCode": "ذخیره کد QR",
+      "share": "اشتراک‌گذاری",
+      "shareTitle": "کارت سال نو میلادی برای {name}",
+      "shareTitleForAnyone": "کارت سال نو میلادی برای شما",
+      "visit": "ببینید گیرنده چه می‌بیند",
+      "changeNames": "تغییر نام‌ها",
+      "previewOnly": "فقط برای LinkedIn یا Discord",
+      "previewNote": "اگر از این لینک استفاده کنید، شرکت میزبان سایت می‌تواند نام‌های داخل آن را ببیند."
+    },
+    "card": {
+      "tabTitle": "کارت سال نو میلادی برای {name}",
+      "tabTitleForAnyone": "کارت سال نو میلادی برای شما",
+      "heading": "{name}، یک کارت سال نو میلادی برای شما آمده است",
+      "headingForAnyone": "یک کارت سال نو میلادی برای شما آمده است",
+      "picture": "سفری برای سال نو به سبک کاغذبری: آتش‌بازی در سیدنی، زنگ بوسین‌گاک در سئول، بیگ بن در لندن، تقویمی که به ۱ ژانویه ورق می‌خورد و نخستین طلوع سال نو",
+      "backToLink": "بازگشت به لینک"
+    },
+    "builtWith": {
+      "name": "ساخته‌شده با Scala",
+      "hint": "ساخته‌شده با Scala: نمایش کتابخانه‌های سازنده این سایت",
+      "intro": "این سایت با Scala 3 نوشته شده است. زبان‌های برنامه‌نویسی، کتابخانه‌ها و ابزارهایی که این سایت با آن‌ها ساخته شده در اینجا آمده است. هر لینک در یک تب جدید باز می‌شود.",
+      "source": "کد منبع در GitHub",
+      "close": "بستن",
+      "languages": "زبان‌های برنامه‌نویسی",
+      "scalaLibraries": "کتابخانه‌های Scala",
+      "tests": "تست‌ها",
+      "buildTools": "ابزارهای ساخت",
+      "webLibraries": "کتابخانه‌های JavaScript و فونت‌ها",
+      "sounds": "صداها"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy Gregorian New Year!",
     "wish": "May today's health lead to a happy tomorrow, and may every day of the new year be full of the warmth of hope.",
@@ -58,7 +125,74 @@
     "tap": "Tap on the spaceship",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "You send too"
+    "sendYourOwn": "You send too",
+    "site": {
+      "page": {
+        "loadingTitle": "Please wait",
+        "loadingNote": "The spaceship is getting ready…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a greeting card for the Gregorian New Year",
+        "lead": "This card flies from Sydney to Seoul and London and ends with the first sunrise of the New Year.",
+        "brokenLink": "This link is incomplete. Ask the sender for the link again, or make a new card right here.",
+        "from": "From",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "Closing line and name",
+        "fromMissing": "Write your name.",
+        "to": "For",
+        "toHint": "Recipient's name",
+        "toMissing": "Write a name, or select «Send without a name».",
+        "withoutName": "Send without a name",
+        "messageLanguage": "Language of the message",
+        "searchLanguage": "Search for a language",
+        "noLanguage": "There is no language with this name.",
+        "greeting": "First line of the message",
+        "submit": "Make card"
+      },
+      "link": {
+        "ready": "Your card for {name} is ready",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send the link, or show the QR code to scan.",
+        "leadWithoutQrCode": "Send the link. This link is too long for a QR code. With shorter names a QR code is created.",
+        "qrCode": "QR code of the link",
+        "address": "Link for sharing",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "The link was copied.",
+        "selectedStatus": "The link was not copied. Its text is selected, you can copy it yourself.",
+        "saveQrCode": "Save QR code",
+        "share": "Share",
+        "shareTitle": "Gregorian New Year card for {name}",
+        "shareTitleForAnyone": "Gregorian New Year card for you",
+        "visit": "See what the recipient sees",
+        "changeNames": "Change names",
+        "previewOnly": "Only for LinkedIn or Discord",
+        "previewNote": "If you use this link, the company that hosts the site can see the names in it."
+      },
+      "card": {
+        "tabTitle": "Gregorian New Year card for {name}",
+        "tabTitleForAnyone": "Gregorian New Year card for you",
+        "heading": "{name}, a Gregorian New Year card has arrived for you",
+        "headingForAnyone": "A Gregorian New Year card has arrived for you",
+        "picture": "A New Year journey in paper-cut style: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar turning to 1 January, and the first sunrise of the New Year",
+        "backToLink": "Back to the link"
+      },
+      "builtWith": {
+        "name": "Built with Scala",
+        "hint": "Built with Scala: show the libraries building this site",
+        "intro": "This site is written with Scala 3. The programming languages, libraries, and tools this site is built with are listed here. Each link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": "`میلادی` says that it is the New Year of 1 January and not Nowruz. The text below the rocket says `سفینه` (spaceship), because `موشک` is also a missile."

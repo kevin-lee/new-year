@@ -50,6 +50,74 @@
     "again": "Дахин үзэх",
     "sendYourOwn": "Мэндчилгээ илгээх"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "Түр хүлээнэ үү",
+      "loadingNote": "Пуужин хөөрөх гэж байна…",
+      "language": "Хэл"
+    },
+    "form": {
+      "title": "Шинэ жилийн мэндчилгээ илгээх",
+      "lead": "Мэндчилгээ Сиднейгээс хөөрч, Сөүл, Лондонгоор дамжин ниснэ. Аялал шинэ оны анхны нар мандахад дуусна.",
+      "brokenLink": "Энэ холбоос дутуу байна. Илгээгчээс холбоосыг дахин авах эсвэл энд шинэ мэндчилгээ хийгээрэй.",
+      "from": "Хэнээс",
+      "fromHint": "Таны нэр",
+      "fromHintAsTyped": "Төгсгөлд бичих үг",
+      "fromHintExample": "Жишээ: Анугаас",
+      "fromMissing": "Нэрээ оруулна уу.",
+      "to": "Хэнд",
+      "toHint": "Авах хүний нэр",
+      "toMissing": "Хүлээн авагчийн нэрийг оруулах эсвэл «Хүлээн авагчийн нэргүй илгээх» гэдгийг сонгоно уу.",
+      "withoutName": "Хүлээн авагчийн нэргүй илгээх",
+      "messageLanguage": "Мэндчилгээний хэл",
+      "searchLanguage": "Хэл хайх",
+      "noLanguage": "Ийм нэртэй хэл олдсонгүй.",
+      "greeting": "Мэндчилгээний эхний мөр",
+      "submit": "Мэндчилгээ хийх"
+    },
+    "link": {
+      "ready": "Мэндчилгээ бэлэн боллоо! Хэнд: {name}",
+      "readyForAnyone": "Мэндчилгээ тань бэлэн боллоо!",
+      "lead": "Холбоосыг илгээх эсвэл QR кодыг уншуулаарай.",
+      "leadWithoutQrCode": "Холбоосыг илгээгээрэй. Холбоос хэт урт тул QR код үүсгэх боломжгүй. Нэрсийг богиносговол код гарна.",
+      "qrCode": "Холбоосын QR код",
+      "address": "Хуваалцах холбоос",
+      "copy": "Холбоос хуулах",
+      "copied": "Хуулсан",
+      "selected": "Сонгосон",
+      "copiedStatus": "Холбоосыг хууллаа.",
+      "selectedStatus": "Холбоосыг хуулж чадсангүй. Холбоосын бичвэрийг сонгосон тул та өөрөө хуулж болно.",
+      "saveQrCode": "QR код хадгалах",
+      "share": "Хуваалцах",
+      "shareTitle": "{name}, танд шинэ жилийн мэндчилгээ ирлээ",
+      "shareTitleForAnyone": "Танд шинэ жилийн мэндчилгээ ирлээ",
+      "visit": "Хүлээн авагчид харагдах мэндчилгээг үзэх",
+      "changeNames": "Нэрсийг өөрчлөх",
+      "previewOnly": "Зөвхөн LinkedIn эсвэл Discord-д",
+      "previewNote": "Энэ холбоос дахь нэрс сайтыг байршуулдаг компанид дамжина."
+    },
+    "card": {
+      "tabTitle": "{name}, танд зориулсан шинэ жилийн мэндчилгээ",
+      "tabTitleForAnyone": "Танд зориулсан шинэ жилийн мэндчилгээ",
+      "heading": "{name}, танд шинэ жилийн мэндчилгээ ирлээ!",
+      "headingForAnyone": "Танд шинэ жилийн мэндчилгээ ирлээ!",
+      "picture": "Цаас хайчилж урласан шинэ жилийн аялал: Сиднейн салют, Сөүл дэх Босингакийн хонх, Лондонгийн Биг Бен, нэгдүгээр сарын 1-нийг заах хуанли, шинэ оны анхны нар мандах агшин",
+      "backToLink": "Холбоос руу буцах"
+    },
+    "builtWith": {
+      "name": "Scala ашиглан бүтээсэн",
+      "hint": "Scala ашиглан бүтээсэн: сайтын сангуудыг харах",
+      "intro": "Энэ сайтыг Scala 3 хэлээр бичсэн. Сайт хийхэд ашигласан хэл, сан, хэрэгслүүдийг энд жагсаав. Холбоос бүр шинэ таб дээр нээгдэнэ.",
+      "source": "GitHub дээрх эх код",
+      "close": "Хаах",
+      "languages": "Програмчлалын хэл",
+      "scalaLibraries": "Scala сангууд",
+      "tests": "Тестүүд",
+      "buildTools": "Код угсрах хэрэгслүүд",
+      "webLibraries": "JavaScript сангууд ба фонтууд",
+      "sounds": "Дуу чимээ"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year! (lit. Extending New Year's greetings!)",
     "wish": "May today's good health lead to tomorrow's happiness, and may every day of the new year be full of warm hope.",
@@ -58,7 +126,75 @@
     "tap": "Please tap on the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send a greeting"
+    "sendYourOwn": "Send a greeting",
+    "site": {
+      "page": {
+        "loadingTitle": "Please wait a moment",
+        "loadingNote": "The rocket is about to take off…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year greeting",
+        "lead": "The greeting takes off from Sydney and flies via Seoul and London. The journey ends when the first sun of the new year rises.",
+        "brokenLink": "This link is incomplete. Get the link again from the sender, or make a new greeting here.",
+        "from": "From whom",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "Words to write at the end",
+        "fromHintExample": "Example: From Anu",
+        "fromMissing": "Please enter your name.",
+        "to": "To whom",
+        "toHint": "Name of the person who will receive it",
+        "toMissing": "Enter the recipient's name or select “Send without the recipient's name”.",
+        "withoutName": "Send without the recipient's name",
+        "messageLanguage": "Language of the greeting",
+        "searchLanguage": "Search for a language",
+        "noLanguage": "No language with such a name was found.",
+        "greeting": "First line of the greeting",
+        "submit": "Make a greeting"
+      },
+      "link": {
+        "ready": "The greeting is ready! For: {name}",
+        "readyForAnyone": "Your greeting is ready!",
+        "lead": "Send the link or have them scan the QR code.",
+        "leadWithoutQrCode": "Send the link. The link is too long, so a QR code cannot be made. A code will appear if you shorten the names.",
+        "qrCode": "QR code of the link",
+        "address": "Link to share",
+        "copy": "Copy the link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "The link was copied.",
+        "selectedStatus": "The link could not be copied. The link text has been selected, so you can copy it yourself.",
+        "saveQrCode": "Save the QR code",
+        "share": "Share",
+        "shareTitle": "{name}, a New Year greeting has arrived for you",
+        "shareTitleForAnyone": "A New Year greeting has arrived for you",
+        "visit": "View the greeting as the recipient will see it",
+        "changeNames": "Change the names",
+        "previewOnly": "For LinkedIn or Discord only",
+        "previewNote": "The names in this link are passed to the company hosting the site."
+      },
+      "card": {
+        "tabTitle": "{name}, a New Year greeting meant for you",
+        "tabTitleForAnyone": "A New Year greeting meant for you",
+        "heading": "{name}, a New Year greeting has arrived for you!",
+        "headingForAnyone": "A New Year greeting has arrived for you!",
+        "picture": "A New Year journey made by cutting paper: Sydney fireworks, the Bosingak bell in Seoul, London's Big Ben, a calendar showing 1 January, and the moment the first sun of the new year rises",
+        "backToLink": "Go back to the link"
+      },
+      "builtWith": {
+        "name": "Built using Scala",
+        "hint": "Built using Scala: view the site's libraries",
+        "intro": "This site is written in Scala 3. The languages, libraries and tools used to make the site are listed here. Each link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Code assembly tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "medium",
   "notes": "`Улаагчин хонин жил` is the traditional Mongolian name of the year."

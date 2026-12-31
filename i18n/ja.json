@@ -50,6 +50,74 @@
     "again": "もう一度見る",
     "sendYourOwn": "自分も送ってみる"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "しばらくお待ちください",
+      "loadingNote": "ロケットを準備しています…",
+      "language": "言語"
+    },
+    "form": {
+      "title": "新年のカードを送る",
+      "lead": "シドニーからソウル、ロンドンへと飛び、初日の出で締めくくるカードです。",
+      "brokenLink": "このリンクは不完全です。送り主にリンクをもう一度送ってもらうか、ここで新しいカードを作ってください。",
+      "from": "差出人",
+      "fromHint": "自分の名前",
+      "fromHintAsTyped": "カードに入れる署名",
+      "fromHintExample": "例：さくらより",
+      "fromMissing": "自分の名前を入力してください。",
+      "to": "宛先",
+      "toHint": "相手の名前",
+      "toMissing": "相手の名前を入力するか、「名前を入れずに送る」を選んでください。",
+      "withoutName": "名前を入れずに送る",
+      "messageLanguage": "メッセージの言語",
+      "searchLanguage": "言語を検索",
+      "noLanguage": "この名前の言語は見つかりません。",
+      "greeting": "メッセージの書き出し",
+      "submit": "カードを作る"
+    },
+    "link": {
+      "ready": "カードができました（宛先：{name}）",
+      "readyForAnyone": "カードができました",
+      "lead": "リンクを送るか、QRコードを読み取ってもらってください。",
+      "leadWithoutQrCode": "リンクを送ってください。長すぎるためQRコードを作れません。名前を短くすると作れます。",
+      "qrCode": "リンクのQRコード",
+      "address": "共有用リンク",
+      "copy": "リンクをコピー",
+      "copied": "コピー済み",
+      "selected": "選択済み",
+      "copiedStatus": "リンクをコピーしました。",
+      "selectedStatus": "リンクをコピーできませんでした。選択状態になっているので、ご自身でコピーしてください。",
+      "saveQrCode": "QRコードを保存",
+      "share": "共有",
+      "shareTitle": "新年のカード（宛先：{name}）",
+      "shareTitleForAnyone": "新年のカードが届きました",
+      "visit": "受け取る人の画面を見る",
+      "changeNames": "名前を変える",
+      "previewOnly": "LinkedIn・Discord専用",
+      "previewNote": "このリンクを使うと、サイトのホスティング先に名前が伝わります。"
+    },
+    "card": {
+      "tabTitle": "新年のカード（宛先：{name}）",
+      "tabTitleForAnyone": "新年のカードが届きました",
+      "heading": "新年のカードが届いています（宛先：{name}）",
+      "headingForAnyone": "新年のカードが届いています",
+      "picture": "切り絵風の新年の旅：シドニーの花火、ソウルの普信閣の鐘、ロンドンのビッグ・ベン、1月1日のページが現れるカレンダー、そして初日の出",
+      "backToLink": "リンクに戻る"
+    },
+    "builtWith": {
+      "name": "Scalaで作成",
+      "hint": "Scalaで作成：このサイトを作っているライブラリを見る",
+      "intro": "このサイトはScala 3で書かれています。サイトを支える言語、ライブラリ、ツールの一覧です。各リンクは新しいタブで開きます。",
+      "source": "GitHubのソースコード",
+      "close": "閉じる",
+      "languages": "プログラミング言語",
+      "scalaLibraries": "Scalaライブラリ",
+      "tests": "テスト",
+      "buildTools": "ビルドツール",
+      "webLibraries": "JavaScriptライブラリとフォント",
+      "sounds": "サウンド"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year",
     "wish": "May a healthy today lead to a happy tomorrow, and may each and every day of the new year be full of warm hope.",
@@ -58,7 +126,75 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Try sending one too"
+    "sendYourOwn": "Try sending one too",
+    "site": {
+      "page": {
+        "loadingTitle": "Please wait a moment",
+        "loadingNote": "Preparing the rocket…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "It is a card that flies from Sydney to Seoul and London, and concludes with the first sunrise of the year.",
+        "brokenLink": "This link is incomplete. Ask the sender to send the link again, or make a new card here.",
+        "from": "Sender",
+        "fromHint": "Own name",
+        "fromHintAsTyped": "Signature to put in the card",
+        "fromHintExample": "Example: From Sakura",
+        "fromMissing": "Please enter your own name.",
+        "to": "Recipient",
+        "toHint": "Other person's name",
+        "toMissing": "Please enter the other person's name, or choose 「Send without putting a name」.",
+        "withoutName": "Send without putting a name",
+        "messageLanguage": "Language of the message",
+        "searchLanguage": "Search languages",
+        "noLanguage": "No language with this name is found.",
+        "greeting": "Opening of the message",
+        "submit": "Make the card"
+      },
+      "link": {
+        "ready": "The card is ready (Recipient: {name})",
+        "readyForAnyone": "The card is ready",
+        "lead": "Send the link, or have them scan the QR code.",
+        "leadWithoutQrCode": "Please send the link. Because it is too long, a QR code cannot be made. Making the names shorter lets one be made.",
+        "qrCode": "QR code of the link",
+        "address": "Link for sharing",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "Copied the link.",
+        "selectedStatus": "Could not copy the link. Since it is in a selected state, please copy it yourself.",
+        "saveQrCode": "Save QR code",
+        "share": "Share",
+        "shareTitle": "New Year card (Recipient: {name})",
+        "shareTitleForAnyone": "A New Year card has arrived",
+        "visit": "See the screen of the receiving person",
+        "changeNames": "Change names",
+        "previewOnly": "Exclusive to LinkedIn and Discord",
+        "previewNote": "When using this link, the names are transmitted to the site's hosting destination."
+      },
+      "card": {
+        "tabTitle": "New Year card (Recipient: {name})",
+        "tabTitleForAnyone": "A New Year card has arrived",
+        "heading": "A New Year card has arrived (Recipient: {name})",
+        "headingForAnyone": "A New Year card has arrived",
+        "picture": "A New Year journey in paper-cut style: fireworks in Sydney, the Bosingak bell in Seoul, Big Ben in London, a calendar revealing the January 1 page, and the first sunrise",
+        "backToLink": "Return to link"
+      },
+      "builtWith": {
+        "name": "Made with Scala",
+        "hint": "Made with Scala: see the libraries that build this site",
+        "intro": "This site is written in Scala 3. This is the list of languages, libraries, and tools that support the site. Each link opens in a new tab.",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Tests",
+        "buildTools": "Build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": "The New Year wish has no `！`, as on a usual New Year card. The signature has no `より`, because the right word after the name depends on the receiver. The sender types it."

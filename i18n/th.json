@@ -50,6 +50,74 @@
     "again": "ดูอีกครั้ง",
     "sendYourOwn": "ส่งการ์ดของคุณ"
   },
+  "site": {
+    "page": {
+      "loadingTitle": "กรุณารอสักครู่",
+      "loadingNote": "กำลังเตรียมจรวด…",
+      "language": "ภาษา"
+    },
+    "form": {
+      "title": "ส่งการ์ดปีใหม่",
+      "lead": "การ์ดจะพาคุณบินจากซิดนีย์ ผ่านโซลและลอนดอน ไปชมพระอาทิตย์ขึ้นครั้งแรกของปีใหม่",
+      "brokenLink": "ลิงก์นี้ไม่สมบูรณ์ ลองขอให้ผู้ส่งส่งลิงก์มาอีกครั้ง หรือสร้างการ์ดใบใหม่ที่นี่",
+      "from": "จาก",
+      "fromHint": "ชื่อของคุณ",
+      "fromHintAsTyped": "คำลงชื่อในการ์ด",
+      "fromHintExample": "เช่น ด้วยรัก พลอย",
+      "fromMissing": "กรุณากรอกชื่อของคุณ",
+      "to": "ถึง",
+      "toHint": "ชื่อผู้รับ",
+      "toMissing": "กรุณากรอกชื่อผู้รับ หรือเลือก “ส่งโดยไม่ใส่ชื่อผู้รับ”",
+      "withoutName": "ส่งโดยไม่ใส่ชื่อผู้รับ",
+      "messageLanguage": "ภาษาของข้อความ",
+      "searchLanguage": "ค้นหาภาษา",
+      "noLanguage": "ไม่พบภาษาที่มีชื่อนี้",
+      "greeting": "คำขึ้นต้นข้อความ",
+      "submit": "สร้างการ์ด"
+    },
+    "link": {
+      "ready": "การ์ดสำหรับ {name} พร้อมแล้ว",
+      "readyForAnyone": "การ์ดของคุณพร้อมแล้ว",
+      "lead": "ส่งลิงก์นี้ หรือให้ผู้รับสแกน QR โค้ด",
+      "leadWithoutQrCode": "ส่งลิงก์นี้ได้เลย ลิงก์ยาวเกินกว่าจะสร้าง QR โค้ดได้ หากใช้ชื่อที่สั้นลงจะสร้าง QR โค้ดได้",
+      "qrCode": "QR โค้ดของลิงก์",
+      "address": "ลิงก์สำหรับแชร์",
+      "copy": "คัดลอกลิงก์",
+      "copied": "คัดลอกแล้ว",
+      "selected": "เลือกแล้ว",
+      "copiedStatus": "คัดลอกลิงก์แล้ว",
+      "selectedStatus": "ไม่สามารถคัดลอกลิงก์ได้ ระบบเลือกลิงก์ไว้ให้แล้ว คุณสามารถคัดลอกเองได้",
+      "saveQrCode": "บันทึก QR โค้ด",
+      "share": "แชร์",
+      "shareTitle": "การ์ดปีใหม่สำหรับ {name}",
+      "shareTitleForAnyone": "การ์ดปีใหม่สำหรับคุณ",
+      "visit": "ดูตัวอย่างมุมมองผู้รับ",
+      "changeNames": "เปลี่ยนชื่อ",
+      "previewOnly": "สำหรับ LinkedIn หรือ Discord เท่านั้น",
+      "previewNote": "ผู้ให้บริการโฮสต์ของเว็บไซต์นี้จะได้รับชื่อที่อยู่ในลิงก์นี้"
+    },
+    "card": {
+      "tabTitle": "การ์ดปีใหม่สำหรับ {name}",
+      "tabTitleForAnyone": "การ์ดปีใหม่สำหรับคุณ",
+      "heading": "มีการ์ดปีใหม่ส่งถึง {name}",
+      "headingForAnyone": "มีการ์ดปีใหม่ส่งมาให้คุณ",
+      "picture": "การเดินทางรับปีใหม่ในสไตล์กระดาษตัด พลุที่ซิดนีย์ ระฆังโพชินกักที่โซล หอนาฬิกาบิ๊กเบนที่ลอนดอน ปฏิทินที่เปิดไปวันที่ 1 มกราคม และพระอาทิตย์ขึ้นแรกของปี",
+      "backToLink": "กลับไปที่ลิงก์"
+    },
+    "builtWith": {
+      "name": "สร้างด้วย Scala",
+      "hint": "สร้างด้วย Scala: ดูไลบรารีที่ใช้สร้างเว็บไซต์นี้",
+      "intro": "เว็บไซต์นี้เขียนด้วย Scala 3 นี่คือภาษา ไลบรารี และเครื่องมือที่ใช้สร้างเว็บไซต์นี้ แต่ละลิงก์จะเปิดในแท็บใหม่",
+      "source": "ซอร์สโค้ดบน GitHub",
+      "close": "ปิด",
+      "languages": "ภาษาโปรแกรม",
+      "scalaLibraries": "ไลบรารี Scala",
+      "tests": "การทดสอบ",
+      "buildTools": "เครื่องมือบิลด์",
+      "webLibraries": "ไลบรารี JavaScript และฟอนต์",
+      "sounds": "เสียง"
+    }
+  },
   "backTranslation": {
     "newYear": "Happy New Year",
     "wish": "May good health today bring happiness to tomorrow, and may every day in the new year brim with warm hope.",
@@ -58,7 +126,75 @@
     "tap": "Tap the rocket",
     "skip": "Skip",
     "again": "Watch again",
-    "sendYourOwn": "Send your card"
+    "sendYourOwn": "Send your card",
+    "site": {
+      "page": {
+        "loadingTitle": "Please wait a moment",
+        "loadingNote": "Preparing the rocket…",
+        "language": "Language"
+      },
+      "form": {
+        "title": "Send a New Year card",
+        "lead": "The card will take you flying from Sydney, through Seoul and London, to see the first sunrise of the new year.",
+        "brokenLink": "This link is incomplete. Try asking the sender to send the link again, or create a new card here",
+        "from": "From",
+        "fromHint": "Your name",
+        "fromHintAsTyped": "Sign-off words in the card",
+        "fromHintExample": "Example: With love Ploy",
+        "fromMissing": "Please enter your name",
+        "to": "To",
+        "toHint": "Recipient's name",
+        "toMissing": "Please enter the recipient's name or select “Send without entering the recipient's name”.",
+        "withoutName": "Send without entering the recipient's name",
+        "messageLanguage": "Language of the message",
+        "searchLanguage": "Search language",
+        "noLanguage": "No language with this name found",
+        "greeting": "Opening words of the message",
+        "submit": "Create card"
+      },
+      "link": {
+        "ready": "The card for {name} is ready",
+        "readyForAnyone": "Your card is ready",
+        "lead": "Send this link or let the recipient scan the QR code",
+        "leadWithoutQrCode": "You can send this link directly. The link is too long to create a QR code. Using shorter names allows creating a QR code",
+        "qrCode": "QR code of the link",
+        "address": "Link for sharing",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "selected": "Selected",
+        "copiedStatus": "Link copied",
+        "selectedStatus": "Cannot copy the link. The system has selected the link for you, you can copy it yourself",
+        "saveQrCode": "Save QR code",
+        "share": "Share",
+        "shareTitle": "New Year card for {name}",
+        "shareTitleForAnyone": "New Year card for you",
+        "visit": "Preview recipient view",
+        "changeNames": "Change names",
+        "previewOnly": "For LinkedIn or Discord only",
+        "previewNote": "This website's hosting provider will receive the names contained in this link"
+      },
+      "card": {
+        "tabTitle": "New Year card for {name}",
+        "tabTitleForAnyone": "New Year card for you",
+        "heading": "A New Year card has been sent to {name}",
+        "headingForAnyone": "There is a New Year card sent to you",
+        "picture": "A New Year journey in paper-cut style: fireworks in Sydney, Bosingak bell in Seoul, Big Ben clock tower in London, calendar opening to 1 January, and the first sunrise of the year",
+        "backToLink": "Go back to the link"
+      },
+      "builtWith": {
+        "name": "Built with Scala",
+        "hint": "Built with Scala: see the libraries used to build this website",
+        "intro": "This website is written in Scala 3. These are the languages, libraries, and tools used to build this website. Each link will open in a new tab",
+        "source": "Source code on GitHub",
+        "close": "Close",
+        "languages": "Programming languages",
+        "scalaLibraries": "Scala libraries",
+        "tests": "Testing",
+        "buildTools": "Build tools",
+        "webLibraries": "JavaScript libraries and fonts",
+        "sounds": "Sounds"
+      }
+    }
   },
   "confidence": "high",
   "notes": "`ปีมะแม` is the Thai name of this year of the zodiac, and `ธาตุไฟ` is its element, fire. The year is the year of the international calendar."
