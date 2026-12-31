@@ -17,6 +17,7 @@ object LanguagesSpec extends Properties {
     example("a message has few lines, so that it fits the picture", lines),
     example("10 languages have no space between the words", joined),
     example("32 languages show the sender as typed, and the others add their own words", senderAsTyped),
+    example("the buttons of a Croatian, a Slovenian and a Serbian card all have the familiar form", familiarButtons),
   )
 
   /** Do not change or remove a code or an id. A link has them, so people could not open the cards that they got. */
@@ -168,4 +169,13 @@ object LanguagesSpec extends Properties {
         List("mn-Cyrl", "nan-Hant-TW", "pt-BR", "pt-PT", "ro", "ru", "sk", "sl", "th", "vi", "yue-Hant-HK", "zh-Hans"),
         List("zh-Hant-HK", "zh-Hant-TW"),
       ).flatten
+
+  /** These languages have a polite and a familiar form of each verb. The texts of the site have the familiar form too. */
+  def familiarButtons: Result = Result.all(
+    List(
+      "hr"      -> List("Dodirni raketu", "Preskoči", "Pogledaj ponovno", "Pošalji čestitku"),
+      "sl"      -> List("Dotakni se rakete", "Preskoči", "Oglej si znova", "Pošlji voščilnico"),
+      "sr-Cyrl" -> List("Додирни ракету", "Прескочи", "Погледај поново", "Пошаљи честитку"),
+    ).map { case (code, texts) => (code -> Language.parse(code).map(_.buttons.all)) ==== (code -> Some(texts)) }
+  )
 }
