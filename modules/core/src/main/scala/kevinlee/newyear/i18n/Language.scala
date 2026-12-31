@@ -13,7 +13,8 @@ import kevinlee.newyear.model.TextDirection
 final case class Greeting(id: String, text: Template) derives Eq, Show
 
 /** The texts of the message. `newYearTall` and `wishTall` have the same words as `newYear` and `wish`, with the shorter lines
-  * for a phone. `signature` has the name of the sender.
+  * for a phone. `signature` has the name of the sender. It can be only the name, for example when the right words
+  * around it depend on the receiver, such as `드림` or `가` in Korean. Then the sender types them.
   */
 final case class MessageTexts(
   greetings: NonEmptyList[Greeting],
@@ -117,6 +118,9 @@ object Language {
       case WordSpacing.Spaced => List(text.plain)
       case WordSpacing.Joined => text.pieces
     }
+
+    /** Whether the card adds no words to the name of the sender. */
+    def showsSenderAsTyped: Boolean = language.message.signature.isOnlyPlaceholder
 
     def defaultGreeting: Greeting = language.message.greetings.head
 

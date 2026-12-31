@@ -25,7 +25,7 @@
     "newYearTall": "あけまして|おめでとう|ございます",
     "wish": "健やかな今日が幸せな明日につながり、|新しい年の一日一日が|あたたかな希望に満ちますように。",
     "wishTall": "健やかな今日が|幸せな明日につながり、|新しい年の一日一日が|あたたかな希望に|満ちますように。",
-    "signature": "{sender}より"
+    "signature": "{sender}"
   },
   "places": {
     "sydney": "オーストラリア・シドニー",
@@ -53,7 +53,7 @@
   "backTranslation": {
     "newYear": "Happy New Year",
     "wish": "May a healthy today lead to a happy tomorrow, and may each and every day of the new year be full of warm hope.",
-    "signature": "From {sender}",
+    "signature": "{sender}",
     "redSheepYear": "{year} (year of the Sheep)",
     "tap": "Tap the rocket",
     "skip": "Skip",
@@ -61,5 +61,5 @@
     "sendYourOwn": "Try sending one too"
   },
   "confidence": "high",
-  "notes": "The New Year wish has no `！`, as on a usual New Year card."
+  "notes": "The New Year wish has no `！`, as on a usual New Year card. The signature has no `より`, because the right word after the name depends on the receiver. The sender types it."
 }

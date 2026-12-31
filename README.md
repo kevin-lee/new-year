@@ -76,7 +76,7 @@ The card also moves for a visitor who asks the device for less motion (`prefers-
 
 The site is in English and Korean, and a card can be in 70 languages. Each language is one file in the folder `i18n`, and the build checks it:
 
-- `message` has the greetings, the wish and the signature.
+- `message` has the greetings, the wish and the signature. The signature can be only `{sender}`, for example when the right words around the name depend on the receiver, such as `드림` or `가` in Korean. Then the sender types them in From, and the hint there says so (`fromHintAsTyped`).
 - `places` has the names of the 3 places, `calendar` has the texts of the wall calendar, and `buttons` has the texts of the buttons on the card.
 - `site` has the texts of the site. Only English and Korean have it.
 - `backTranslation` has the main texts translated back to English, for a reviewer who does not know the language. `confidence` and `notes` are for the reviewer too. The site uses none of them.
